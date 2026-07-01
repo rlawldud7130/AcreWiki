@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/kakao-external.js?v=20260617_kakao_external"></script>
+  <script defer src="/wiki-nav.js?v=20260623_header_nav_gap"></script>
+  <script type="module" src="./rankdate.js?v=20260628_schedule_modal_scroll_reset"></script>
+<title>&#49828;&#52992;&#51460; - ACERWIKI</title>
+  <link rel="stylesheet" href="../../codex.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="./rankdate.css?v=20260628_schedule_modal_zfix" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346010310432816"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header rank-header">
+    <button id="profileCard" class="home-profile-card" type="button" style="display:none;">
+      <span class="home-profile-avatar">P</span>
+      <span class="home-profile-text">
+        <span id="profileName">프로필</span>
+        <small id="profileRole">내 정보</small>
+      </span>
+    </button>
+
+    <h1 class="logo">
+      <a href="../../index.html" aria-label="&#47700;&#51064;&#51004;&#47196;">
+        <img src="../../img/main.png" alt="&#50640;&#51060;&#52964; &#50948;&#53412; &#47196;&#44256;" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn" type="button">로그인</button>
+      <button id="logoutBtn" type="button" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <section class="rank-titlebar rank-titlebar-standalone database-titlebar">
+    <p class="rank-kicker database-kicker">ARENA NTA EDITOR</p>
+    <h1 class="page-title">&#49828;&#52992;&#51460;</h1>
+  </section>
+
+  <main class="rank-page">
+    <section class="rank-notice" aria-label="랭 모집 안내">
+      <p>랭 모집 시 이곳에 공지 드리겠습니다.</p>
+      <p>누구든지 와서 한두판만 하고 가셔도 됩니다.</p>
+      <p>랭 모집 시작 시 임시 오픈채팅방이 개설되니 랭중에만 들어와주세요.</p>
+      <p>들어올 때는 [위키] 닉네임 형식으로 들어와주세요.</p>
+    </section>
+
+    <section class="calendar-shell" aria-label="&#49828;&#52992;&#51460; &#45804;&#47141;">
+      <div class="calendar-toolbar">
+        <button id="prevMonth" class="month-btn" type="button" aria-label="&#51060;&#51204; &#45804;">&#8249;</button>
+        <h2 id="monthTitle"></h2>
+        <button id="nextMonth" class="month-btn" type="button" aria-label="&#45796;&#51020; &#45804;">&#8250;</button>
+      </div>
+
+      <div class="weekday-row" aria-hidden="true">
+        <span>&#51068;</span>
+        <span>&#50900;</span>
+        <span>&#54868;</span>
+        <span>&#49688;</span>
+        <span>&#47785;</span>
+        <span>&#44552;</span>
+        <span>&#53664;</span>
+      </div>
+
+      <div id="calendarGrid" class="calendar-grid"></div>
+
+      <div class="calendar-legend" aria-label="&#45804;&#47141; &#54364;&#49884; &#49444;&#47749;">
+        <span><i class="legend-dot rank-dot"></i>&#47021;&#45216;&#51676;</span>
+        <span><i class="legend-dot free-dot"></i>&#51088;&#50976;&#45216;&#51676;</span>
+      </div>
+    </section>
+
+    <section class="active-rank-shell" aria-label="현재 진행중인 랭크">
+      <div class="active-rank-head">
+        <div>
+          <p class="rank-section-kicker">ACTIVE RANK</p>
+          <h2>현재 진행중인 랭크</h2>
+        </div>
+        <button id="rankAddToggleBtn" class="rank-add-toggle" type="button" hidden>랭크 추가</button>
+      </div>
+
+      <form id="rankForm" class="rank-form" hidden>
+        <label for="rankDateInput">진입 날짜</label>
+        <input id="rankDateInput" type="date" required />
+        <label for="rankContentInput">내용</label>
+        <textarea id="rankContentInput" rows="4" maxlength="500" placeholder="현재 진행중인 랭크 내용을 입력해주세요." required></textarea>
+        <div class="rank-form-actions">
+          <button id="rankCancelBtn" class="rank-form-cancel" type="button">취소</button>
+          <button class="rank-form-submit" type="submit">저장</button>
+        </div>
+      </form>
+
+      <div id="activeRankList" class="active-rank-list"></div>
+      <p id="activeRankEmpty" class="active-rank-empty">진행중인 랭크가 없습니다.</p>
+    </section>
+
+    <section class="active-rank-shell" aria-label="예정된 랭크">
+      <div class="active-rank-head">
+        <div>
+          <p class="rank-section-kicker">UPCOMING RANK</p>
+          <h2>예정된 랭크</h2>
+        </div>
+        <button id="upcomingRankAddToggleBtn" class="rank-add-toggle" type="button" hidden>예정 추가</button>
+      </div>
+
+      <form id="upcomingRankForm" class="rank-form" hidden>
+        <label for="upcomingRankDateInput">진입 예정 날짜</label>
+        <input id="upcomingRankDateInput" type="date" required />
+        <label for="upcomingRankContentInput">내용</label>
+        <textarea id="upcomingRankContentInput" rows="4" maxlength="500" placeholder="예정된 랭크 내용을 입력해주세요." required></textarea>
+        <div class="rank-form-actions">
+          <button id="upcomingRankCancelBtn" class="rank-form-cancel" type="button">취소</button>
+          <button class="rank-form-submit" type="submit">저장</button>
+        </div>
+      </form>
+
+      <div id="upcomingRankList" class="active-rank-list"></div>
+      <p id="upcomingRankEmpty" class="active-rank-empty">예정된 랭크가 없습니다.</p>
+    </section>
+
+  </main>
+
+  <div id="scheduleDialog" class="schedule-dialog" hidden>
+    <section class="schedule-modal" role="dialog" aria-modal="true" aria-labelledby="selectedDateTitle">
+      <button id="closeDialogBtn" class="dialog-close" type="button" aria-label="&#45803;&#44592;">&times;</button>
+      <p class="modal-kicker">&#49828;&#52992;&#51460; &#47784;&#51665;</p>
+      <h2 id="selectedDateTitle"></h2>
+      <div id="partyStatus" class="party-status"></div>
+      <p id="partyDescription" class="party-description" hidden></p>
+      <div id="openChatInfo" class="open-chat-info" hidden></div>
+      <button id="exportPartyBtn" class="export-party-btn" type="button" hidden>&#53581;&#49828;&#53944;&#47196; &#45236;&#48372;&#45236;&#44592;</button>
+
+      <form id="recruitForm" class="recruit-form" hidden>
+        <label for="recruitTitle">&#47784;&#51665; &#51228;&#47785;</label>
+        <input id="recruitTitle" type="text" maxlength="24" placeholder="&#45804;&#47141;&#50640; &#48372;&#51060;&#45716; &#51228;&#47785;" />
+        <label for="recruitDescription">&#47784;&#51665; &#49444;&#47749;</label>
+        <textarea id="recruitDescription" rows="5" placeholder="&#51060; &#45216;&#51676;&#50640; &#47784;&#51665;&#54624; &#45236;&#50857;&#51012; &#51077;&#47141;&#54644;&#51452;&#49464;&#50836;."></textarea>
+        <label for="recruitOpenChatUrl">오픈채팅 링크</label>
+        <input id="recruitOpenChatUrl" type="url" inputmode="url" placeholder="https://open.kakao.com/o/..." required />
+        <p class="recruit-warning">오픈채팅방에 참여하지 않으면 모집에서 제외될 수 있습니다.</p>
+        <button type="submit">&#47784;&#51665;&#54616;&#44592;</button>
+      </form>
+
+      <button id="joinPartyBtn" class="join-party-btn" type="button" hidden>&#52280;&#50668;</button>
+      <button id="friendJoinToggleBtn" class="friend-join-toggle-btn" type="button" hidden>친구 참가신청</button>
+      <form id="friendJoinForm" class="friend-join-form" hidden>
+        <div class="friend-join-form-head">
+          <strong>친구 참가 정보</strong>
+          <button id="friendJoinCancelBtn" type="button">닫기</button>
+        </div>
+
+        <div class="friend-account-grid">
+          <label>
+            <span>친구 이름</span>
+            <input id="friendNameInput" type="text" maxlength="24" autocomplete="off" required />
+          </label>
+          <label>
+            <span>친구 UID</span>
+            <input id="friendUidInput" type="text" maxlength="32" inputmode="numeric" autocomplete="off" required />
+          </label>
+        </div>
+
+        <fieldset class="friend-troop-fieldset">
+          <legend>선호 병종 <small>2~5개 선택</small></legend>
+          <div id="friendTroopGrid" class="friend-troop-grid"></div>
+          <p id="friendTroopCount" class="friend-troop-count">0 / 5</p>
+        </fieldset>
+
+        <div class="friend-account-grid">
+          <label>
+            <span>액티브력</span>
+            <select id="friendActiveLevelInput">
+              <option value="full">풀참</option>
+              <option value="mostly">대부분 참여</option>
+              <option value="normal">보통</option>
+              <option value="rare">가끔 참여</option>
+              <option value="missing">미참</option>
+            </select>
+          </label>
+          <label>
+            <span>희망 군</span>
+            <select id="friendPreferredGroupInput">
+              <option value="first">1군 희망</option>
+              <option value="second">2군 희망</option>
+            </select>
+          </label>
+        </div>
+
+        <section class="friend-sub-account-box">
+          <div class="friend-sub-account-head">
+            <div>
+              <strong>부계정</strong>
+              <small>선택 입력</small>
+            </div>
+            <button id="addFriendSubAccountBtn" type="button">+ 부계정 추가</button>
+          </div>
+          <div id="friendSubAccountList" class="friend-sub-account-list"></div>
+        </section>
+
+        <label>
+          <span>같이하고 싶은 사람</span>
+          <textarea id="friendPreferredPartnerInput" maxlength="160" rows="3" placeholder="같이 하고 싶은 사람이나 팀 선호를 입력해주세요."></textarea>
+        </label>
+
+        <button id="friendJoinSubmitBtn" class="friend-join-submit-btn" type="submit">친구 참가신청 저장</button>
+      </form>
+      <button id="leavePartyBtn" class="leave-party-btn" type="button" hidden>&#52280;&#50668; &#52712;&#49548;</button>
+      <button id="closeRecruitBtn" class="close-recruit-btn" type="button" hidden>모집마감</button>
+      <button id="cancelPartyBtn" class="cancel-party-btn" type="button" hidden>&#47784;&#51665; &#52712;&#49548;</button>
+      <div id="assignmentResult" class="assignment-result" hidden></div>
+      <div id="participantList" class="participant-list" hidden></div>
+    </section>
+  </div>
+
+  <script type="module" src="../../signup.js?v=20260614_audit_logs"></script>
+  <footer class="site-request-footer">
+    페이지 수정권한 요청은 <a href="https://open.kakao.com/o/gLo85Ayi" target="_blank" rel="noopener noreferrer">여기</a>에 해주세요.
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>영웅 보기 - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css" />
+  <link rel="stylesheet" href="../../pages.css" />
+  <link rel="stylesheet" href="./heroes.css" />
+</head>
+<body>
+
+  <header>
+    <a href="./heroes.html" class="back">←</a>
+
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="에이커 위키 로고" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="hero-sheet">
+
+      <!-- ✅ 나무판자 타이틀 바 -->
+      <div class="title-banner">
+        <img src="../../img/title.png" alt="" class="title-board" />
+        <a class="back banner-back" href="./heroes.html">←</a>
+
+        <div class="banner-title-wrap">
+          <div id="titleBox" class="banner-title">로딩중...</div>
+        </div>
+      </div>
+
+      <!-- ✅ 상단 2열: LEFT(영웅 이미지) / RIGHT(병종 + 특성) -->
+      <div class="main-2col hero-main">
+        <!-- LEFT -->
+        <div class="col-left">
+          <div class="hero-portrait">
+            <img id="imageBox" alt="" style="display:none;" />
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col-right">
+          <!-- 병종(칩만) -->
+          <div class="hero-meta">
+            <div id="troopLine" class="hero-troop-area" style="display:none;"></div>
+          </div>
+
+          <!-- 특성 -->
+          <section class="sheet-section hero-section">
+            <div class="section-title">
+              <span class="section-dot">●</span>
+              특성
+            </div>
+            <div id="contentBox" class="hero-desc"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ✅ 추천 재능 -->
+      <section class="sheet-section hero-section" id="talentWrap" style="display:none;">
+        <div class="section-title">
+          <span class="section-dot">●</span>
+          추천 재능
+        </div>
+
+        <div class="hero-talents-stack">
+          <div class="talent-tier">
+            <div class="talent-tier-head">
+              <span class="talent-tier-badge talent-tier-badge--high">고급</span>
+            </div>
+            <div id="talentHighBox" class="talent-chip-row"></div>
+          </div>
+
+          <div class="talent-tier">
+            <div class="talent-tier-head">
+              <span class="talent-tier-badge talent-tier-badge--mid">중급</span>
+            </div>
+            <div id="talentMidBox" class="talent-chip-row"></div>
+          </div>
+
+          <div class="talent-tier">
+            <div class="talent-tier-head">
+              <span class="talent-tier-badge talent-tier-badge--low">하급</span>
+            </div>
+            <div id="talentLowBox" class="talent-chip-row"></div>
+          </div>
+        </div>
+
+        <div class="right-actions">
+          <button id="deleteBtn" class="danger-btn" style="display:none;">삭제</button>
+        </div>
+      </section>
+
+      <!-- talentWrap 숨김일 때 대비 -->
+      <div class="right-actions hero-delete-only">
+        <button id="deleteBtn2" class="danger-btn" style="display:none;">삭제</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260529-login-redirect"></script>
+  <script type="module" src="./view_base.js"></script>
+  
+</body>
+</html>

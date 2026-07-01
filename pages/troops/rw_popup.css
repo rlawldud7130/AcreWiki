@@ -1,0 +1,9 @@
+body.rw-popup-page.wiki-nav-mounted .rw-page-shell {
+  padding-top: 44px !important;
+}
+
+@media (max-width: 640px) {
+  body.rw-popup-page.wiki-nav-mounted .rw-page-shell {
+    padding-top: 28px !important;
+  }
+}

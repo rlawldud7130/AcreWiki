@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>에이커 위키</title>
+
+  <link rel="stylesheet" href="./index.css" />
+</head>
+
+<body>
+  <header>
+    <h1 class="logo">
+      <img src="./img/main.png" alt="에이커 위키 로고" />
+    </h1>
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="card" data-page="troops">병종</div>
+    <div class="card" data-page="heroes">영웅</div>
+    <div class="card" data-page="weapons">무기</div>
+    <div class="card" data-page="policy">정책</div>
+  </main>
+
+  <!-- 관리자 패널 (마스터만 보임) -->
+  <section id="adminPanel" class="admin-panel" style="display:none;">
+    <h2 class="admin-title">어드민 관리</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+      <thead>
+        <tr>
+          <th>닉네임</th>
+          <th>이메일</th>
+          <th>권한</th>
+          <th>조치</th>
+        </tr>
+      </thead>
+      <tbody id="userTable"></tbody>
+    </table>
+  </section>
+
+  <!-- 메인 전용 JS -->
+  <script type="module" src="./main.js"></script>
+  <!-- 로그인/권한/어드민 JS -->
+  <script type="module" src="./signup.js?v=20260529-login-redirect"></script>
+</body>
+</html>

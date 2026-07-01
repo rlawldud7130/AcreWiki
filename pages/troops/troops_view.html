@@ -1,0 +1,157 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/kakao-external.js?v=20260617_kakao_external"></script>
+  <script defer src="/wiki-nav.js?v=20260618_recruit_bubble_always_below"></script>
+<title>병종 보기 - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="../../pages.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="./troops.css?v=20260629_troop_difficulty_unused" />
+  <link rel="stylesheet" href="../../codex.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="./troops_view_refine.css?v=20260629_troop_difficulty" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346010310432816"
+     crossorigin="anonymous"></script>
+</head>
+<body class="troop-view-page">
+
+  <header>
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="ACERWIKI" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="troop-sheet">
+
+      <div class="title-banner">
+        <div class="banner-title-wrap">
+          <div id="titleBox" class="banner-title">로딩중...</div>
+        </div>
+      </div>
+
+      <div class="main-2col">
+        <div class="col-left">
+          <div class="icon-meta-row">
+            <div class="troop-icon big">
+              <img id="imageBox" alt="" style="display:none;" />
+            </div>
+
+            <div id="titleMeta" class="icon-meta"></div>
+          </div>
+
+          <section class="sheet-section" id="weaponBox"></section>
+        </div>
+
+        <div class="col-right">
+          <section class="sheet-section" id="statsBox"></section>
+        </div>
+      </div>
+
+      <section class="sheet-section">
+        <div class="section-title">
+          <span class="section-dot"></span>
+          조작 가이드
+        </div>
+
+        <div class="tips-stack">
+          <div class="tip-card tip-growth">
+            <div class="tip-head">성장 Tip</div>
+            <div id="growthView" class="tip-body"></div>
+          </div>
+
+          <div class="tip-card tip-battle">
+            <div class="tip-head">전투 Tip</div>
+            <div id="battleView" class="tip-body"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="sheet-section" id="heroesSection" style="display:none;">
+        <div class="section-title">
+          <span class="section-dot"></span>
+          해당 병종의 영웅
+        </div>
+
+        <div id="heroesBox" class="heroes-grid"></div>
+      </section>
+
+      <section class="sheet-section troop-comments" aria-labelledby="troopCommentsTitle">
+        <div class="section-title troop-comments-title">
+          <span class="section-dot"></span>
+          <span id="troopCommentsTitle">댓글</span>
+          <span id="troopCommentCount" class="troop-comment-count">0</span>
+        </div>
+
+        <form id="troopCommentForm" class="troop-comment-form" hidden>
+          <label class="sr-only" for="troopCommentBody">댓글 내용</label>
+          <textarea id="troopCommentBody" rows="3" maxlength="300" placeholder="댓글을 입력하세요. (300자 이내)" required></textarea>
+          <div class="troop-comment-form-foot">
+            <span id="troopCommentLength">0 / 300</span>
+            <button type="submit">댓글 등록</button>
+          </div>
+        </form>
+        <p id="troopCommentLoginHint" class="troop-comment-login-hint">로그인 후 댓글을 작성할 수 있습니다.</p>
+        <p id="troopCommentStatus" class="troop-comment-status" role="status"></p>
+        <div id="troopCommentList" class="troop-comment-list"></div>
+      </section>
+
+      <div class="right-actions troop-sheet-actions">
+        <button id="editBtn" class="admin-secondary troop-edit-btn" style="display:none;">수정</button>
+        <button id="deleteBtn" class="danger-btn" style="display:none;">삭제</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260614_audit_logs"></script>
+  <script type="module" src="./view_base.js?v=20260629_troop_difficulty"></script>
+  <script type="module" src="./troop_comments.js?v=20260623_comment_avatar6"></script>
+  <footer class="site-request-footer">
+    페이지 수정권한 요청은 <a href="https://open.kakao.com/o/gLo85Ayi" target="_blank" rel="noopener noreferrer">여기</a>에 해주세요.
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

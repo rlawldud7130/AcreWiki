@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>병종 - ACERWIKI</title>
+
+  <!-- ✅ 폴더 깊이: pages/troops/ 이므로 ../../ -->
+  <link rel="stylesheet" href="../../index.css" />
+  <link rel="stylesheet" href="../../pages.css" />
+  <link rel="stylesheet" href="./troops.css" />
+</head>
+
+<body>
+  <header>
+    <!-- ✅ 홈으로 -->
+    <a href="../../index.html" class="back">←</a>
+
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="ACERWIKI" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="stack">
+<h2 class="page-title">병종</h2>
+
+<!-- ✅ 정렬/배치 모드 버튼 -->
+<div class="troop-sortbar">
+  <button class="sort-btn active" data-mode="tier">티어</button>
+  <button class="sort-btn" data-mode="battle">전투 난이도</button>
+  <button class="sort-btn" data-mode="farm">파밍 난이도</button>
+</div>
+
+<!-- ✅ 그리드 컨테이너 -->
+<section id="pageGrid" class="cardGrid">
+
+  <div id="pageList" style="display: contents;"></div>
+
+<div id="addCard" class="card addCard addTroopBtn" style="display:none;">
+  병종 추가하기
+</div>
+
+</section>
+
+  </main>
+  <!-- ✅ signup.js는 루트에 있으므로 ../../ -->
+  <script type="module" src="../../signup.js"></script>
+  <script type="module" src="./troops.js"></script>
+</body>
+</html>

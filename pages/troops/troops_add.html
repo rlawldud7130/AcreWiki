@@ -1,0 +1,274 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/kakao-external.js?v=20260617_kakao_external"></script>
+  <script defer src="/wiki-nav.js?v=20260618_recruit_bubble_always_below"></script>
+<title>병종 추가 - ACERWIKI</title>
+
+  <link rel="stylesheet" href="../../index.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="../../pages.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="./troops.css?v=20260629_troop_difficulty_unused" />
+  <link rel="stylesheet" href="../../codex.css?v=20260612_request_footer_global" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346010310432816"
+     crossorigin="anonymous"></script>
+</head>
+
+<body class="admin-page troop-admin-page">
+  <header class="admin-header">
+    <h1 class="logo admin-logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="ACERWIKI" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn" type="button">로그인</button>
+      <button id="logoutBtn" type="button" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <section class="admin-hero">
+      <div class="hero-crest" aria-hidden="true">
+        <span class="crest-crown"></span>
+        <span class="crest-blade"></span>
+      </div>
+      <div class="hero-copy">
+        <p class="admin-eyebrow">ARENA NTA EDITOR</p>
+        <h2 class="admin-page-title">병종 추가</h2>
+      </div>
+      <div class="hero-meta" aria-label="편집 범위">
+        <span>Arena NDD</span>
+      </div>
+    </section>
+
+    <div id="noAccess" class="admin-card access-card" style="display:none;">
+      접근 권한이 없습니다.
+    </div>
+
+    <div id="addWrap" class="admin-form-panel" style="display:none;">
+      <form id="addForm" class="admin-form">
+        <section class="admin-card admin-section section-image">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CHAPTER I</p>
+              <h3>병종 이미지</h3>
+            </div>
+            <p class="section-note">사용 중인 이미지는 자동으로 비활성화됩니다.</p>
+          </div>
+
+          <div id="troopImgGrid" class="img-grid troop-admin-img-grid"></div>
+          <input type="hidden" id="imageFileInput" value="" />
+          <div id="imgPickHint" class="muted admin-hint">이미지를 선택해 주세요.</div>
+        </section>
+
+        <section class="admin-card admin-section section-basic">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CHAPTER II</p>
+              <h3>기본 스탯</h3>
+            </div>
+          </div>
+
+          <div class="stat-grid admin-stat-grid">
+            <label class="stat-item">
+              <span class="stat-label">분노</span>
+              <div class="stat-row">
+                <input id="rageInit" type="number" min="0" step="1" placeholder="초기" />
+                <span class="slash">/</span>
+                <input id="rageMax" type="number" min="0" step="1" placeholder="최대" />
+              </div>
+            </label>
+
+            <label class="stat-item">
+              <span class="stat-label">이동범위</span>
+              <input id="moveRange" type="number" min="0" step="1" placeholder="예: 3" />
+            </label>
+
+            <label class="stat-item">
+              <span class="stat-label">공격범위</span>
+              <input id="attackRange" type="number" min="0" step="1" placeholder="예: 1" />
+            </label>
+
+            <label class="stat-item">
+              <span class="stat-label">식량소비</span>
+              <input id="foodCost" type="number" min="0" step="1" placeholder="예: 2" />
+            </label>
+          </div>
+        </section>
+
+        <section class="admin-card admin-section section-levels">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CHAPTER III</p>
+              <h3>레벨별 스탯</h3>
+            </div>
+            <p class="section-note">숫자가 아니어도 입력할 수 있고 범위값도 표시됩니다.</p>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="stat-table admin-stat-table">
+              <thead>
+                <tr>
+                  <th>레벨</th>
+                  <th>체력</th>
+                  <th>공격력</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><input id="hp1" type="text"></td><td><input id="atk1" type="text"></td></tr>
+                <tr><td>2</td><td><input id="hp2" type="text"></td><td><input id="atk2" type="text"></td></tr>
+                <tr><td>3</td><td><input id="hp3" type="text"></td><td><input id="atk3" type="text"></td></tr>
+                <tr><td>4</td><td><input id="hp4" type="text"></td><td><input id="atk4" type="text"></td></tr>
+                <tr><td>5</td><td><input id="hp5" type="text"></td><td><input id="atk5" type="text"></td></tr>
+                <tr><td>6</td><td><input id="hp6" type="text"></td><td><input id="atk6" type="text"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-card admin-section section-classify">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CHAPTER IV</p>
+              <h3>난이도 및 티어</h3>
+            </div>
+          </div>
+
+          <div class="difficulty-wrap admin-difficulty-grid">
+            <div class="difficulty-group">
+              <div class="difficulty-label">파밍 난이도</div>
+              <div class="difficulty-buttons" data-target="farmDifficulty">
+                <button type="button" class="diff-btn easy" data-value="easy">쉬움</button>
+                <button type="button" class="diff-btn mid" data-value="mid">보통</button>
+                <button type="button" class="diff-btn hard" data-value="hard">어려움</button>
+              </div>
+              <div class="difficulty-status" id="farmDifficultyStatus" aria-live="polite"></div>
+              <input type="hidden" id="farmDifficulty" value="">
+            </div>
+
+            <div class="difficulty-group">
+              <div class="difficulty-label">전투 난이도</div>
+              <div class="difficulty-buttons" data-target="difficulty">
+                <button type="button" class="diff-btn easy" data-value="easy">쉬움</button>
+                <button type="button" class="diff-btn mid" data-value="mid">보통</button>
+                <button type="button" class="diff-btn hard" data-value="hard">어려움</button>
+                <button type="button" class="diff-btn unused" data-value="unused">쓰지 마세요</button>
+              </div>
+              <div class="difficulty-status" id="difficultyStatus" aria-live="polite"></div>
+              <input type="hidden" id="difficulty" value="">
+            </div>
+
+            <label class="difficulty-group tier-group">
+              <span class="difficulty-label">티어</span>
+              <select id="tier">
+                <option value="">선택</option>
+                <option value="S">S</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="EX">EX</option>
+              </select>
+            </label>
+
+            <label class="difficulty-group tier-group">
+              <span class="difficulty-label">재능 O 티어</span>
+              <select id="talentTier">
+                <option value="">선택 안함</option>
+                <option value="S">S</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="EX">EX</option>
+              </select>
+            </label>
+
+            <div class="difficulty-group troop-flag-group">
+              <div class="difficulty-label">특수 표시</div>
+              <div class="troop-flag-buttons">
+                <label class="troop-flag-toggle">
+                  <input id="opFlag" type="checkbox" />
+                  <span>OP</span>
+                </label>
+                <label class="troop-flag-toggle">
+                  <input id="newbieFlag" type="checkbox" />
+                  <span>뉴비추천</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-card admin-section section-text">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CHAPTER V</p>
+              <h3>위키 설명</h3>
+            </div>
+          </div>
+
+          <div class="admin-text-grid">
+            <label class="admin-text-field">
+              <span>성장 정보</span>
+              <textarea id="growthInput" placeholder="성장 구간, 특성 방향, 추천 투자 우선순위를 입력하세요."></textarea>
+            </label>
+
+            <label class="admin-text-field">
+              <span>전투 정보</span>
+              <textarea id="battleInput" placeholder="전투 역할, 배치, 상성, 운용 팁을 입력하세요."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="admin-actions">
+          <a class="admin-secondary" href="./troops.html">취소</a>
+          <button class="admin-primary" type="submit">병종 등록</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260614_audit_logs"></script>
+  <script type="module" src="./troops_add.js?v=20260629_troop_difficulty"></script>
+  <footer class="site-request-footer">
+    페이지 수정권한 요청은 <a href="https://open.kakao.com/o/gLo85Ayi" target="_blank" rel="noopener noreferrer">여기</a>에 해주세요.
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

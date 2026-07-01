@@ -1,0 +1,310 @@
+/* Hero detail layout aligned with troop detail */
+
+.hero-view-page .hero-sheet{
+  max-width:1040px;
+  width:calc(100% - 48px);
+  margin:0 auto;
+  padding-bottom:56px;
+}
+
+.hero-view-page .title-banner{
+  height:64px;
+  margin:0;
+  border:0 !important;
+  border-radius:18px 18px 0 0 !important;
+  background:linear-gradient(135deg, #332A22, #5A4329) !important;
+  box-shadow:0 16px 36px rgba(54,40,27,.16) !important;
+}
+
+.hero-view-page .banner-title{
+  color:#FFF8EA;
+  font-family:Georgia, "Times New Roman", "Noto Serif KR", serif;
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:0;
+  text-shadow:0 2px 0 rgba(0,0,0,.24);
+}
+
+.hero-view-page .main-2col.hero-main{
+  display:grid !important;
+  grid-template-columns:minmax(260px, .72fr) minmax(0, 1.28fr);
+  gap:24px 28px;
+  align-items:stretch;
+  padding:28px !important;
+  border:1px solid rgba(139,107,66,.24) !important;
+  border-top:0 !important;
+  border-radius:0 0 18px 18px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.12)),
+    rgba(248,244,236,.72) !important;
+  box-shadow:0 18px 42px rgba(54,40,27,.12) !important;
+}
+
+.hero-view-page .hero-main .col-left,
+.hero-view-page .hero-main .col-right{
+  min-width:0;
+}
+
+.hero-view-page .hero-main .col-left{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  align-self:stretch;
+}
+
+.hero-view-page .hero-main .col-right{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-self:stretch;
+}
+
+.hero-view-page .hero-portrait{
+  width:100%;
+  max-width:270px;
+  height:100%;
+  min-height:438px;
+  margin:0;
+  border:1px solid rgba(139,107,66,.26) !important;
+  border-radius:18px !important;
+  background:
+    radial-gradient(circle at 50% 32%, rgba(255,255,255,.56), rgba(255,255,255,0) 62%),
+    rgba(238,230,215,.74) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.74), 0 14px 32px rgba(54,40,27,.1);
+}
+
+.hero-view-page .hero-portrait img{
+  width:100%;
+  height:100%;
+  padding:18px;
+  object-fit:contain;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+
+.hero-view-page .hero-meta{
+  width:100%;
+}
+
+.hero-view-page .hero-troop-area{
+  display:flex !important;
+  align-items:center;
+  gap:10px;
+}
+
+.hero-view-page .hero-troop-area:empty{
+  display:none !important;
+}
+
+.hero-view-page .hero-troop-area::before{
+  content:"병종";
+  flex:0 0 auto;
+  color:#5B5248;
+  font-size:13px;
+  font-weight:800;
+}
+
+.hero-view-page .hero-troop-chip{
+  flex:0 1 auto;
+  min-height:56px;
+  padding:8px 12px;
+  flex-direction:row;
+  gap:10px;
+  border:1px solid rgba(139,107,66,.24) !important;
+  border-radius:14px !important;
+  background:rgba(248,244,236,.74) !important;
+  box-shadow:none !important;
+}
+
+.hero-view-page .hero-troop-chip img{
+  width:42px;
+  height:42px;
+}
+
+.hero-view-page .hero-section{
+  width:100%;
+  padding:24px !important;
+  border:1px solid rgba(139,107,66,.22) !important;
+  border-radius:16px !important;
+  background:rgba(248,244,236,.62) !important;
+  box-sizing:border-box;
+}
+
+.hero-view-page .hero-main .hero-section{
+  flex:0 0 auto;
+  min-height:0;
+}
+
+.hero-view-page .section-title{
+  margin:0 0 16px !important;
+  color:#332C25;
+  font-family:Georgia, "Times New Roman", "Noto Serif KR", serif;
+  font-size:20px;
+  font-weight:800;
+}
+
+.hero-view-page .section-title::before{
+  content:"" !important;
+  display:inline-block !important;
+  width:7px;
+  height:7px;
+  margin-right:10px;
+  border-radius:50%;
+  background:#8B6B42;
+  transform:translateY(-2px);
+}
+
+.hero-view-page .section-title::after,
+.hero-view-page .section-dot{
+  content:none !important;
+  display:none !important;
+}
+
+.hero-view-page .hero-desc{
+  min-height:72px;
+  padding:16px 18px;
+  border:1px solid rgba(139,107,66,.18) !important;
+  border-radius:14px !important;
+  background:rgba(255,253,248,.48) !important;
+  color:#2F2922;
+  font-size:15px;
+  line-height:1.75;
+}
+
+.hero-view-page .hero-usage-section{
+  margin-top:0 !important;
+}
+
+.hero-view-page #contentBox.hero-desc,
+.hero-view-page #usageBox.hero-desc{
+  height:auto !important;
+}
+
+.hero-view-page #talentWrap.sheet-section{
+  grid-column:1 / -1;
+  width:100%;
+  max-width:none;
+  margin:4px 0 0;
+  padding:26px !important;
+  border:1px solid rgba(139,107,66,.22) !important;
+  border-radius:16px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.08)),
+    rgba(248,244,236,.72) !important;
+  box-shadow:0 16px 36px rgba(54,40,27,.1) !important;
+  box-sizing:border-box;
+  flex:none;
+  min-height:0;
+}
+
+.hero-view-page .hero-talents-stack{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:16px;
+  padding:16px;
+  border:1px solid rgba(139,107,66,.18);
+  border-radius:16px;
+  background:rgba(255,253,248,.36);
+}
+
+.hero-view-page .talent-tier{
+  min-height:136px;
+  padding:16px;
+  border:1px solid rgba(139,107,66,.2) !important;
+  border-radius:14px !important;
+  background:rgba(255,253,248,.42) !important;
+}
+
+.hero-view-page .talent-tier-badge{
+  border:1px solid rgba(139,107,66,.34) !important;
+  background:#E9DDC8 !important;
+  color:#332C25;
+  font-size:13px;
+}
+
+.hero-view-page .talent-chip{
+  border:1px solid rgba(139,107,66,.28) !important;
+  border-radius:999px !important;
+  background:rgba(248,244,236,.8) !important;
+  font-size:13px;
+  font-weight:800;
+}
+
+.hero-view-page .right-actions{
+  margin-top:16px;
+}
+
+.hero-view-page .hero-sheet-actions{
+  position:relative !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:max-content !important;
+  max-width:calc(100% - 48px) !important;
+  grid-column:1 / -1 !important;
+  justify-self:end !important;
+  margin:8px 0 0 auto !important;
+  padding:0 !important;
+  display:flex !important;
+  justify-content:flex-end !important;
+  align-items:center !important;
+  gap:10px !important;
+}
+
+.hero-view-page .hero-sheet-actions .hero-edit-btn,
+.hero-view-page .hero-sheet-actions .danger-btn{
+  min-width:58px;
+  min-height:40px;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  line-height:1 !important;
+  padding:0 16px !important;
+}
+
+.hero-view-page .hero-troop-area{
+  justify-content:flex-start !important;
+}
+
+.hero-view-page .hero-troop-area::before{
+  content:none !important;
+  display:none !important;
+}
+
+.hero-view-page .hero-troop-chip{
+  margin-left:0 !important;
+}
+
+@media (max-width:860px){
+  .hero-view-page .hero-sheet{
+    width:calc(100% - 28px);
+  }
+
+  .hero-view-page .main-2col.hero-main{
+    grid-template-columns:1fr;
+    padding:20px !important;
+  }
+
+  .hero-view-page .hero-portrait{
+    max-width:240px;
+    height:320px;
+    min-height:320px;
+  }
+
+  .hero-view-page .hero-main .hero-section{
+    min-height:0;
+  }
+
+  .hero-view-page .hero-desc{
+    min-height:72px;
+  }
+
+  .hero-view-page #talentWrap.sheet-section{
+    width:100%;
+    margin:4px 0 0;
+  }
+
+  .hero-view-page .hero-talents-stack{
+    grid-template-columns:1fr;
+  }
+}

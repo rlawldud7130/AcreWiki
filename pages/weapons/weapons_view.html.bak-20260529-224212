@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>무기 - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css" />
+  <link rel="stylesheet" href="../../pages.css" />
+  <link rel="stylesheet" href="./weapons.css" />
+</head>
+<body>
+  <header>
+    <a href="./weapons.html" class="back">←</a>
+
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="에이커 위키 로고" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="stack">
+    <h2 id="titleBox" class="page-title">로딩중...</h2>
+
+    <section class="weapon-view-card">
+      <div class="weapon-view-left">
+        <div class="weapon-view-icon">
+          <img id="imageBox" alt="" style="display:none;" />
+        </div>
+      </div>
+
+      <div class="weapon-view-right">
+        <div id="statLine" class="weapon-view-stat" style="display:none;"></div>
+
+        <div id="contentBox" class="weapon-view-content"></div>
+
+        <!-- ✅ 추천 병종 -->
+        <div id="usedByWrap" class="weapon-usedby" style="display:none;">
+          <div class="weapon-usedby-title">이 무기를 사용하는 병종</div>
+          <div id="usedByBox" class="weapon-usedby-list"></div>
+        </div>
+
+        <div class="weapon-view-actions">
+          <button id="deleteBtn" class="danger-btn" style="display:none;">삭제</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260529-login-redirect"></script>
+
+  <!-- ✅ 파일명 반드시 일치 -->
+  <script type="module" src="./view_base.js"></script>
+</body>
+</html>

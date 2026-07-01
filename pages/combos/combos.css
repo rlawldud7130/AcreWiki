@@ -1,0 +1,883 @@
+.combos-page .page-header{
+  margin-bottom:8px;
+}
+
+.combos-main{
+  width:min(1280px, calc(100% - 24px));
+  margin:0 auto 72px;
+  display:block !important;
+}
+
+.combos-shell{
+  width:100%;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.combos-title-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:24px;
+}
+
+.combo-view-count{
+  flex:0 0 auto;
+  color:#6B6258;
+  font-size:13px;
+  font-weight:900;
+}
+
+.combos-shell .page-title{
+  margin:0;
+  color:#2F2922;
+  font-family:Georgia, "Times New Roman", "Noto Serif KR", serif;
+  font-size:30px;
+  font-weight:900;
+  line-height:1.2;
+}
+
+.combo-add-btn{
+  width:min(720px, 100%) !important;
+  max-width:720px !important;
+  min-height:58px !important;
+  height:58px !important;
+  margin:28px auto 0 !important;
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  padding:0 24px !important;
+  box-sizing:border-box;
+  border:1px solid rgba(139,107,66,.32);
+  border-radius:16px !important;
+  background:rgba(248,244,236,.9);
+  color:#2F2922;
+  font-size:16px;
+  font-weight:900;
+  line-height:1.3;
+  text-align:center;
+  text-decoration:none;
+  box-shadow:0 8px 22px rgba(54,40,27,.08);
+}
+
+.combo-add-btn:hover{
+  border-color:#8B6B42;
+  background:#F3E7CF;
+}
+
+.combo-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));
+  gap:12px;
+}
+
+.combo-list:not(:empty){
+  border:1px solid rgba(139,107,66,.24);
+  border-radius:18px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,.12)),
+    rgba(248,244,236,.74);
+  box-shadow:0 18px 42px rgba(54,40,27,.12);
+  padding:20px;
+  box-sizing:border-box;
+}
+
+.combo-card{
+  display:grid;
+  gap:8px;
+  padding:10px;
+  border:1px solid rgba(139,107,66,.25);
+  border-radius:16px;
+  background:rgba(255,250,240,.58);
+  color:#2F2922;
+  text-decoration:none;
+  box-shadow:0 8px 20px rgba(54,40,27,.08);
+}
+
+.combo-card:hover{
+  background:#FBF7EC;
+  border-color:rgba(139,107,66,.52);
+}
+
+.combo-card-troops{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+
+.combo-troop-chip{
+  min-height:70px;
+  display:grid;
+  place-items:center;
+  gap:4px;
+  padding:8px 4px;
+  border:1px solid rgba(139,107,66,.2);
+  border-radius:14px;
+  background:rgba(248,244,236,.72);
+  text-align:center;
+  font-size:12px;
+  font-weight:900;
+}
+
+.combo-troop-chip img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.combo-card-author{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color:#6B6258;
+  font-size:12px;
+  font-weight:800;
+}
+
+.combo-card-author-name{
+  min-width:0;
+  overflow:hidden;
+  text-align:left;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.combo-card-views{
+  flex:0 0 auto;
+  text-align:right;
+}
+
+.combos-empty{
+  min-height:180px;
+  display:grid;
+  place-items:center;
+  border:1px dashed rgba(139,107,66,.35);
+  border-radius:16px;
+  background:rgba(255,250,240,.42);
+  color:#6B6258;
+  font-size:16px;
+  font-weight:800;
+}
+
+.combo-form{
+  display:grid;
+  gap:28px;
+}
+
+.combo-section{
+  display:grid;
+  gap:14px;
+}
+
+.combo-section-title{
+  margin:0;
+  color:#3A2A14;
+  font-size:20px;
+  font-weight:900;
+}
+
+.combo-section-note{
+  margin:-6px 0 0;
+  color:#716352;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.5;
+}
+
+.combo-picker-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));
+  gap:12px;
+}
+
+.combo-pick-card{
+  position:relative;
+  min-height:112px;
+  display:grid;
+  place-items:center;
+  gap:8px;
+  padding:10px 6px;
+  border:1px solid rgba(139,107,66,.22);
+  border-radius:14px;
+  background:rgba(255,250,240,.5);
+  color:#2F2922;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.combo-pick-card.selected{
+  border-color:#8B6B42;
+  box-shadow:inset 0 0 0 2px rgba(139,107,66,.35);
+  background:#FBF7EC;
+}
+
+.combo-selected-badge{
+  position:absolute;
+  right:6px;
+  bottom:6px;
+  padding:3px 7px;
+  border-radius:999px;
+  background:#3F3428;
+  color:#FFF8EA;
+  font-size:11px;
+  font-weight:900;
+  line-height:1;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+
+.combo-pick-card img{
+  width:56px;
+  height:56px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.combo-selected-list{
+  display:grid;
+  gap:12px;
+}
+
+.combo-selected-item{
+  display:grid;
+  grid-template-columns:72px minmax(0, 1fr);
+  gap:12px;
+  align-items:start;
+  padding:12px;
+  border:1px solid rgba(139,107,66,.22);
+  border-radius:14px;
+  background:rgba(248,244,236,.64);
+}
+
+.combo-selected-item img{
+  width:56px;
+  height:56px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.combo-selected-name{
+  margin-bottom:8px;
+  font-weight:900;
+}
+
+.combo-selected-item textarea,
+.combo-main-input{
+  width:100%;
+  min-height:76px;
+  padding:12px;
+  border:1px solid rgba(139,107,66,.28);
+  border-radius:12px;
+  background:rgba(255,250,240,.72);
+  box-sizing:border-box;
+  font:inherit;
+  resize:vertical;
+}
+
+.combo-form-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+
+.farming-squad-list{
+  display:grid;
+  gap:18px;
+  width:100%;
+  min-width:0;
+}
+
+.farming-set-card{
+  display:grid;
+  gap:14px;
+  min-width:0;
+  padding:16px;
+  border:1px solid rgba(139,107,66,.24);
+  border-radius:18px;
+  background:rgba(248,244,236,.5);
+}
+
+.farming-set-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.farming-set-title{
+  margin:0;
+  color:#3A2A14;
+  font-size:18px;
+  font-weight:900;
+}
+
+.farming-set-remove{
+  min-height:34px !important;
+  padding:0 12px !important;
+  border-radius:10px !important;
+  color:#6B3029 !important;
+  font-size:13px !important;
+}
+
+.farming-set-description{
+  width:100%;
+  min-height:76px;
+  padding:12px 14px;
+  border:1px solid rgba(139,107,66,.28);
+  border-radius:12px;
+  background:rgba(255,250,240,.72);
+  color:#2F2922;
+  font:inherit;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.55;
+  resize:vertical;
+  box-sizing:border-box;
+}
+
+.farming-set-squads{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap:14px;
+  min-width:0;
+}
+
+.farming-squad-add{
+  justify-self:start;
+  min-height:42px !important;
+  padding:0 18px !important;
+  border-radius:12px !important;
+  font-size:14px !important;
+  font-weight:900 !important;
+}
+
+.farming-squad-card{
+  display:grid;
+  gap:12px;
+  min-width:0;
+  padding:14px;
+  border:1px solid rgba(139,107,66,.24);
+  border-radius:16px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.08)),
+    rgba(246,238,221,.66);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);
+}
+
+.farming-squad-title{
+  margin:0;
+  color:#3A2A14;
+  font-size:16px;
+  font-weight:900;
+}
+
+.farming-field{
+  display:grid;
+  gap:6px;
+  color:#5C4C39;
+  font-size:13px;
+  font-weight:900;
+}
+
+.farming-field select{
+  min-height:40px;
+  padding:0 12px;
+  border:1px solid rgba(139,107,66,.3);
+  border-radius:10px;
+  background:rgba(255,250,240,.8);
+  color:#2F2922;
+  font:inherit;
+}
+
+.farming-troop-counts{
+  display:grid;
+  gap:8px;
+}
+
+.farming-soldier-row{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) 64px minmax(0, 1fr) 34px;
+  gap:8px;
+  align-items:center;
+  min-width:0;
+}
+
+.farming-soldier-row select,
+.farming-soldier-row input{
+  width:100%;
+  height:38px;
+  min-height:38px;
+  padding:0 10px !important;
+  border:1px solid rgba(139,107,66,.28) !important;
+  border-radius:10px !important;
+  background:rgba(255,250,240,.78) !important;
+  color:#2F2922;
+  font:inherit;
+  font-size:13px !important;
+  font-weight:800 !important;
+  box-sizing:border-box;
+}
+
+.farming-soldier-row input{
+  text-align:center;
+}
+
+.farming-row-remove{
+  width:34px !important;
+  min-width:34px;
+  min-height:34px !important;
+  height:34px;
+  padding:0 !important;
+  border-radius:10px !important;
+  color:#6B3029 !important;
+}
+
+.farming-row-add{
+  justify-self:start;
+  min-height:34px !important;
+  padding:0 12px !important;
+  border-radius:10px !important;
+  font-size:13px !important;
+  font-weight:900 !important;
+}
+
+.farming-troop-count-row{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) 68px;
+  gap:8px;
+  align-items:center;
+  color:#3A2A14;
+  font-size:14px;
+  font-weight:900;
+}
+
+.farming-troop-count-row input{
+  width:100%;
+  height:38px;
+  border:1px solid rgba(139,107,66,.28);
+  border-radius:10px;
+  background:rgba(255,250,240,.78);
+  color:#2F2922;
+  font:inherit;
+  font-weight:900;
+  text-align:center;
+  box-sizing:border-box;
+}
+
+.farming-total{
+  justify-self:end;
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(63,52,40,.1);
+  color:#5C4C39;
+  font-size:12px;
+  font-weight:900;
+}
+
+.farming-total.invalid{
+  background:rgba(185,28,28,.13);
+  color:#8A1F1F;
+}
+
+.farming-empty{
+  margin:0;
+  color:#8B7B68;
+  font-size:13px;
+  font-weight:800;
+}
+
+.combo-view-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:flex-end;
+  margin-top:22px;
+  padding-top:4px;
+}
+
+.combo-edit-btn,
+.combo-delete-btn{
+  min-height:38px;
+  align-items:center;
+  justify-content:center;
+  padding:0 14px;
+  border-radius:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.combo-edit-btn{
+  border:1px solid rgba(139,107,66,.42);
+  background:rgba(248,244,236,.86);
+  color:#3A2A14;
+}
+
+.combo-delete-btn{
+  border:1px solid rgba(185,28,28,.46);
+  background:rgba(185,28,28,.08);
+  color:#7F1D1D;
+}
+
+.combo-detail-list{
+  display:grid;
+  gap:12px;
+}
+
+.combo-detail-group{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  align-items:start;
+  padding:12px;
+  border:1px solid rgba(139,107,66,.18);
+  border-radius:16px;
+  background:rgba(255,250,240,.42);
+}
+
+.combo-view-desc{
+  min-height:0;
+  padding:10px 12px;
+  border:1px solid rgba(139,107,66,.18);
+  border-radius:12px;
+  background:rgba(255,250,240,.58);
+  color:#3A3027;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.7;
+  white-space:pre-wrap;
+}
+
+.combo-slot-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+
+.combo-slot{
+  width:74px;
+  height:74px;
+  display:grid;
+  place-items:center;
+  border:3px solid rgba(255,255,255,.72);
+  border-radius:14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.06)),
+    rgba(230,211,178,.74);
+  box-shadow:
+    inset 0 0 0 2px rgba(139,107,66,.16),
+    0 3px 0 rgba(54,40,27,.16);
+}
+
+.combo-slot-link{
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.combo-slot-link:hover{
+  transform:translateY(-2px);
+  border-color:rgba(139,107,66,.5);
+  box-shadow:
+    inset 0 0 0 2px rgba(139,107,66,.22),
+    0 7px 14px rgba(54,40,27,.18);
+}
+
+.combo-slot img{
+  width:54px;
+  height:54px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.combo-detail-group-heroes .combo-slot{
+  width:111px;
+  height:166px;
+  padding:8px;
+  box-sizing:border-box;
+  align-content:center;
+}
+
+.combo-detail-group-heroes .combo-slot img{
+  width:88px;
+  height:132px;
+}
+
+.combo-slot-name{
+  display:none;
+}
+
+.combo-summary{
+  min-height:0;
+  line-height:1.75;
+  white-space:pre-wrap;
+}
+
+.combo-farming-view-list{
+  display:grid;
+  gap:10px;
+}
+
+.combo-farming-set{
+  display:grid;
+  gap:10px;
+}
+
+.combo-farming-set + .combo-farming-set{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid rgba(139,107,66,.18);
+}
+
+.combo-farming-set-title{
+  margin:0;
+  color:#3A2A14;
+  font-size:16px;
+  font-weight:900;
+}
+
+.combo-farming-set-description{
+  padding:14px 16px;
+  min-height:auto;
+  font-size:15px;
+  line-height:1.7;
+}
+
+.combo-farming-view-card{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr);
+  gap:0;
+  align-items:center;
+  padding:12px 14px;
+  border:1px solid rgba(139,107,66,.2);
+  border-radius:14px;
+  background:rgba(230,218,196,.58);
+}
+
+.combo-farming-view-title{
+  margin:0;
+  color:#3A2A14;
+  font-size:16px;
+  font-weight:900;
+}
+
+.combo-farming-lineup{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  align-items:center;
+}
+
+.combo-farming-unit{
+  position:relative;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+}
+
+.combo-compact-icon{
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border-radius:6px;
+  background:transparent;
+}
+
+.combo-compact-icon img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.combo-farming-unit-hero .combo-compact-icon{
+  border-bottom:0;
+}
+
+.combo-farming-unit-troop .combo-compact-icon{
+  border-bottom:0;
+}
+
+.combo-farming-unit-weapon{
+  position:absolute;
+  right:-4px;
+  top:-5px;
+  width:21px;
+  height:21px;
+  display:grid;
+  place-items:center;
+  border-radius:4px;
+  background:rgba(255,248,234,.92);
+  box-shadow:0 1px 4px rgba(54,40,27,.22);
+}
+
+.combo-farming-unit-weapon .combo-compact-icon{
+  width:21px;
+  height:21px;
+}
+
+.combo-farming-unit-weapon .combo-compact-icon img{
+  width:19px;
+  height:19px;
+}
+
+.combo-compact-icon-exclusive{
+  background:#151515 !important;
+  border:1px solid rgba(255,248,234,.28);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.32);
+}
+
+.combo-compact-icon-exclusive::before{
+  content:"";
+  width:9px;
+  height:9px;
+  border:2px solid #F8F1E4;
+  border-left:0;
+  border-bottom:0;
+  transform:rotate(45deg);
+  opacity:.9;
+}
+
+.combo-farming-count{
+  position:absolute;
+  right:-5px;
+  bottom:-5px;
+  min-width:28px;
+  padding:3px 6px;
+  border-radius:999px;
+  background:#3F3428;
+  color:#FFF8EA;
+  font-size:11px;
+  font-weight:900;
+  line-height:1;
+  text-align:center;
+}
+
+.combo-farming-total{
+  align-self:center;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(63,52,40,.1);
+  color:#5C4C39;
+  font-size:12px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.combos-admin-page .admin-form{
+  display:grid;
+  gap:48px;
+}
+
+.combos-admin-page .combo-section{
+  gap:22px;
+}
+
+.combos-admin-page .combo-picker-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));
+  gap:16px;
+}
+
+.combos-admin-page .combo-pick-card{
+  min-height:118px;
+  padding:12px 8px 26px;
+  border:1px solid rgba(139,107,66,.28);
+  border-radius:14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.08)),
+    rgba(246,238,221,.74);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);
+  color:#2F2922;
+  font-size:13px;
+  line-height:1.25;
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.combos-admin-page .combo-pick-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(139,107,66,.55);
+  background:#FBF7EC;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.52),
+    0 8px 16px rgba(54,40,27,.12);
+}
+
+.combos-admin-page .combo-pick-card.selected{
+  border-color:#8B6B42;
+  background:#F7EEDC;
+  box-shadow:
+    inset 0 0 0 2px rgba(139,107,66,.45),
+    0 8px 18px rgba(54,40,27,.14);
+}
+
+.combos-admin-page .combo-pick-card img{
+  width:64px;
+  height:64px;
+}
+
+.combos-admin-page .combo-selected-badge{
+  right:8px;
+  bottom:8px;
+  padding:4px 8px;
+  background:#3F3428;
+  color:#FFF8EA;
+  border:1px solid rgba(255,248,234,.34);
+}
+
+.combos-admin-page .combo-main-input{
+  min-height:96px;
+  padding:16px 18px;
+  border-radius:14px;
+  background:rgba(255,250,240,.72);
+}
+
+.combos-admin-page .combo-summary-input{
+  min-height:140px;
+}
+
+.combos-admin-page .combo-form-actions{
+  margin-top:-14px;
+}
+
+@media (max-width: 720px){
+  .combos-shell{
+    padding:20px;
+  }
+
+  .combos-title-row,
+  .combo-form-actions{
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  .combo-card-troops{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .combos-admin-page .combo-picker-grid{
+    grid-template-columns:repeat(auto-fill, minmax(82px, 1fr));
+    gap:12px;
+  }
+
+  .combos-admin-page .combo-pick-card{
+    min-height:106px;
+  }
+
+  .farming-soldier-row{
+    grid-template-columns:1fr 58px;
+  }
+
+  .farming-soldier-row .farming-weapon-select{
+    grid-column:1 / -2;
+  }
+
+}

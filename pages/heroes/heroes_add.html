@@ -1,0 +1,157 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/kakao-external.js?v=20260617_kakao_external"></script>
+  <script defer src="/wiki-nav.js?v=20260618_recruit_bubble_always_below"></script>
+<title>영웅 추가 - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="../../pages.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="../../codex.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="./heroes.css?v=20260618_hero_spacing_visible" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346010310432816"
+     crossorigin="anonymous"></script>
+</head>
+<body class="hero-add-page">
+  <header>
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="에이커 위키 로고" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="stack">
+    <section class="admin-hero hero-add-hero">
+      <div class="hero-copy">
+        <p class="admin-eyebrow">ARENA NTA EDITOR</p>
+        <h2 class="admin-page-title">영웅 추가</h2>
+      </div>
+    </section>
+
+    <div class="card wide card-left hero-add-card">
+      <div class="hero-layout">
+        <section>
+        <div class="hero-subtitle">영웅 이미지 선택</div>
+        <div id="heroPalette" class="hero-palette"></div>
+
+        <div class="hero-subtitle" style="margin-top:12px;">병종 선택</div>
+        <div id="troopPick" class="troop-pick troop-pick--img"></div>
+        <div class="hero-picked-empty" id="troopHint" style="margin-top:6px;">
+            병종을 1개 선택하세요.
+        </div>
+        </section>
+
+
+        <section>
+          <div class="hero-subtitle">선택됨</div>
+
+          <div class="hero-picked" id="pickedBox">
+            <div class="hero-picked-empty" id="pickedEmpty">이미지를 선택하세요.</div>
+            <img id="pickedImg" alt="" style="display:none;" />
+          </div>
+
+            <form id="addForm" class="form-stack" style="margin-top:12px;">
+            <input id="titleInput"
+                placeholder="제목(이미지 이름으로 자동 생성)"
+                readonly
+                disabled />
+
+            <label class="hero-tier-field">
+              <span class="hero-subtitle">영웅 등급</span>
+              <select id="tierInput" class="input">
+                <option value="S">S</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E" selected>E</option>
+              </select>
+            </label>
+
+            <textarea id="contentInput" placeholder="특성"></textarea>
+            <textarea id="usageInput" placeholder="운용법"></textarea>
+
+            <div class="hero-subtitle" style="margin-top:6px;">추천 재능</div>
+
+            <div class="talent-block">
+                <div class="talent-head">
+                <div class="talent-label">고급</div>
+                <button type="button" class="talent-add-btn" data-tier="high">+ 추가</button>
+                </div>
+                <div id="talentHighList" class="talent-list"></div>
+            </div>
+
+            <div class="talent-block">
+                <div class="talent-head">
+                <div class="talent-label">중급</div>
+                <button type="button" class="talent-add-btn" data-tier="mid">+ 추가</button>
+                </div>
+                <div id="talentMidList" class="talent-list"></div>
+            </div>
+
+            <div class="talent-block">
+                <div class="talent-head">
+                <div class="talent-label">하급</div>
+                <button type="button" class="talent-add-btn" data-tier="low">+ 추가</button>
+                </div>
+                <div id="talentLowList" class="talent-list"></div>
+            </div>
+
+            <button type="submit">저장</button>
+            </form>
+
+
+          <div id="msg" class="viewer-text" style="margin-top:10px;"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260614_audit_logs"></script>
+  <script type="module" src="./heroes_add.js?v=20260614_audit_logs"></script>
+  <footer class="site-request-footer">
+    페이지 수정권한 요청은 <a href="https://open.kakao.com/o/gLo85Ayi" target="_blank" rel="noopener noreferrer">여기</a>에 해주세요.
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>정책 추가 - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css" />
+  <link rel="stylesheet" href="../../pages.css" />
+  <link rel="stylesheet" href="./policy_add.css" />
+</head>
+<body>
+  <header class="page-header">
+    <a class="back" href="./policy.html">←</a>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+
+    <h1 class="logo">
+      <img src="../../img/main.png" alt="에이커 위키 로고" />
+    </h1>
+
+    <div class="page-title">정책 추가</div>
+  </header>
+
+  <main class="page-main">
+
+    <!-- 1) 이미지 선택(무기 추가처럼 위에) -->
+    <section class="card wide pa-card">
+      <div class="pa-section-title">정책 이미지 선택</div>
+      <div id="imgGrid" class="pa-grid"></div>
+      <div id="pickHint" class="pa-hint">이미지를 선택해 주세요.</div>
+    </section>
+
+    <!-- 2) 제목(자동/수정불가) -->
+    <section class="card wide pa-card">
+      <div class="pa-section-title">선택된 정책</div>
+
+      <div class="pa-selected">
+        <div class="pa-selected-thumb" id="selectedThumb" aria-hidden="true"></div>
+
+        <div class="pa-selected-meta">
+          <div class="pa-label">제목(자동)</div>
+          <input id="titleInput" class="input" type="text" readonly />
+          <div class="muted" style="margin-top:6px;">※ 제목은 선택한 이미지 이름으로 자동 설정됩니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) 내용은 맨 아래 -->
+    <section class="card wide pa-card">
+      <div class="pa-section-title">내용</div>
+      <textarea id="contentInput" class="input pa-textarea" rows="8" placeholder="정책 설명을 입력하세요"></textarea>
+
+      <div class="pa-actions">
+        <button id="saveBtn" class="btn">저장</button>
+        <button id="cancelBtn" class="btn muted">취소</button>
+        <span id="statusText" class="muted"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="../../signup.js"></script>
+  <script type="module" src="./policy_add.js"></script>
+</body>
+</html>

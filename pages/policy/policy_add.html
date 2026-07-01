@@ -1,0 +1,130 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/kakao-external.js?v=20260617_kakao_external"></script>
+  <script defer src="/wiki-nav.js?v=20260618_recruit_bubble_always_below"></script>
+<title>정책 추가 - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="../../pages.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="./policy_add.css?v=20260608_policy_description" />
+  <link rel="stylesheet" href="../../codex.css?v=20260612_request_footer_global" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346010310432816"
+     crossorigin="anonymous"></script>
+</head>
+<body class="policy-admin-page">
+  <header class="page-header">
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="에이커 위키 로고" />
+      </a>
+    </h1>
+
+    <section class="admin-hero policy-admin-hero">
+      <div class="hero-crest policy-crest">
+        <span class="policy-crest-mark"></span>
+      </div>
+      <div class="admin-hero-copy hero-copy">
+        <h2 class="admin-page-title">정책 추가</h2>
+      </div>
+    </section>
+  </header>
+
+  <main class="page-main">
+    <section class="card wide pa-card">
+      <div class="pa-chapter">CHAPTER I</div>
+      <div class="pa-section-title">정책 이미지</div>
+      <div id="imgGrid" class="pa-grid"></div>
+      <div id="pickHint" class="pa-hint">이미지를 선택해 주세요.</div>
+    </section>
+
+    <section class="card wide pa-card">
+      <div class="pa-chapter">CHAPTER II</div>
+      <div class="pa-section-title">정책 정보</div>
+
+      <div class="pa-info-grid">
+        <div class="pa-selected-thumb" id="selectedThumb" aria-hidden="true"></div>
+
+        <div class="pa-selected-meta">
+          <div class="pa-label">제목</div>
+          <input id="titleInput" class="input" type="text" readonly />
+        </div>
+
+        <label class="pa-tier-field">
+          <span class="pa-label">정책 등급</span>
+          <select id="tierInput" class="input">
+            <option value="">선택</option>
+            <option value="S">S</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card wide pa-card">
+      <div class="pa-chapter">CHAPTER III</div>
+      <div class="pa-section-title">내용</div>
+      <textarea id="contentInput" class="input pa-textarea" rows="8" placeholder="정책 내용을 입력하세요."></textarea>
+
+      <div class="pa-section-title pa-sub-section-title">설명</div>
+      <textarea id="descriptionInput" class="input pa-textarea pa-description-textarea" rows="5" placeholder="정책 설명을 입력하세요."></textarea>
+
+      <div class="pa-actions">
+        <button id="saveBtn" class="btn">저장</button>
+        <button id="cancelBtn" class="btn muted">취소</button>
+        <span id="statusText" class="muted"></span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260614_audit_logs"></script>
+  <script type="module" src="./policy_add.js?v=20260614_audit_logs"></script>
+  <footer class="site-request-footer">
+    페이지 수정권한 요청은 <a href="https://open.kakao.com/o/gLo85Ayi" target="_blank" rel="noopener noreferrer">여기</a>에 해주세요.
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

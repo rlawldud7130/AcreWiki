@@ -1,0 +1,1450 @@
+/* =========================
+   heroes.css (영웅 전용)
+   - LIST: 영웅 목록(카드 그리드) + 추가 카드(+)
+   - ADD : 영웅 추가(이미지 팔레트 + 병종 선택 + 추천재능)
+   - VIEW: 영웅 상세(큰 이미지/병종칩/특성/추천재능/삭제)
+   ========================= */
+
+
+/* ======================================================
+   LIST (heroes.html)
+   ====================================================== */
+.heroes-list-page .heroes-list-shell{
+  width:min(1120px, calc(100% - 32px));
+  max-width:1120px;
+  margin:0 auto;
+  padding-bottom:64px;
+}
+
+.heroes-list-page .hero-tier-sortbar{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:0 0 8px;
+}
+
+.heroes-list-page .hero-tier-mode-help{
+  width:min(720px, 100%);
+  margin:0 auto 14px;
+  padding:0 18px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#5f4a2d;
+  font-size:15px;
+  font-weight:900;
+  line-height:1.45;
+  text-align:center;
+  box-shadow:none;
+}
+
+.heroes-list-page .hero-tier-mode-btn{
+  min-width:96px;
+  min-height:42px;
+  padding:0 18px;
+  border:1px solid rgba(139,107,66,.28);
+  border-radius:999px;
+  background:rgba(248,246,241,.78);
+  color:#3a2a14;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 6px 14px rgba(54,40,27,.06);
+  transition:background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.heroes-list-page .hero-tier-mode-btn.active{
+  border-color:#6f5432 !important;
+  background:linear-gradient(180deg, #9a7447, #6f5432) !important;
+  color:#fff8ea !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 8px 20px rgba(54,40,27,.18) !important;
+  transform:translateY(-1px) !important;
+}
+
+.heroes-list-page .hero-tier-mode-btn[aria-pressed="true"]{
+  border-color:#6f5432 !important;
+  background:linear-gradient(180deg, #9a7447, #6f5432) !important;
+  color:#fff8ea !important;
+}
+
+.heroes-list-page .heroes-list-hero{
+  width:100%;
+  margin:0 auto 32px;
+  padding:30px 34px 28px;
+  box-sizing:border-box;
+  border:1px solid rgba(83,65,45,.22);
+  border-radius:20px;
+  background:
+    linear-gradient(135deg, rgba(52,42,34,.92), rgba(91,67,42,.86)),
+    #3B3026;
+  box-shadow:0 18px 42px rgba(54,40,27,.14);
+  color:#F8F1E4;
+}
+
+.heroes-list-page .heroes-list-kicker{
+  margin:0 0 9px;
+  color:#D7C39B;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+
+.heroes-list-page .page-title{
+  margin:0 !important;
+  color:#FFF8EA !important;
+  text-shadow:0 2px 0 rgba(0,0,0,.18);
+}
+
+.heroes-list-page .page-title::after{
+  background:linear-gradient(90deg, #D7C39B, transparent) !important;
+}
+
+.heroes-list-page .heroes-list-desc{
+  margin:16px 0 0;
+  max-width:560px;
+  color:rgba(248,241,228,.78);
+  font-size:15px;
+  line-height:1.7;
+}
+
+#pageGrid.cardGrid{
+  display:grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)) !important;
+  gap:22px !important;
+  max-width:1120px !important;
+  margin:0 auto !important;
+  justify-items:stretch !important;
+  align-items:stretch !important;
+}
+
+#pageGrid .card{
+  width:100% !important;
+  max-width:96px !important;
+  aspect-ratio:auto !important;
+  min-height:144px !important;
+  height:auto !important;
+  justify-self:center !important;
+
+  padding:9px 8px 9px !important;
+
+  display:flex !important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+
+  overflow:hidden;
+  box-sizing:border-box;
+  border-radius:18px !important;
+}
+
+#pageGrid #pageList{
+  display:contents !important;
+}
+
+#pageGrid a.card{
+  position:relative;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.14)),
+    rgba(248,244,236,.86) !important;
+  border:1px solid rgba(117,91,58,.24) !important;
+  text-decoration:none;
+  color:#302820;
+  box-shadow:0 12px 30px rgba(54,40,27,.09) !important;
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+#pageGrid a.card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(139,107,66,.58) !important;
+  background:#FBF7EC !important;
+  box-shadow:0 18px 36px rgba(54,40,27,.14) !important;
+}
+
+#pageGrid .hero-card-art{
+  width:76px;
+  height:96px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(117,91,58,.18);
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255,255,255,.54), rgba(255,255,255,0) 62%),
+    rgba(232,222,204,.58);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+#pageGrid a.card img{
+  width:64px;
+  height:84px;
+  object-fit:contain;
+  image-rendering: pixelated;
+  display:block;
+  padding:0;
+  box-sizing:border-box;
+}
+
+#pageGrid .hero-card-name{
+  width:100%;
+  min-height:20px;
+  color:#2F2922;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.35;
+  text-align:center;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+
+.heroes-list-page #pageGrid a.card.hero-card-op{
+  border-color:#dc2626 !important;
+  border-width:2px !important;
+}
+
+.heroes-list-page .hero-card-badge{
+  position:absolute;
+  left:50%;
+  bottom:5px;
+  transform:translateX(-50%);
+  height:18px;
+  min-width:28px;
+  padding:0 7px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:4px;
+  color:#fff;
+  font-size:11px;
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:.02em;
+  box-shadow:0 2px 6px rgba(54,40,27,.16);
+  pointer-events:none;
+}
+
+.heroes-list-page .hero-card-badge-op{
+  background:#dc2626;
+}
+
+#pageGrid .card:where(:not(a)){
+  background: rgba(248,244,236,.72) !important;
+  border:1px dashed rgba(117,91,58,.32) !important;
+  color:#3a2a14;
+  font-weight:900;
+  text-align:center;
+  padding:10px !important;
+  line-height:1.25;
+  word-break: keep-all;
+}
+
+#pageGrid #addCard.card{
+  border:1px dashed rgba(139,107,66,.55) !important;
+  background:rgba(248,244,236,.56) !important;
+  cursor:pointer;
+  min-height:144px !important;
+  max-width:96px !important;
+}
+#pageGrid #addCard.card:hover{
+  background:#EFE3CF !important;
+  border-color:rgba(139,107,66,.85) !important;
+}
+#pageGrid #addCard .plus{
+  width:54px;
+  height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  border:1px solid rgba(139,107,66,.42);
+  background:rgba(255,255,255,.35);
+  color:#6A5234;
+  font-size:28px;
+  font-weight:1000;
+  line-height:1;
+}
+
+.heroes-list-page .heroes-empty-card{
+  grid-column:1 / -1;
+  min-height:180px !important;
+}
+
+.heroes-list-page #pageGrid.cardGrid{
+  display:block !important;
+}
+
+.heroes-list-page #pageList{
+  display:block !important;
+}
+
+.heroes-list-page .hero-tier-group{
+  width:100%;
+  min-height:96px;
+  display:grid;
+  grid-template-columns:48px minmax(0, 1fr);
+  align-items:stretch;
+  margin:0 0 12px;
+  overflow:visible;
+  border:1px solid rgba(139,107,66,.22);
+  border-radius:16px;
+  background:rgba(248,244,236,.56);
+  box-shadow:0 8px 22px rgba(54,40,27,.06);
+}
+
+.heroes-list-page .hero-tier-head{
+  margin:0;
+  padding:0;
+}
+
+.heroes-list-page .hero-tier-pill{
+  width:100%;
+  height:100%;
+  min-height:96px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:15px 0 0 15px;
+  color:#181511;
+  font-size:20px;
+  font-weight:900;
+}
+
+.heroes-list-page .hero-tier-grid{
+  min-height:96px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(92px, 1fr));
+  align-items:center;
+  justify-content:start;
+  gap:12px;
+  padding:12px 16px;
+  box-sizing:border-box;
+}
+
+.heroes-list-page .hero-tier-grid:empty::before{
+  content:"등록된 영웅 없음";
+  color:var(--codex-muted, #6B6258);
+  font-size:14px;
+  font-weight:700;
+}
+
+.heroes-list-page .hero-card-tier,
+.hero-view-page .hero-view-tier{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:34px;
+  height:28px;
+  padding:0 10px;
+  border-radius:999px;
+  color:#fff;
+  font-size:14px;
+  font-weight:1000;
+  line-height:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+.heroes-list-page .pill-s,
+.hero-view-page .pill-s{ background:#d9b15a; color:#2C2C2C; }
+.heroes-list-page .pill-a,
+.hero-view-page .pill-a{ background:#dc2626; color:#fff; }
+.heroes-list-page .pill-b,
+.hero-view-page .pill-b{ background:#f59e0b; color:#2C2C2C; }
+.heroes-list-page .pill-c,
+.hero-view-page .pill-c{ background:#1f9d55; color:#fff; }
+.heroes-list-page .pill-d,
+.hero-view-page .pill-d{ background:#2563eb; color:#fff; }
+.heroes-list-page .pill-e,
+.hero-view-page .pill-e{ background:#1e3a8a; color:#fff; }
+
+.hero-view-page .banner-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
+.hero-view-page .hero-view-title-name{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.hero-view-page .hero-view-tier{
+  flex:0 0 auto;
+  height:34px;
+  min-width:42px;
+  border:1px solid rgba(255,255,255,.35);
+  font-size:17px;
+}
+
+.hero-view-page .hero-view-op-badge{
+  flex:0 0 auto;
+  height:28px;
+  min-width:34px;
+  padding:0 10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:6px;
+  background:#dc2626;
+  color:#fff;
+  font-size:13px;
+  font-weight:1000;
+  line-height:1;
+  box-shadow:0 2px 7px rgba(0,0,0,.18);
+}
+
+@media (max-width: 720px){
+  .heroes-list-page .heroes-list-hero{
+    padding:24px 22px;
+    border-radius:16px;
+  }
+
+  #pageGrid.cardGrid{
+    grid-template-columns:repeat(auto-fill, minmax(132px, 1fr)) !important;
+    gap:14px !important;
+  }
+
+  #pageGrid .card,
+  #pageGrid #addCard.card{
+    min-height:136px !important;
+    max-width:92px !important;
+    padding:8px 7px !important;
+  }
+
+  #pageGrid .hero-card-art{
+    width:72px;
+    height:92px;
+  }
+
+  #pageGrid a.card img{
+    width:60px;
+    height:80px;
+  }
+
+  .heroes-list-page .hero-tier-group{
+    grid-template-columns:36px minmax(0, 1fr);
+  }
+
+  .heroes-list-page .hero-tier-pill{
+    font-size:16px;
+  }
+
+  .heroes-list-page .hero-tier-grid{
+    grid-template-columns:repeat(auto-fill, minmax(82px, 1fr));
+    gap:10px;
+    padding:10px;
+  }
+}
+
+
+/* ======================================================
+   ADD (heroes_add.html)
+   ====================================================== */
+.hero-layout{
+  display:grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap:14px;
+  margin:10px 0 6px;
+}
+
+.hero-subtitle{ font-weight:800; margin-bottom:8px; }
+
+.hero-tier-field{
+  display:block;
+}
+
+.hero-tier-field .hero-subtitle{
+  margin:0 0 8px;
+}
+
+.hero-flag-toggle{
+  min-height:48px;
+  padding:0 16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:1px solid rgba(139,107,66,.28);
+  border-radius:12px;
+  background:rgba(248,246,241,.72);
+  color:#3a2a14;
+  font-weight:900;
+  cursor:pointer;
+  user-select:none;
+}
+
+.hero-flag-toggle input{
+  width:18px;
+  height:18px;
+  accent-color:#dc2626;
+}
+
+.hero-flag-toggle:has(input:checked){
+  border-color:rgba(220,38,38,.62);
+  background:rgba(220,38,38,.1);
+  color:#8b1d1d;
+}
+
+.hero-palette{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  max-height:340px;
+  overflow:auto;
+  padding:10px;
+  border:2px solid #d9b15a;
+  background:#f6f1e3;
+}
+
+.hero-item{
+  width:86px;
+  height:86px;
+  border:3px solid #d9b15a;
+  background:#f3eddc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-sizing:border-box;
+  user-select:none;
+  position:relative;
+}
+.hero-item img{
+  width:64px;
+  height:64px;
+  image-rendering: pixelated;
+}
+.hero-item.is-selected{
+  outline:4px solid rgba(255,180,0,.35);
+  border-color:#ffb400;
+}
+
+.hero-item.is-used{
+  cursor:not-allowed;
+  opacity:.85;
+}
+.hero-item.is-used img{
+  filter: grayscale(1);
+  opacity:.7;
+}
+.hero-badge{
+  position:absolute;
+  top:6px;
+  right:6px;
+  font-size:11px;
+  font-weight:1000;
+  padding:2px 6px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.15);
+  background: rgba(255,255,255,.75);
+}
+
+.hero-picked{
+  width:110px;
+  height:110px;
+  border:3px solid #d9b15a;
+  background:#f3eddc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+}
+.hero-picked img{
+  width:86px;
+  height:86px;
+  image-rendering: pixelated;
+}
+.hero-picked-empty{
+  font-size:12px;
+  opacity:.65;
+  text-align:center;
+  padding:8px;
+}
+
+/* 병종 선택(이미지 버튼) */
+.troop-pick{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.troop-chip{
+  width:64px;
+  height:64px;
+  padding:0;
+
+  border:2px solid #d9b15a;
+  background:#fbf7ec;
+  border-radius:12px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:pointer;
+  user-select:none;
+  box-sizing:border-box;
+  position:relative;
+}
+.troop-chip:hover{ background:#efe2bf; }
+.troop-chip.is-selected{
+  outline:4px solid rgba(255,180,0,.20);
+  border-color:#ffb400;
+}
+
+.troop-chip input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+  width:0;
+  height:0;
+}
+
+.troop-img{
+  width:44px;
+  height:44px;
+  object-fit:contain;
+  image-rendering: pixelated;
+  display:block;
+}
+
+/* ADD: 추천 재능 입력(여러개) */
+.talent-block{
+  border:2px solid rgba(217,177,90,.55);
+  background: rgba(255,255,255,.25);
+  border-radius:12px;
+  padding:10px;
+}
+.talent-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.talent-label{ font-weight:1000; color:#3a2a14; }
+
+.talent-add-btn{
+  border:2px solid #d9b15a;
+  background:#fbf7ec;
+  border-radius:10px;
+  padding:6px 10px;
+  font-weight:1000;
+  cursor:pointer;
+}
+.talent-add-btn:hover{ background:#efe2bf; }
+
+.talent-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.talent-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.talent-row input{
+  flex:1;
+  height:40px;
+  padding:0 10px;
+  border:2px solid #d9b15a;
+  background:#fbf7ec;
+  border-radius:10px;
+  box-sizing:border-box;
+  font-size:15px;
+}
+.talent-del-btn{
+  width:40px;
+  height:40px;
+  border:2px solid rgba(220,38,38,.75);
+  background: rgba(220,38,38,.08);
+  color:#7f1d1d;
+  font-weight:1000;
+  border-radius:10px;
+  cursor:pointer;
+}
+.talent-del-btn:hover{ background: rgba(220,38,38,.14); }
+
+/* ======================================================
+   ADD refinement (heroes_add.html)
+   ====================================================== */
+.hero-add-page .stack{
+  max-width:1120px;
+}
+
+.hero-add-page .hero-add-hero{
+  position:relative;
+  display:grid;
+  width:100%;
+  grid-template-columns:1fr;
+  align-items:center;
+  gap:0;
+  min-height:132px;
+  margin:0 0 44px;
+  padding:30px 40px;
+  box-sizing:border-box;
+  overflow:hidden;
+  border:1px solid #BBAE94;
+  border-radius:22px;
+  background:
+    linear-gradient(135deg, rgba(52,45,38,.92), rgba(85,68,46,.9)),
+    #40352B;
+  box-shadow:
+    0 18px 42px rgba(42,31,21,.18),
+    inset 0 1px 0 rgba(255,255,255,.12);
+  color:#F4EFE5;
+}
+
+.hero-add-page .hero-add-hero::before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(213,196,161,.34);
+  border-radius:16px;
+  pointer-events:none;
+}
+
+.hero-add-page .hero-add-hero::after{
+  content:"";
+  position:absolute;
+  right:-120px;
+  top:-120px;
+  width:360px;
+  height:360px;
+  border:1px solid rgba(213,196,161,.14);
+  border-radius:50%;
+  box-shadow:0 0 0 34px rgba(213,196,161,.035), 0 0 0 68px rgba(213,196,161,.025);
+}
+
+.hero-add-page .hero-crest{
+  position:relative;
+  width:104px;
+  height:116px;
+  border:1px solid rgba(213,196,161,.42);
+  border-radius:18px;
+  background:
+    linear-gradient(180deg, rgba(213,196,161,.28), rgba(213,196,161,.08)),
+    rgba(18,16,14,.22);
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.035);
+}
+
+.hero-add-page .hero-crest::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:24px;
+  width:52px;
+  height:64px;
+  transform:translateX(-50%);
+  border:4px solid #D5C4A1;
+  border-radius:12px 12px 20px 20px;
+  background:linear-gradient(135deg, #8B6B42 0 50%, #5E4730 50%);
+}
+
+.hero-add-page .crest-crown{
+  position:absolute;
+  left:29px;
+  top:14px;
+  width:46px;
+  height:20px;
+  background:#D5C4A1;
+  clip-path:polygon(0 100%, 0 38%, 18% 68%, 34% 8%, 50% 64%, 66% 8%, 82% 68%, 100% 38%, 100% 100%);
+}
+
+.hero-add-page .crest-blade{
+  position:absolute;
+  left:49px;
+  top:44px;
+  width:6px;
+  height:54px;
+  border-radius:8px;
+  background:#F1E8D5;
+  box-shadow:0 0 0 2px #6F5637;
+}
+
+.hero-add-page .hero-copy{
+  position:relative;
+  z-index:1;
+}
+
+.hero-add-page .hero-add-hero .admin-eyebrow{
+  margin:0 0 9px;
+  color:#D5C4A1;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+
+.hero-add-page .hero-add-hero .admin-page-title{
+  margin:0;
+  color:#FFF8EA;
+  font-size:36px;
+  line-height:1.18;
+  font-weight:800;
+  text-shadow:0 2px 0 rgba(0,0,0,.24);
+}
+
+.hero-add-page .hero-meta{
+  display:grid;
+  gap:10px;
+  min-width:154px;
+}
+
+.hero-add-page .hero-meta span{
+  display:block;
+  padding:9px 12px;
+  border:1px solid rgba(213,196,161,.32);
+  border-radius:999px;
+  background:rgba(248,246,241,.08);
+  color:#E9DECA;
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+}
+
+.hero-add-page .hero-add-card{
+  display:block !important;
+  width:100% !important;
+  max-width:1120px !important;
+  padding:28px !important;
+  box-sizing:border-box;
+}
+
+.hero-add-page .hero-layout{
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  gap:28px !important;
+  margin:0 !important;
+  width:100% !important;
+  box-sizing:border-box;
+}
+
+.hero-add-page .hero-layout > section{
+  min-width:0;
+}
+
+.hero-add-page .hero-subtitle{
+  margin:0 0 12px;
+  color:#332C25;
+  font-family:Georgia, "Times New Roman", "Noto Serif KR", serif;
+  font-size:18px;
+  font-weight:800;
+}
+
+.hero-add-page .hero-palette{
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  gap:14px !important;
+  max-height:none !important;
+  min-height:190px;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  padding:16px !important;
+  border:1px solid rgba(139,107,66,.22) !important;
+  border-radius:18px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.12)),
+    rgba(248,244,236,.64);
+  scroll-snap-type:x proximity;
+}
+
+.hero-add-page .hero-palette::-webkit-scrollbar{
+  height:10px;
+}
+
+.hero-add-page .hero-palette::-webkit-scrollbar-thumb{
+  border-radius:999px;
+  background:rgba(139,107,66,.38);
+}
+
+.hero-add-page .hero-item{
+  flex:0 0 118px !important;
+  width:118px !important;
+  height:156px !important;
+  border:1px solid rgba(139,107,66,.24) !important;
+  border-radius:16px;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255,255,255,.58), rgba(255,255,255,0) 62%),
+    rgba(238,230,215,.72) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72);
+  transition:transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+  scroll-snap-align:start;
+}
+
+.hero-add-page .hero-item:hover:not(.is-used){
+  transform:translateY(-3px);
+  border-color:rgba(139,107,66,.62) !important;
+  box-shadow:0 12px 24px rgba(54,40,27,.12);
+}
+
+.hero-add-page .hero-item img{
+  width:94px !important;
+  height:128px !important;
+  object-fit:contain;
+}
+
+.hero-add-page .hero-item.is-selected{
+  outline:0;
+  border:2px solid #8B6B42 !important;
+  box-shadow:0 0 0 4px rgba(139,107,66,.16), 0 14px 28px rgba(54,40,27,.14);
+}
+
+.hero-add-page .hero-item.is-selected::after{
+  content:"선택됨";
+  position:absolute;
+  left:50%;
+  bottom:8px;
+  transform:translateX(-50%);
+  padding:3px 8px;
+  border-radius:999px;
+  background:#332A22;
+  color:#FFF8EA;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.hero-add-page .hero-item.is-used{
+  opacity:1;
+  cursor:not-allowed;
+  border-color:rgba(84,72,58,.22) !important;
+  background:rgba(221,214,203,.62) !important;
+}
+
+.hero-add-page .hero-item.is-used::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:15px;
+  background:rgba(47,41,34,.42);
+  z-index:1;
+}
+
+.hero-add-page .hero-item.is-used img{
+  filter:grayscale(1);
+  opacity:.48;
+}
+
+.hero-add-page .hero-badge{
+  top:10px !important;
+  right:10px !important;
+  bottom:auto !important;
+  left:auto !important;
+  z-index:2;
+  width:auto !important;
+  height:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  padding:4px 8px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;
+  background:rgba(51,42,34,.88);
+  color:#FFF8EA;
+  font-size:11px;
+  font-weight:900;
+  line-height:1 !important;
+  white-space:nowrap !important;
+  writing-mode:horizontal-tb !important;
+  box-sizing:border-box !important;
+}
+
+.hero-add-page .troop-pick{
+  gap:12px;
+  padding:14px;
+  border:1px solid rgba(139,107,66,.18);
+  border-radius:16px;
+  background:rgba(248,244,236,.48);
+}
+
+.hero-add-page .hero-layout > section:nth-child(2){
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  gap:18px !important;
+  align-items:start;
+}
+
+.hero-add-page .hero-layout > section:nth-child(2) > .hero-subtitle,
+.hero-add-page .hero-layout > section:nth-child(2) > .hero-picked{
+  display:none !important;
+}
+
+.hero-add-page .hero-layout > section:nth-child(2) > .hero-subtitle{
+  margin-bottom:-10px;
+}
+
+.hero-add-page .hero-picked{
+  width:180px;
+  height:236px;
+  border:1px solid rgba(139,107,66,.24) !important;
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255,255,255,.58), rgba(255,255,255,0) 62%),
+    rgba(238,230,215,.72) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72);
+}
+
+.hero-add-page .hero-picked img{
+  width:146px;
+  height:194px;
+  object-fit:contain;
+}
+
+.hero-add-page #addForm{
+  grid-column:1;
+  grid-row:auto;
+  margin-top:0 !important;
+  display:grid !important;
+  gap:18px !important;
+}
+
+.hero-add-page #titleInput,
+.hero-add-page #contentInput{
+  width:100%;
+}
+
+.hero-add-page #contentInput{
+  min-height:132px;
+}
+
+.hero-add-page .talent-block{
+  border:1px solid rgba(139,107,66,.22) !important;
+  background:rgba(248,244,236,.54) !important;
+  border-radius:16px;
+  padding:16px;
+}
+
+.hero-add-page .talent-head{
+  margin-bottom:12px;
+}
+
+.hero-add-page .talent-label{
+  color:#332C25;
+  font-size:15px;
+  font-weight:900;
+}
+
+.hero-add-page .talent-row input{
+  border:1px solid rgba(139,107,66,.24) !important;
+  background:rgba(255,253,248,.66) !important;
+}
+
+.hero-add-page .talent-del-btn{
+  border:1px solid rgba(139,77,63,.42) !important;
+  border-radius:12px;
+}
+
+@media (max-width: 860px){
+  .hero-add-page .hero-add-hero{
+    grid-template-columns:1fr;
+    gap:0;
+    margin-bottom:28px;
+    padding:28px 22px;
+  }
+
+  .hero-add-page .hero-layout > section:nth-child(2){
+    grid-template-columns:1fr;
+  }
+
+  .hero-add-page #addForm{
+    grid-column:1;
+    grid-row:auto;
+  }
+}
+
+@media (min-width: 920px){
+  .hero-add-page .hero-layout{
+    grid-template-columns:minmax(0, 1.12fr) minmax(320px, .88fr) !important;
+    align-items:start;
+  }
+}
+
+
+/* ======================================================
+   HERO VIEW (heroes_view.html)
+   - 특성 위치 고정 + troops_view 느낌 유지
+   ====================================================== */
+
+/* 시트 전체 */
+.hero-sheet{
+  max-width: 980px;
+  width: calc(100% - 28px);
+  margin: 12px auto 0;
+  box-sizing: border-box;
+}
+
+/* ===== 타이틀 바(img/title.png) ===== */
+.title-banner{
+  position: relative;
+  height: 56px;
+  margin-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  border: 2px solid rgba(120,90,40,.25);
+}
+
+.title-board{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: stretch;
+  display: block;
+}
+
+.banner-back{
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.25);
+  color: #fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  font-weight:900;
+}
+
+.banner-title-wrap{
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.banner-title{
+  color: #fff7dc;
+  font-weight: 1000;
+  font-size: 18px;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+
+/* ===== 본문 테두리(네모틀) ===== */
+.hero-main,
+#talentWrap{
+  border-left: 2px solid rgba(120,90,40,.25);
+  border-right: 2px solid rgba(120,90,40,.25);
+  border-bottom: 2px solid rgba(120,90,40,.25);
+  background: rgba(251,247,236,.55);
+}
+
+/* ===== 상단 2열: LEFT(영웅/병종) + RIGHT(특성) ===== */
+.main-2col.hero-main{
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  align-items: start;
+}
+
+/* 컬럼 기본 */
+.hero-main .col-left,
+.hero-main .col-right{
+  min-width: 0;
+}
+
+/* LEFT: 영웅 + 병종 */
+.hero-icon-row{
+  display:flex;
+  gap: 14px;
+  align-items:flex-start;
+}
+
+.hero-portrait{
+  width: 170px;
+  height: 240px;
+  border: 2px solid #d9b15a;
+  background: #f3eddc;
+  border-radius: 14px;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero-portrait img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display:block;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.hero-meta{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 병종칩 */
+.hero-troop-area{
+  display:flex;
+  align-items:flex-start;
+  gap: 10px;
+}
+
+.hero-troop-chip{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+
+  padding:10px;
+  border:2px solid #d9b15a;
+  background:#fbf7ec;
+  border-radius:12px;
+
+  text-decoration:none;
+  color:#3a2a14;
+  font-weight:900;
+}
+
+.hero-troop-chip:hover{ background:#efe2bf; }
+
+.hero-troop-chip img{
+  width:56px;
+  height:56px;
+  object-fit:contain;
+  image-rendering: pixelated;
+  display:block;
+}
+
+/* ===== RIGHT: 특성(위치 고정 핵심) ===== */
+/* right 컬럼 안에서 섹션이 “딱 붙게” */
+.hero-main{
+  display: block;   /* grid 제거 */
+  padding: 14px;
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+
+/* 특성 섹션 자체를 “첫줄부터” 시작하게 */
+.hero-main .col-right .hero-section{
+  padding: 0;            /* 섹션 외곽패딩 제거(안쪽에서만 처리) */
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+
+/* 제목 + 박스 spacing (troops 느낌) */
+.hero-main .section-title{
+  font-weight: 1000;
+  color:#3a2a14;
+  margin: 2px 0 10px;
+  display:flex;
+  align-items:center;
+  gap: 8px;
+}
+
+.section-dot{ font-weight: 1000; }
+
+.hero-desc{
+  width: 100%;
+  box-sizing:border-box;
+
+  border: 2px solid rgba(120,90,40,.22);
+  background: rgba(255,255,255,.35);
+  border-radius: 12px;
+  padding: 12px;
+
+  min-height: 48px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+  color:#3a2a14;
+}
+
+.hero-usage-section{
+  margin-top: 12px !important;
+}
+
+.hero-usage{
+  min-height: 56px;
+}
+
+/* ===== 추천 재능(아래 섹션) ===== */
+#talentWrap.sheet-section{
+  padding: 12px 14px;
+  box-sizing: border-box;
+}
+
+.hero-talents-stack{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.talent-tier{
+  border: 2px solid rgba(217,177,90,.45);
+  background: rgba(255,255,255,.22);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.talent-tier-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom: 8px;
+}
+
+.talent-tier-badge{
+  display:inline-flex;
+  align-items:center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 1000;
+  border: 2px solid #d9b15a;
+  background:#fbf7ec;
+  color:#3a2a14;
+  line-height: 1;
+}
+
+.talent-chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 8px;
+}
+
+.talent-chip{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px solid #d9b15a;
+  background: rgba(251,247,236,.85);
+  border-radius: 12px;
+  color:#3a2a14;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.talent-chip::before{ content:"✦"; opacity:.65; }
+
+.talent-empty{
+  opacity:.65;
+  font-size: 13px;
+  padding: 4px 2px;
+}
+
+/* 삭제 버튼 우측 정렬 */
+.right-actions{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  margin-top: 10px;
+}
+
+.hero-edit-btn{
+  min-height:40px;
+  padding:0 16px;
+  border:1px solid rgba(139,107,66,.36);
+  border-radius:12px;
+  background:#F8F6F1;
+  color:#2C2C2C;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.hero-edit-btn:hover{
+  background:#EEE7D8;
+}
+
+/* talentWrap이 없을 때 쓰는 delete 영역은 숨김 유지 */
+.hero-delete-only,
+.hero-sheet-actions{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  margin-top:0;
+  padding-top:2px;
+}
+
+.hero-sheet-actions{
+  width:100%;
+  box-sizing:border-box;
+  gap:10px;
+  padding:4px 0 0;
+  margin-top:22px;
+}
+
+/* Final view action placement */
+.hero-view-page .hero-sheet{
+  position:relative;
+  padding-bottom:24px;
+}
+
+.hero-view-page .hero-sheet-actions{
+  position:relative;
+  right:auto;
+  bottom:auto;
+  width:auto;
+  margin:24px 24px 0 auto;
+  padding:0;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  z-index:3;
+}
+
+/* ===== 모바일 ===== */
+@media (max-width: 860px){
+  .main-2col.hero-main{
+    grid-template-columns: 1fr;
+  }
+
+  .hero-portrait{
+    width: 140px;
+    height: 200px;
+  }
+
+  .hero-delete-only{
+    display:flex;
+    grid-column:1;
+  }
+}
+
+/* Final list spacing overrides */
+.heroes-list-page{
+  overflow-x:hidden !important;
+}
+
+.heroes-list-page .heroes-list-shell{
+  width:min(1120px, calc(100% - 6px)) !important;
+  margin:0 auto !important;
+  padding-top:0 !important;
+}
+
+.heroes-list-page .wiki-brown-titlebar,
+.heroes-list-page .heroes-list-hero{
+  margin-bottom:24px !important;
+}
+
+.heroes-list-page .hero-tier-sortbar{
+  margin:0 0 12px !important;
+}
+
+.heroes-list-page .hero-tier-mode-help{
+  margin:0 auto 18px !important;
+  padding:0 8px !important;
+  line-height:1.25 !important;
+}
+
+.heroes-list-page .hero-tier-group{
+  margin-bottom:8px !important;
+}

@@ -1,0 +1,30 @@
+body.home-page .home-card{
+  background:
+    radial-gradient(circle at 50% 14%, rgba(255,255,255,.9), rgba(255,255,255,0) 34%),
+    linear-gradient(180deg, #FFFEFA 0%, #F8F3EA 100%) !important;
+}
+
+body.home-page .home-card::before{
+  z-index:0 !important;
+  background:transparent !important;
+  border-color:rgba(193,160,111,.62) !important;
+}
+
+body.home-page .home-card::after{
+  display:none !important;
+}
+
+body.home-page .home-card > *{
+  position:relative;
+  z-index:1;
+}
+
+body.home-page .card-title{
+  color:#303338 !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.75) !important;
+}
+
+body.home-page .card-desc{
+  display:block;
+  color:#6C6256;
+}

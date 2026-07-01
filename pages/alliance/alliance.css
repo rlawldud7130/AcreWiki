@@ -1,0 +1,46 @@
+.alliance-page .page-header{
+  padding:24px 20px 8px;
+}
+
+.alliance-page .logo img{
+  height:150px;
+}
+
+.alliance-main{
+  display:flex;
+  justify-content:center;
+  padding:10px 20px 64px;
+}
+
+.alliance-shell{
+  width:min(1120px, 100%);
+}
+
+.alliance-shell .page-title{
+  margin:0 0 22px;
+  text-align:left;
+}
+
+.alliance-promo-card{
+  display:block;
+  overflow:hidden;
+  width:332px;
+  min-height:488px;
+  border:1px solid rgba(139,107,66,.35);
+  border-radius:18px;
+  background:#F8F6F1;
+  box-shadow:0 10px 28px rgba(43,31,22,.12);
+}
+
+.alliance-promo-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 34px rgba(43,31,22,.18);
+}
+
+.alliance-promo-card img{
+  display:block;
+  width:100%;
+  height:488px;
+  object-fit:contain;
+  background:rgba(248,244,236,.86);
+}

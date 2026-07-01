@@ -1,0 +1,195 @@
+.policy-view-page .policy-sheet{
+  max-width:1040px;
+}
+
+.policy-view-page .banner-title,
+.policy-view-page .section-title{
+  overflow:visible !important;
+  text-overflow:clip !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+
+.policy-view-page .banner-title-wrap{
+  width:calc(100% - 48px);
+}
+
+.policy-view-page .banner-title .t-name{
+  overflow:visible !important;
+  text-overflow:clip !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+  text-align:center;
+}
+
+.policy-view-page .policy-main{
+  grid-template-columns:1fr;
+  grid-template-areas:
+    "identity"
+    "content";
+}
+
+.policy-view-page .col-left{
+  display:contents !important;
+}
+
+.policy-view-page .col-right{
+  grid-area:content;
+  display:block;
+}
+
+.policy-view-page .policy-icon img{
+  width:84px;
+  height:84px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.policy-view-page .icon-meta-row{
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+}
+
+.policy-view-page .icon-meta{
+  width:auto !important;
+  justify-content:flex-start !important;
+  flex-wrap:nowrap !important;
+}
+
+.policy-view-page .policy-content-section{
+  width:100%;
+  padding:24px !important;
+  box-sizing:border-box;
+}
+
+.policy-view-page .policy-content-card{
+  background:rgba(248,244,236,.62);
+  border:1px solid rgba(139,107,66,.22);
+}
+
+.policy-view-page .policy-content{
+  min-height:64px;
+  white-space:pre-wrap;
+  line-height:1.75;
+  font-size:16px;
+}
+
+.policy-view-page .policy-description{
+  white-space:pre-wrap;
+}
+
+.policy-view-page .policy-description-wrap{
+  margin-top:24px;
+}
+
+.policy-view-page .policy-description-card{
+  margin-top:14px;
+}
+
+.policy-view-page .policy-description-wrap .section-title{
+  margin-bottom:0 !important;
+}
+
+.policy-view-page .meta-dot{
+  min-width:72px;
+}
+
+.policy-view-page .policy-tier-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:42px;
+  min-height:34px;
+  padding:2px 12px;
+  border-radius:999px;
+  color:#181511;
+  text-shadow:none;
+  box-shadow:0 2px 0 rgba(0,0,0,.18);
+}
+
+.policy-view-page .policy-tier-dot{
+  color:#181511;
+  border-color:rgba(0,0,0,.14);
+  box-shadow:0 8px 18px rgba(54,40,27,.10);
+}
+
+.policy-view-page .pill-s{ background:#f2c94c; }
+.policy-view-page .pill-a{ background:#dc2626; color:#fff; }
+.policy-view-page .pill-b{ background:#f59e0b; }
+.policy-view-page .pill-c{ background:#1f9d55; color:#fff; }
+.policy-view-page .pill-d{ background:#2563eb; color:#fff; }
+.policy-view-page .pill-e{ background:#1e3a8a; color:#fff; }
+.policy-view-page .pill-none{ background:#e5e7eb; color:#111; }
+
+.policy-view-page .right-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  margin-top:16px;
+}
+
+.policy-view-page .policy-edit-box{
+  display:grid;
+  gap:16px;
+}
+
+.policy-view-page .policy-edit-box label,
+.policy-view-page .policy-tier-editor{
+  display:grid;
+  gap:8px;
+  font-weight:900;
+  color:#3a2a14;
+}
+
+.policy-view-page .policy-tier-editor{
+  min-width:180px;
+}
+
+.policy-view-page .policy-edit-box select,
+.policy-view-page .policy-tier-editor select{
+  max-width:180px;
+  height:44px;
+  border-radius:12px;
+  font-weight:900;
+  text-align:center;
+}
+
+.policy-view-page .policy-edit-box textarea{
+  min-height:220px;
+  resize:vertical;
+}
+
+@media (max-width: 860px){
+  .policy-view-page .policy-main{
+    grid-template-areas:
+      "identity"
+      "content";
+  }
+
+  .policy-view-page .icon-meta-row{
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:14px !important;
+  }
+
+  .policy-view-page .policy-icon{
+    width:96px !important;
+    height:96px !important;
+  }
+
+  .policy-view-page .policy-icon img{
+    width:72px;
+    height:72px;
+  }
+
+  .policy-view-page .meta-dot{
+    width:68px;
+    height:68px;
+    min-width:68px;
+  }
+}

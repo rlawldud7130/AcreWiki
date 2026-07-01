@@ -1,0 +1,155 @@
+.export-page{
+  width:min(1128px, calc(100% - 32px));
+  margin:0 auto 72px;
+}
+
+.export-status,
+.export-panel{
+  border:1px solid rgba(184,148,85,.34);
+  border-radius:22px;
+  background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,248,236,.9)), var(--paper);
+  box-shadow:0 18px 34px rgba(61,47,28,.13), inset 0 0 0 1px rgba(255,255,255,.62);
+}
+
+.export-status{
+  padding:28px;
+  color:#4d3a27;
+  font-size:18px;
+  font-weight:900;
+}
+
+.export-panel{
+  padding:30px;
+}
+
+.export-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:18px;
+  margin-bottom:24px;
+  padding-bottom:22px;
+  border-bottom:1px solid rgba(139,107,66,.18);
+}
+
+.export-kicker{
+  margin:0 0 8px;
+  color:#8b6b42;
+  font-size:13px;
+  font-weight:1000;
+  letter-spacing:.1em;
+}
+
+.export-head h2{
+  margin:0;
+  color:#2f281d;
+  font-size:32px;
+  line-height:1.2;
+  font-weight:1000;
+}
+
+.export-back,
+.export-copy{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:0 18px;
+  border:1px solid rgba(139,107,66,.28);
+  border-radius:999px;
+  background:#fffaf0;
+  color:#4d3a27;
+  font-size:14px;
+  font-weight:1000;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+.export-table-wrap{
+  overflow:auto;
+  border:1px solid rgba(139,107,66,.18);
+  border-radius:16px;
+  background:rgba(255,255,255,.42);
+}
+
+.export-table{
+  width:100%;
+  min-width:1280px;
+  border-collapse:collapse;
+}
+
+.export-table th,
+.export-table td{
+  padding:14px 13px;
+  border-bottom:1px solid rgba(139,107,66,.14);
+  color:#352a1d;
+  font-size:14px;
+  line-height:1.45;
+  text-align:left;
+  vertical-align:top;
+}
+
+.export-table th{
+  position:sticky;
+  top:0;
+  background:#efe2c8;
+  color:#5a4228;
+  font-weight:1000;
+  white-space:nowrap;
+}
+
+.export-table tr:last-child td{
+  border-bottom:0;
+}
+
+.export-label{
+  display:block;
+  margin:24px 0 10px;
+  color:#4d3a27;
+  font-size:14px;
+  font-weight:1000;
+}
+
+.export-textarea{
+  width:100%;
+  min-height:320px;
+  padding:18px;
+  border:1px solid rgba(139,107,66,.28);
+  border-radius:16px;
+  background:#fffaf0;
+  color:#2f281d;
+  font:15px/1.7 "Consolas", "Courier New", monospace;
+  resize:vertical;
+}
+
+.export-copy{
+  width:100%;
+  height:52px;
+  margin-top:14px;
+  border-radius:14px;
+  background:#4f3a27;
+  color:#fff8e8;
+  box-shadow:0 10px 22px rgba(58,42,24,.18);
+}
+
+@media (max-width: 760px){
+  .export-page{
+    width:min(100% - 24px, 1128px);
+  }
+
+  .export-panel{
+    padding:20px;
+  }
+
+  .export-head{
+    display:block;
+  }
+
+  .export-head h2{
+    font-size:26px;
+  }
+
+  .export-back{
+    margin-top:16px;
+  }
+}

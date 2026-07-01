@@ -1,0 +1,188 @@
+﻿/* =========================
+   pages.css (怨듭슜 ADD留?
+   - 怨듭슜 ADD(?ㅽ꺈/?대?吏/?쒖씠??
+   ========================= */
+
+/* ======================================================
+   怨듯넻 蹂???좏떥
+   ====================================================== */
+:root{
+  --tier-pill-w: 86px;
+  --row-h: 68px;
+  --card: 56px;
+  --gap: 8px;
+  --black-pad-x: 12px;
+  --black-pad-y: 10px;
+  --divider: rgba(255,255,255,.22);
+}
+
+.muted{ opacity:.7; }
+
+/* ?쒖씠?????대옒?ㅼ슜) */
+.diff-easy{ background:#1f9d55; }
+.diff-mid{  background:#f59e0b; }
+.diff-hard{ background:#dc2626; }
+
+/* (?좏깮) 援щ텇??*/
+.soft-divider{
+  border:0;
+  border-top:1px solid rgba(120,90,40,.18);
+  margin: 14px 0;
+}
+
+/* ======================================================
+   ADD: ?ㅽ꺈 ?낅젰(蹂묒쥌)
+   ====================================================== */
+.stat-grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap:12px;
+  margin:10px 0 16px;
+}
+.stat-item{ display:flex; flex-direction:column; gap:6px; }
+.stat-label{ font-weight:700; }
+.stat-row{ display:flex; align-items:center; gap:8px; }
+.slash{ font-weight:700; opacity:.7; }
+
+.stat-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:10px 0 18px;
+}
+.stat-table th, .stat-table td{
+  border:2px solid #d9b15a;
+  padding:8px;
+  text-align:center;
+}
+.stat-table input{ width:100%; box-sizing:border-box; }
+
+/* ======================================================
+   ADD: 蹂묒쥌/臾닿린 ?대?吏 洹몃━??(怨듭슜)
+   ====================================================== */
+.img-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:10px 0 14px;
+}
+
+.img-item{
+  width:96px;
+  height:96px;
+  border:3px solid #d9b15a;
+  background:#f3eddc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-sizing:border-box;
+  position:relative;
+}
+
+.img-item img{
+  width:72px;
+  height:72px;
+  image-rendering: pixelated;
+}
+
+.img-item.selected{
+  border-color:#ffb400;
+  outline:4px solid rgba(255,180,0,.25);
+}
+
+/* ?ъ슜以?鍮꾪솢?? */
+.img-item.used{
+  opacity:.45;
+  cursor:not-allowed;
+  pointer-events:none;
+  border-color: rgba(217,177,90,.55);
+}
+.img-item.used img{ filter: grayscale(1); }
+
+.img-item.used::after{
+  content:"?ъ슜以?;
+  position:absolute;
+  right:6px;
+  bottom:6px;
+  font-size:11px;
+  font-weight:900;
+  padding:2px 6px;
+  border-radius:8px;
+  background: rgba(0,0,0,.55);
+  color:#fff;
+}
+
+/* ======================================================
+   ADD: ?쒖씠??UI
+   ====================================================== */
+.difficulty-wrap{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap:14px;
+  margin:10px 0 18px;
+}
+.difficulty-label{ font-weight:900; margin-bottom:6px; }
+.difficulty-buttons{ display:flex; gap:10px; }
+
+.diff-btn{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  border:3px solid #aaa;
+  cursor:pointer;
+  padding:0;
+  position:relative;
+}
+.diff-btn.easy{ background:#3cb371; }
+.diff-btn.mid{  background:#ff9800; }
+.diff-btn.hard{ background:#e53935; }
+
+.diff-btn.selected{
+  outline:3px solid #000;
+  border-color:#000;
+  box-shadow:0 0 0 3px rgba(0,0,0,.15);
+}
+.diff-btn.selected::after{
+  content:"??;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-55%);
+  color:#fff;
+  font-weight:900;
+  font-size:20px;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+
+.difficulty-status{
+  margin-top:8px;
+  font-size:18px;
+  font-weight:800;
+  opacity:.85;
+}
+
+#tier{
+  width:100%;
+  height:40px;
+  font-size:16px;
+  padding:0 10px;
+  box-sizing:border-box;
+}
+.site-request-footer{
+  width:min(1120px, calc(100% - 32px));
+  margin:36px auto 24px;
+  padding:14px 18px;
+  box-sizing:border-box;
+  color:#6C6256;
+  font-size:14px;
+  font-weight:900;
+  line-height:1.45;
+  text-align:center;
+}
+
+.site-request-footer a{
+  color:#6F5432;
+  font-weight:1000;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>정책 - 에이커 위키</title>
+  <link rel="stylesheet" href="../../index.css" />
+</head>
+<body>
+  <header class="page-header">
+    <a class="back" href="../../index.html">←</a>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+
+    <h1 class="logo">
+      <img src="../../img/main.png" alt="에이커 위키 로고" />
+    </h1>
+
+    <div class="page-title">정책</div>
+  </header>
+
+  <main class="page-main">
+    <section class="grid">
+      <div id="pageList" style="display: contents;"></div>
+      <div id="addCard" class="add-card" style="display:none;">+</div>
+    </section>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260529-login-redirect"></script>
+  <script type="module" src="./policy.js"></script>
+</body>
+</html>

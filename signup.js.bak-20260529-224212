@@ -1,0 +1,193 @@
+import { auth, db } from "./firebase.js";
+import {
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  onAuthStateChanged,
+  signOut,
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  updateDoc,
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+// DOM
+const loginBtn = document.getElementById("loginBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const userLabel = document.getElementById("userLabel");
+const adminPanel = document.getElementById("adminPanel");
+const userTable = document.getElementById("userTable");
+
+// iPadOS 포함한 모바일 감지(팝업 차단 회피용)
+function isMobileDevice() {
+  const ua = navigator.userAgent || "";
+  const basic = /Android|iPhone|iPad|iPod/i.test(ua);
+  const iPadOSLikeMac =
+    /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  return basic || iPadOSLikeMac;
+}
+
+function canOpenPopup() {
+  if (typeof window.open !== "function") return false;
+
+  const popup = window.open("", "_blank", "popup,width=1,height=1,left=-1000,top=-1000");
+  if (!popup) return false;
+
+  popup.close();
+  return true;
+}
+
+function shouldFallbackToRedirect(error) {
+  const code = error?.code || "";
+  return (
+    code === "auth/popup-blocked" ||
+    code === "auth/popup-closed-by-user" ||
+    code === "auth/cancelled-popup-request" ||
+    code === "auth/operation-not-supported-in-this-environment"
+  );
+}
+
+async function ensureMemberOrGoSignup(user) {
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+
+  // 첫 로그인(회원 문서 없음) => signup.html로 유도
+  if (!snap.exists()) {
+    sessionStorage.setItem(
+      "pendingUser",
+      JSON.stringify({
+        uid: user.uid,
+        email: user.email ?? "",
+        displayName: user.displayName ?? "",
+        photoURL: user.photoURL ?? "",
+      })
+    );
+    location.href = "./signup.html";
+    return null;
+  }
+  return snap.data();
+}
+
+async function loadAdminPanel() {
+  if (!userTable) return;
+
+  userTable.innerHTML = "";
+  const snap = await getDocs(collection(db, "users"));
+
+  snap.forEach((docSnap) => {
+    if (!auth.currentUser) return;
+    if (docSnap.id === auth.currentUser.uid) return;
+
+    const u = docSnap.data();
+    const uid = docSnap.id;
+
+    const tr = document.createElement("tr");
+
+    const nickname = u.nickname && u.nickname.trim() ? u.nickname : "(닉네임 없음)";
+
+    tr.innerHTML = `
+      <td>${nickname}</td>
+      <td>${u.email ?? ""}</td>
+      <td>${u.role ?? ""}</td>
+      <td>
+        <button data-uid="${uid}" data-role="admin">Admin</button>
+        <button data-uid="${uid}" data-role="user">User</button>
+      </td>
+    `;
+
+    tr.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await updateDoc(doc(db, "users", uid), { role: btn.dataset.role });
+        await loadAdminPanel();
+      });
+    });
+
+    userTable.appendChild(tr);
+  });
+}
+
+// 1) redirect 결과 처리 (모바일 redirect 로그인 후 복귀했을 때)
+(async () => {
+  try {
+    const result = await getRedirectResult(auth);
+    if (result?.user) {
+      await ensureMemberOrGoSignup(result.user);
+    }
+  } catch (e) {
+    console.error("redirect login error:", e);
+  }
+})();
+
+// 2) 로그인 버튼
+loginBtn?.addEventListener("click", async () => {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+
+  if (isMobileDevice() || !canOpenPopup()) {
+    await signInWithRedirect(auth, provider);
+    return;
+  }
+
+  try {
+    const result = await signInWithPopup(auth, provider);
+    await ensureMemberOrGoSignup(result.user);
+  } catch (error) {
+    if (!shouldFallbackToRedirect(error)) {
+      console.error("popup login error:", error);
+      throw error;
+    }
+
+    await signInWithRedirect(auth, provider);
+  }
+});
+
+// 3) 로그아웃 버튼
+logoutBtn?.addEventListener("click", async () => {
+  await signOut(auth);
+  // onAuthStateChanged가 UI를 정리하므로 여기선 최소만
+});
+
+// 4) 로그인 상태 UI/권한/어드민 처리
+onAuthStateChanged(auth, async (user) => {
+  // 이 페이지에 로그인 UI가 없을 수도 있으니, 없다면 조용히 종료
+  if (!loginBtn || !logoutBtn || !userLabel) return;
+
+  if (!user) {
+    userLabel.textContent = "";
+    loginBtn.style.display = "";
+    logoutBtn.style.display = "none";
+    if (adminPanel) adminPanel.style.display = "none";
+    return;
+  }
+
+  // 표시용 닉네임/이메일
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+
+  if (snap.exists()) {
+    const data = snap.data();
+    userLabel.textContent = data.nickname || data.email || user.email || "";
+  } else {
+    userLabel.textContent = user.email || "";
+  }
+
+  loginBtn.style.display = "none";
+  logoutBtn.style.display = "";
+
+  // 회원 여부 확인(없으면 signup.html로 보냄)
+  const userData = await ensureMemberOrGoSignup(user);
+  if (!userData) return;
+
+  // 마스터만 어드민 노출
+  if (userData.role === "master") {
+    if (adminPanel) adminPanel.style.display = "block";
+    await loadAdminPanel();
+  } else {
+    if (adminPanel) adminPanel.style.display = "none";
+  }
+});

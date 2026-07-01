@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/kakao-external.js?v=20260617_kakao_external"></script>
+  <script defer src="/wiki-nav.js?v=20260618_recruit_bubble_always_below"></script>
+<title>QnA - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="../../codex.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="./qna.css?v=20260612_qna_profile_avatar" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346010310432816"
+     crossorigin="anonymous"></script>
+</head>
+<body class="qna-page">
+  <header class="page-header">
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="ACERWIKI" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn" type="button">로그인</button>
+      <button id="logoutBtn" type="button" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="qna-main">
+    <section class="qna-shell">
+      <div class="database-titlebar">
+        <p class="database-kicker">ACERWIKI COMMUNITY BOARD</p>
+        <h2 class="page-title">QnA</h2>
+      </div>
+
+      <form id="questionForm" class="qna-form" hidden>
+        <label>
+          <span>질문 제목</span>
+          <input id="questionTitle" type="text" maxlength="20" placeholder="20자 이내" required />
+        </label>
+        <label>
+          <span>질문 내용</span>
+          <textarea id="questionBody" maxlength="500" rows="5" placeholder="500자 이내" required></textarea>
+        </label>
+        <div class="qna-form-foot">
+          <button id="questionCancelBtn" class="qna-form-cancel" type="button">취소</button>
+          <button type="submit">질문 등록</button>
+        </div>
+      </form>
+
+      <div id="qnaStatus" class="qna-status"></div>
+      <div id="questionList" class="qna-list"></div>
+      <div id="emptyText" class="qna-empty" hidden>등록된 질문이 없습니다.</div>
+      <button id="questionToggleBtn" class="qna-question-toggle" type="button" hidden>질문 등록</button>
+    </section>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260614_audit_logs"></script>
+  <script type="module" src="./qna.js?v=20260626_create_permission_fix1"></script>
+  <footer class="site-request-footer">
+    페이지 수정권한 요청은 <a href="https://open.kakao.com/o/gLo85Ayi" target="_blank" rel="noopener noreferrer">여기</a>에 해주세요.
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

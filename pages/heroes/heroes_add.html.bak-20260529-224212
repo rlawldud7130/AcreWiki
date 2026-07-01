@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>영웅 추가 - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css" />
+  <link rel="stylesheet" href="../../pages.css" />
+  <link rel="stylesheet" href="./heroes.css" />
+</head>
+<body>
+  <header>
+    <a href="./heroes.html" class="back">←</a>
+
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="에이커 위키 로고" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="stack">
+    <h2 class="page-title">영웅 추가</h2>
+
+    <div class="card wide card-left">
+      <div class="hero-layout">
+        <!-- 왼쪽: 이미지 팔레트 -->
+        <section>
+        <div class="hero-subtitle">영웅 이미지 선택</div>
+        <div id="heroPalette" class="hero-palette"></div>
+
+        <!-- ✅ 여기로 이동 -->
+        <div class="hero-subtitle" style="margin-top:12px;">병종 선택</div>
+        <div id="troopPick" class="troop-pick troop-pick--img"></div>
+        <div class="hero-picked-empty" id="troopHint" style="margin-top:6px;">
+            병종을 1개 선택하세요
+        </div>
+        </section>
+
+
+        <!-- 오른쪽: 선택된 이미지 + 입력 -->
+        <section>
+          <div class="hero-subtitle">선택됨</div>
+
+          <div class="hero-picked" id="pickedBox">
+            <div class="hero-picked-empty" id="pickedEmpty">이미지를 선택하세요</div>
+            <img id="pickedImg" alt="" style="display:none;" />
+          </div>
+
+            <form id="addForm" class="form-stack" style="margin-top:12px;">
+            <input id="titleInput"
+                placeholder="제목(이미지 이름으로 자동 생성)"
+                readonly
+                disabled />
+
+            <textarea id="contentInput" placeholder="특성"></textarea>
+
+            <!-- ✅ 추천 재능(여러 개) -->
+            <div class="hero-subtitle" style="margin-top:6px;">추천 재능</div>
+
+            <div class="talent-block">
+                <div class="talent-head">
+                <div class="talent-label">고급</div>
+                <button type="button" class="talent-add-btn" data-tier="high">+ 추가</button>
+                </div>
+                <div id="talentHighList" class="talent-list"></div>
+            </div>
+
+            <div class="talent-block">
+                <div class="talent-head">
+                <div class="talent-label">중급</div>
+                <button type="button" class="talent-add-btn" data-tier="mid">+ 추가</button>
+                </div>
+                <div id="talentMidList" class="talent-list"></div>
+            </div>
+
+            <div class="talent-block">
+                <div class="talent-head">
+                <div class="talent-label">하급</div>
+                <button type="button" class="talent-add-btn" data-tier="low">+ 추가</button>
+                </div>
+                <div id="talentLowList" class="talent-list"></div>
+            </div>
+
+            <!-- ✅ submit 버튼은 form 안 -->
+            <button type="submit">저장</button>
+            </form>
+
+
+          <div id="msg" class="viewer-text" style="margin-top:10px;"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260529-login-redirect"></script>
+  <script type="module" src="./heroes_add.js"></script>
+</body>
+</html>

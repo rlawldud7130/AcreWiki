@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>병종 추가 - ACERWIKI</title>
+
+  <link rel="stylesheet" href="../../index.css" />
+  <link rel="stylesheet" href="../../pages.css" />
+  <link rel="stylesheet" href="./troops.css" />
+</head>
+
+<body>
+  <header>
+    <a href="./troops.html" class="back">←</a>
+
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="ACERWIKI" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="stack">
+    <h2 class="page-title">병종 추가</h2>
+
+    <div id="noAccess" class="card wide" style="display:none;">접근 권한이 없습니다.</div>
+
+    <div id="addWrap" class="card wide" style="display:none;">
+      <div class="form-title">병종 페이지 추가</div>
+
+      <form id="addForm" class="form-stack">
+        <!-- 병종 이미지 -->
+        <div class="form-title">병종 이미지 선택</div>
+        <div id="troopImgGrid" class="img-grid"></div>
+        <input type="hidden" id="imageFileInput" value="" />
+        <div id="imgPickHint" class="muted">이미지를 선택해 주세요.</div>
+
+        <!-- 스탯 -->
+        <div class="form-title">스탯</div>
+
+        <div class="stat-grid">
+          <label class="stat-item">
+            <div class="stat-label">분노 (초기/최대)</div>
+            <div class="stat-row">
+              <input id="rageInit" type="number" min="0" step="1" placeholder="초기" />
+              <span class="slash">/</span>
+              <input id="rageMax" type="number" min="0" step="1" placeholder="최대" />
+            </div>
+          </label>
+
+          <label class="stat-item">
+            <div class="stat-label">이동범위</div>
+            <input id="moveRange" type="number" min="0" step="1" placeholder="예: 3" />
+          </label>
+
+          <label class="stat-item">
+            <div class="stat-label">공격범위</div>
+            <input id="attackRange" type="number" min="0" step="1" placeholder="예: 1" />
+          </label>
+
+          <label class="stat-item">
+            <div class="stat-label">식량소비</div>
+            <input id="foodCost" type="number" min="0" step="1" placeholder="예: 2" />
+          </label>
+        </div>
+
+        <div class="form-title">레벨별 스탯 (1~6)</div>
+        <table class="stat-table">
+          <thead>
+            <tr><th>레벨</th><th>생명력</th><th>공격력</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><input id="hp1" type="number" min="0" step="1"></td><td><input id="atk1" type="number" min="0" step="1"></td></tr>
+            <tr><td>2</td><td><input id="hp2" type="number" min="0" step="1"></td><td><input id="atk2" type="number" min="0" step="1"></td></tr>
+            <tr><td>3</td><td><input id="hp3" type="number" min="0" step="1"></td><td><input id="atk3" type="number" min="0" step="1"></td></tr>
+            <tr><td>4</td><td><input id="hp4" type="number" min="0" step="1"></td><td><input id="atk4" type="number" min="0" step="1"></td></tr>
+            <tr><td>5</td><td><input id="hp5" type="number" min="0" step="1"></td><td><input id="atk5" type="number" min="0" step="1"></td></tr>
+            <tr><td>6</td><td><input id="hp6" type="number" min="0" step="1"></td><td><input id="atk6" type="number" min="0" step="1"></td></tr>
+          </tbody>
+        </table>
+
+        <!-- 난이도 / 티어 -->
+        <div class="form-title">난이도 / 티어</div>
+        <div class="difficulty-wrap">
+          <div class="difficulty-group">
+            <div class="difficulty-label">파밍 난이도</div>
+            <div class="difficulty-buttons" data-target="farmDifficulty">
+              <button type="button" class="diff-btn easy" data-value="easy"></button>
+              <button type="button" class="diff-btn mid" data-value="mid"></button>
+              <button type="button" class="diff-btn hard" data-value="hard"></button>
+            </div>
+            <div class="difficulty-status" id="farmDifficultyStatus">선택 안 됨</div>
+            <input type="hidden" id="farmDifficulty" value="">
+          </div>
+
+          <div class="difficulty-group">
+            <div class="difficulty-label">전투 난이도</div>
+            <div class="difficulty-buttons" data-target="battleDifficulty">
+              <button type="button" class="diff-btn easy" data-value="easy"></button>
+              <button type="button" class="diff-btn mid" data-value="mid"></button>
+              <button type="button" class="diff-btn hard" data-value="hard"></button>
+            </div>
+            <div class="difficulty-status" id="battleDifficultyStatus">선택 안 됨</div>
+            <input type="hidden" id="battleDifficulty" value="">
+          </div>
+
+          <div class="difficulty-group">
+            <div class="difficulty-label">티어</div>
+            <select id="tier">
+              <option value="">선택</option>
+              <option value="S">S</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 내용 -->
+        <textarea id="growthInput" placeholder="성장"></textarea>
+        <textarea id="battleInput" placeholder="전투"></textarea>
+
+        <button type="submit">추가</button>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260529-login-redirect"></script>
+  <script type="module" src="./troops_add.js?v=20260212_3"></script>
+</body>
+</html>

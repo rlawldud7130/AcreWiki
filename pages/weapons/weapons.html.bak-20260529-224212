@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>무기 - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css" />
+  <link rel="stylesheet" href="../../pages.css" />
+  <link rel="stylesheet" href="./weapons.css" />
+</head>
+<body>
+  <header>
+    <a href="../../index.html" class="back">←</a>
+
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="에이커 위키 로고" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="stack">
+    <h2 class="page-title">무기</h2>
+
+    <section id="pageGrid" class="cardGrid">
+      <div id="pageList" style="display: contents;"></div>
+
+      <div id="addCard" class="card addCard" style="display:none;">
+        <div class="plus">+</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260529-login-redirect"></script>
+  <script type="module" src="./weapons.js"></script>
+</body>
+</html>

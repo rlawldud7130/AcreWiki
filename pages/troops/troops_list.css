@@ -1,0 +1,280 @@
+/* Troop list layout isolation */
+
+.troop-list-page main.stack{
+  width:min(1120px, calc(100% - 48px));
+  display:block !important;
+  margin:0 auto;
+  padding-bottom:88px !important;
+}
+
+.troop-list-page .page-title{
+  padding-left:28px;
+  margin-bottom:56px !important;
+}
+
+.troop-list-page .database-titlebar{
+  padding-bottom:22px;
+}
+
+.troop-list-page .database-titlebar .page-title{
+  padding-left:0;
+  margin:0 !important;
+}
+
+.troop-list-page .database-titlebar .page-title::after{
+  margin-top:10px;
+}
+
+.troop-list-page .troop-sortbar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:0 0 14px;
+}
+
+.troop-list-page .troop-tier-mode-help{
+  width:min(720px, 100%);
+  margin:0 auto 34px;
+  padding:0 18px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#5f4a2d;
+  font-size:15px;
+  font-weight:900;
+  line-height:1.45;
+  text-align:center;
+  box-shadow:none;
+}
+
+.troop-list-page .troop-tier-mode-help[hidden]{
+  display:none !important;
+}
+
+.troop-list-page .sort-btn{
+  min-width:96px;
+  min-height:42px;
+  padding:0 18px !important;
+  border:1px solid rgba(139,107,66,.28) !important;
+  border-radius:999px !important;
+  background:rgba(248,246,241,.78) !important;
+  color:#3a2a14 !important;
+  font-weight:900 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 6px 14px rgba(54,40,27,.06);
+  transition:background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.troop-list-page .sort-btn.active{
+  border-color:#6f5432 !important;
+  background:linear-gradient(180deg, #9a7447, #6f5432) !important;
+  color:#fff8ea !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 8px 20px rgba(54,40,27,.18) !important;
+  transform:translateY(-1px) !important;
+}
+
+.troop-list-page .sort-btn[aria-pressed="true"]{
+  border-color:#6f5432 !important;
+  background:linear-gradient(180deg, #9a7447, #6f5432) !important;
+  color:#fff8ea !important;
+}
+
+.troop-list-page #pageGrid.cardGrid{
+  width:100% !important;
+  max-width:none !important;
+  display:block !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+
+.troop-list-page #pageList{
+  display:block !important;
+}
+
+.troop-list-page .troop-group.is-tier{
+  width:100%;
+  min-height:84px !important;
+  height:auto !important;
+  display:grid;
+  grid-template-columns:48px minmax(0, 1fr);
+  align-items:stretch;
+  margin:0 0 18px;
+  overflow:visible !important;
+  border:1px solid rgba(139,107,66,.22);
+  border-radius:16px;
+  background:rgba(248,244,236,.56);
+  box-shadow:0 8px 22px rgba(54,40,27,.06);
+}
+
+.troop-list-page .troop-group.is-tier .group-head{
+  margin:0;
+  padding:0;
+}
+
+.troop-list-page .troop-group.is-tier .group-pill{
+  width:100%;
+  height:100%;
+  min-height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:15px 0 0 15px;
+  color:#181511;
+  font-size:18px;
+  font-weight:900;
+}
+
+.troop-list-page .troop-group.is-tier .group-grid{
+  width:100% !important;
+  min-width:0;
+  min-height:84px !important;
+  height:auto !important;
+  display:flex !important;
+  flex-wrap:wrap;
+  align-items:center;
+  align-content:center;
+  gap:14px;
+  padding:14px 18px !important;
+  box-sizing:border-box;
+  overflow:visible !important;
+  background:transparent !important;
+  border:0 !important;
+}
+
+.troop-list-page .troop-group.is-tier .group-grid:empty::before{
+  content:"등록된 병종 없음";
+  color:var(--codex-muted, #6B6258);
+  font-size:14px;
+  font-weight:700;
+}
+
+.troop-list-page .troop-group.is-tier .group-grid .card{
+  position:relative;
+  width:70px !important;
+  height:70px !important;
+  max-width:none !important;
+  min-height:0 !important;
+  aspect-ratio:1;
+  padding:6px !important;
+  border:1px solid rgba(139,107,66,.24) !important;
+  border-radius:12px !important;
+  background:rgba(248,244,236,.9) !important;
+  box-shadow:none !important;
+  flex:0 0 70px;
+  overflow:visible !important;
+}
+
+.troop-list-page .troop-group.is-tier .group-grid .card.troop-card-op{
+  border-color:#C93F3A !important;
+  border-width:2px !important;
+}
+
+.troop-list-page .troop-group.is-tier .group-grid .card.troop-card-newbie{
+  border-color:#2E9F58 !important;
+  border-width:2px !important;
+}
+
+.troop-list-page .troop-group.is-tier .group-grid .card.troop-card-op.troop-card-newbie{
+  border-color:#C93F3A !important;
+  box-shadow:inset 0 0 0 3px rgba(46,159,88,.9) !important;
+}
+
+.troop-list-page .troop-card-badge{
+  position:absolute;
+  top:auto;
+  bottom:-10px;
+  z-index:2;
+  height:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 5px;
+  box-sizing:border-box;
+  border-radius:0;
+  color:#fff;
+  font-size:9px;
+  font-weight:900;
+  line-height:1;
+  white-space:nowrap;
+  pointer-events:none;
+  box-shadow:0 1px 3px rgba(0,0,0,.18);
+}
+
+.troop-list-page .troop-card-badge-op{
+  left:-4px;
+  width:28px;
+  background:#E11D2F;
+}
+
+.troop-list-page .card:not(.troop-card-newbie) .troop-card-badge-op{
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.troop-list-page .troop-card-badge-newbie{
+  left:32px;
+  right:auto;
+  width:52px;
+  font-size:8px;
+  background:#1FAE57;
+}
+
+.troop-list-page .card:not(.troop-card-op) .troop-card-badge-newbie{
+  left:50%;
+  right:auto;
+  transform:translateX(-50%);
+  width:auto;
+  min-width:52px;
+  font-size:8px;
+}
+
+.troop-list-page .card.troop-card-op img,
+.troop-list-page .card.troop-card-newbie img{
+  transform:none;
+}
+
+.troop-list-page .troop-group.is-tier .group-grid .card img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.troop-list-page #addCard.addTroopBtn{
+  width:min(720px, 100%) !important;
+  max-width:720px !important;
+  min-height:58px !important;
+  height:58px !important;
+  margin:48px auto 0 !important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 24px !important;
+  text-align:center;
+  line-height:1.3;
+  border-radius:16px !important;
+}
+
+.troop-list-page #addCard.addTroopBtn[hidden],
+.troop-list-page #addCard.addTroopBtn[aria-hidden="true"]{
+  display:none !important;
+}
+
+@media (max-width: 720px){
+  .troop-list-page main.stack{
+    width:min(100% - 28px, 1120px);
+  }
+
+  .troop-list-page .page-title{
+    padding-left:0;
+  }
+
+  .troop-list-page .troop-group.is-tier{
+    grid-template-columns:36px minmax(0, 1fr);
+  }
+
+  .troop-list-page .troop-group.is-tier .group-pill{
+    font-size:16px;
+  }
+}

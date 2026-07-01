@@ -1,0 +1,2177 @@
+/* =========================
+   troops.css (병종 전용)
+   - VIEW: 병종 상세(troops_view)
+   - LIST: 병종 목록(troops.html)
+   - FIX: 난이도 배지/구분선/로고/overflow
+   ========================= */
+
+/* ======================================================
+   VIEW: 병종 상세 UI (troops_view)
+   ====================================================== */
+.troop-sheet{
+  max-width: 980px;
+  margin: 18px auto;
+  position: relative;
+  overflow: visible;
+  padding-top: 74px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+.troop-sheet::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: #fbf7ec;
+  border: 2px solid rgba(120,90,40,.35);
+  border-radius: 14px;
+  pointer-events:none;
+  z-index: 0;
+}
+
+.troop-sheet > *{ position: relative; z-index: 1; }
+
+.title-banner{
+  height: 86px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  z-index: 2;
+  background: url("/img/title.png") center/contain no-repeat;
+  border-bottom: 0;
+}
+
+.banner-back{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform: translateY(-50%);
+  color:#fff;
+  text-decoration:none;
+  font-weight:1000;
+  padding:6px 10px;
+  border-radius:10px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.banner-title-wrap{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 220px);
+  display:flex;
+  justify-content:center;
+  min-width:0;
+  pointer-events:none;
+}
+
+.banner-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  font-weight:1000;
+  font-size: 28px;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  max-width: 100%;
+}
+
+.banner-title .t-name{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.banner-title .t-tier{
+  font-size: 28px;
+  font-weight:1000;
+  line-height:1;
+}
+
+.banner-title .t-tier-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:42px;
+  height:42px;
+  padding:0 12px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 4px 12px rgba(0,0,0,.16);
+  font-size:22px;
+  font-weight:1000;
+  line-height:1;
+  text-shadow:none;
+}
+
+.banner-meta{ display:none; }
+
+/* 섹션 */
+.sheet-section{
+  padding: 10px 16px 14px;
+  border-top: 1px solid rgba(120,90,40,.18);
+}
+.col-right > .sheet-section:first-child{ border-top:none; }
+
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:1000;
+  margin: 6px 0 10px;
+  color:#3a2a14;
+}
+.section-dot{
+  width:18px;
+  height:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  color:#3a2a14;
+}
+.section-sub{
+  font-weight:800;
+  opacity:.65;
+  font-size: 12px;
+}
+
+/* 2-col */
+.main-2col{
+  display:grid;
+  grid-template-columns: 320px 1fr;
+  gap:18px;
+  padding: 14px 16px 6px;
+}
+
+.col-left{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+}
+.col-right{ min-width:0; }
+
+.troop-sheet > .main-2col + .sheet-section,
+.troop-sheet > #heroesSection{
+  width:320px;
+  margin-left:16px;
+  box-sizing:border-box;
+}
+
+.troop-icon.big{
+  width:96px;
+  height:96px;
+  border:2px solid #d9b15a;
+  background:#f3eddc;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+}
+.troop-icon.big img{
+  width:72px;
+  height:72px;
+  image-rendering: pixelated;
+}
+
+/* 스탯 */
+.stats-mini{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap:8px 14px;
+  margin: 6px 0 10px;
+  color:#3a2a14;
+  font-size:14px;
+}
+.stats-mini .sep{ opacity:.65; padding:0 4px; }
+
+.table-wrap{ overflow:auto; }
+
+.stats-table-view{
+  width:100%;
+  border-collapse: collapse;
+  background:#fbf7ec;
+}
+.stats-table-view th,
+.stats-table-view td{
+  border: 2px solid #d9b15a;
+  padding: 8px 10px;
+  text-align:center;
+  color:#3a2a14;
+  font-size:14px;
+}
+.stats-table-view thead th{
+  background:#efe2bf;
+  font-weight:1000;
+}
+
+/* 추천 무기 */
+.equip-row{
+  display:grid;
+  grid-template-columns: 72px 1fr;
+  gap:10px;
+  align-items:center;
+  border: 2px solid #e5d3a3;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  background: rgba(255,255,255,0.35);
+  box-sizing:border-box;
+  overflow:hidden;
+  position:relative;
+}
+
+.equip-label{ font-weight:1000; color:#3a2a14; }
+
+.equip-icons{
+  display:grid;
+  grid-template-columns: repeat(3, 44px);
+  gap:10px;
+  align-items:center;
+  justify-content:start;
+  max-width:100%;
+}
+
+.equip-icon{
+  width:44px;
+  height:44px;
+  padding:4px;
+  border-radius:8px;
+  background:#f3eddc;
+  border:2px solid rgba(0,0,0,.15);
+  image-rendering: pixelated;
+  box-sizing:border-box;
+}
+
+/* 코어/좋음/쓸만함 강조 */
+.equip-row:nth-of-type(1){
+  border-color:#7f1d1d;
+  background: rgba(220,38,38,0.16);
+  box-shadow:
+    0 0 0 1px rgba(220,38,38,.35) inset,
+    0 10px 18px rgba(185,28,28,.18);
+}
+.equip-row:nth-of-type(1)::before{
+  content:"";
+  position:absolute;
+  left:10px;
+  right:10px;
+  top:8px;
+  height:16px;
+  border-radius:10px;
+  background: rgba(255,255,255,0.22);
+  pointer-events:none;
+}
+.equip-row:nth-of-type(1) .equip-label{
+  color:#7f1d1d;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+}
+.equip-row:nth-of-type(1) .equip-icon{
+  border-color:#dc2626;
+  background:#fff1f1;
+  box-shadow:
+    0 0 0 1px rgba(220,38,38,.25) inset,
+    0 6px 10px rgba(220,38,38,.12);
+}
+
+.equip-row:nth-of-type(2){
+  border-color:#f59e0b;
+  background: rgba(245,158,11,0.10);
+}
+.equip-row:nth-of-type(2) .equip-label{ color:#b45309; }
+.equip-row:nth-of-type(2) .equip-icon{
+  border-color: rgba(245,158,11,.55);
+  background:#fff7e6;
+}
+
+.equip-row:nth-of-type(3){
+  border-color:#eab308;
+  background: rgba(234,179,8,0.10);
+}
+.equip-row:nth-of-type(3) .equip-label{ color:#92400e; }
+.equip-row:nth-of-type(3) .equip-icon{
+  border-color: rgba(234,179,8,.55);
+  background:#fffbe6;
+}
+
+/* 팁 */
+.tips-stack{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.tip-card{
+  border:2px solid rgba(120,90,40,.25);
+  border-radius: 10px;
+  background:#fbf7ec;
+  overflow:hidden;
+}
+.tip-head{
+  padding: 8px 10px;
+  font-weight:1000;
+  font-size:14px;
+  border-bottom:1px solid rgba(120,90,40,.18);
+}
+.tip-body{
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+  color:#3a2a14;
+  font-size:14px;
+}
+.tip-growth{ border-color: rgba(46, 125, 50, .35); }
+.tip-growth .tip-head{ background: rgba(46, 125, 50, .10); }
+.tip-battle{ border-color: rgba(21, 101, 192, .35); }
+.tip-battle .tip-head{ background: rgba(21, 101, 192, .10); }
+
+.right-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:12px;
+}
+
+.troop-sheet-actions{
+  width:100%;
+  box-sizing:border-box;
+  padding:4px 0 0;
+  margin-top:22px;
+}
+
+@media (max-width: 760px){
+  .main-2col{
+    grid-template-columns:1fr;
+  }
+
+  .troop-sheet > .main-2col + .sheet-section,
+  .troop-sheet > #heroesSection{
+    width:auto;
+    margin-left:0;
+  }
+}
+
+/* ======================================================
+   FIX: 병종 상세 난이도 동그라미 배지
+   ====================================================== */
+.troop-sheet .icon-meta-row{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.troop-sheet .icon-meta{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.troop-sheet .meta-dot{
+  width:54px;
+  height:54px;
+  border-radius:999px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+
+  border:2px solid rgba(0,0,0,.15);
+  color:#fff;
+  font-weight:900;
+  box-sizing:border-box;
+
+  flex: 0 0 auto;
+  min-width:54px;
+}
+
+.troop-sheet .meta-dot .t{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  line-height:1.05;
+}
+.troop-sheet .meta-dot .t .k{ font-size:12px; }
+.troop-sheet .meta-dot .t .v{ font-size:13px; margin-top:3px; }
+
+.troop-sheet .diff-easy{ background:#1f9d55; }
+.troop-sheet .diff-mid { background:#f59e0b; }
+.troop-sheet .diff-hard{ background:#dc2626; }
+.troop-sheet .diff-unused{ background:#6b7280; }
+
+/* ======================================================
+   FIX: troops_view 로고(top-logo) - troop-sheet 기준
+   ====================================================== */
+.troop-sheet > .top-logo{
+  position: absolute !important;
+  top: -60px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+
+  z-index: 9999 !important;
+  margin: 0 !important;
+
+  display:flex !important;
+  justify-content:center !important;
+}
+
+.troop-sheet > .top-logo img{
+  height: 56px !important;
+  width: auto !important;
+  display:block !important;
+  image-rendering: pixelated;
+}
+
+/* 잘림 방지 */
+.page-main{ overflow: visible !important; }
+.stack, main.stack, main.page-main, body{ overflow: visible !important; }
+.troop-sheet{ overflow: visible !important; }
+
+/* ======================================================
+   LIST: 병종 목록 (troops.html)
+   ====================================================== */
+:root{
+  --divider: rgba(255,255,255,.22);
+}
+
+#pageGrid{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  box-sizing: border-box;
+  padding: 0 clamp(70px, 4vw, 56px);
+}
+
+.troop-group{
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.troop-group.is-tier{
+  display:grid;
+  grid-template-columns: var(--tier-pill-w) 1fr;
+  align-items: stretch;
+  width: 100%;
+  height: var(--row-h);
+  overflow: hidden;
+
+  /* 구분선 안전망 */
+  box-shadow: inset 0 -1px 0 var(--divider);
+}
+
+.troop-group.is-tier .group-head{ margin:0; padding:0; }
+
+.troop-group.is-tier .group-pill{
+  width: var(--tier-pill-w);
+  height: 100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:0;
+  font-size: 20px;
+  font-weight: 1000;
+  color:#111;
+}
+
+.troop-group.is-tier .group-head > div:not(.group-pill){
+  display:none;
+}
+
+.troop-group.is-tier .group-grid{
+  height: var(--row-h);
+  width: 100%;
+  box-sizing: border-box;
+
+  background:#111;
+  padding: var(--black-pad-y) var(--black-pad-x);
+
+  display:flex;
+  flex-wrap:wrap;
+  gap: var(--gap);
+  align-items:center;
+  align-content:center;
+
+  position: relative;
+  overflow: visible;
+
+  border-bottom: 1px solid var(--divider) !important;
+}
+
+.troop-group.is-tier .group-grid .card{
+  width: var(--card);
+  height: var(--card);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 0;
+  background: rgba(255,255,255,.06);
+
+  box-sizing:border-box;
+  position: relative;
+  z-index: 2;
+}
+.troop-group.is-tier .group-grid .card:hover{
+  background: rgba(255,255,255,.10);
+}
+
+.troop-group.is-tier .group-grid .card img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display:block;
+}
+
+/* 티어 색 규칙 */
+.pill-s{ background:#f2c94c; }
+.pill-a{ background:#dc2626; }
+.pill-b{ background:#f59e0b; }
+.pill-c{ background:#1f9d55; }
+.pill-d{ background:#2563eb; }
+.pill-ex{ background:#fff; color:#111; }
+.pill-none{ background:#e5e7eb; color:#111; }
+
+/* 난이도 pill */
+.pill-easy{ background:#1f9d55; color:#111; }
+.pill-mid { background:#f59e0b; color:#111; }
+.pill-hard{ background:#dc2626; color:#111; }
+
+/* 하단 추가 버튼 */
+.addTroopBtn{
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 520px;
+  margin: 16px auto 0;
+  height: 56px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-weight: 1000;
+  border: 2px solid #d9b15a;
+  background: #fbf7ec;
+  border-radius: 14px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.addTroopBtn:hover{ background:#efe2bf; }
+
+/* =========================
+   weapons_ui.css
+   - 무기 드래그&드롭 UI 전용(병종 페이지에서 사용)
+   ========================= */
+
+.weapon-layout{
+  display:grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap:14px;
+  margin:10px 0 18px;
+}
+
+.weapon-subtitle{ font-weight:800; margin-bottom:8px; }
+
+.weapon-palette{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  max-height:340px;
+  overflow:auto;
+  padding:10px;
+  border:2px solid #d9b15a;
+  background:#f6f1e3;
+  box-sizing:border-box;
+}
+
+.weapon-item{
+  width:86px;
+  height:86px;
+  border:3px solid #d9b15a;
+  background:#f3eddc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:grab;
+  box-sizing:border-box;
+  user-select:none;
+}
+.weapon-item:active{ cursor:grabbing; }
+.weapon-item img{
+  width:64px;
+  height:64px;
+  image-rendering: pixelated;
+  display:block;
+}
+
+.weapon-tier{ margin-bottom:12px; }
+.weapon-tier-title{ font-weight:900; margin:0 0 6px; }
+
+.weapon-dropzone{
+  border:3px dashed #d9b15a;
+  background:#fbf7ec;
+  padding:10px;
+  min-height:110px;
+  position:relative;
+  box-sizing:border-box;
+}
+.weapon-dropzone.dragover{
+  outline:4px solid rgba(255,180,0,.25);
+  border-color:#ffb400;
+}
+.weapon-drop-hint{
+  position:absolute;
+  bottom:8px;
+  right:10px;
+  font-size:12px;
+  opacity:.55;
+}
+
+.weapon-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.weapon-picked{
+  width:70px;
+  height:70px;
+  border:3px solid #d9b15a;
+  background:#f3eddc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-sizing:border-box;
+}
+.weapon-picked img{
+  width:54px;
+  height:54px;
+  image-rendering: pixelated;
+  display:block;
+}
+
+/* =========================
+   병종 상세: 해당 병종 영웅
+   ========================= */
+.heroes-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap:10px;
+  margin-top:10px;
+}
+
+.hero-card{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+  border:2px solid #d9b15a;
+  background:#f6f1e3;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.hero-thumb{
+  width:100%;
+  aspect-ratio:4/5;
+  background:#f3eddc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px;
+  box-sizing:border-box;
+}
+
+.hero-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  image-rendering: pixelated;
+  display:block;
+}
+
+.hero-thumb-ph{
+  font-weight:800;
+  opacity:.6;
+  font-size:12px;
+}
+
+.hero-name{
+  padding:8px 10px;
+  font-weight:900;
+  font-size:13px;
+  text-align:center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.section-title .section-actions{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+}
+
+.mini-add-btn{
+  width:30px;
+  height:30px;
+  border:2px solid #d9b15a;
+  background:#fbf7ec;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:1000;
+  text-decoration:none;
+  color:#3a2a14;
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.mini-add-btn:hover{ background:#efe2bf; }
+.mini-add-btn[disabled]{ opacity:.45; cursor:not-allowed; }
+
+.rw-modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(0,0,0,.45);
+  box-sizing:border-box;
+}
+
+.rw-modal-backdrop.show{ display:flex; }
+
+.rw-modal{
+  width:min(980px, 100%);
+  max-height:min(860px, 92vh);
+  overflow:auto;
+  border:2px solid #d9b15a;
+  border-radius:14px;
+  background:#fbf7ec;
+  box-shadow:0 24px 60px rgba(0,0,0,.32);
+}
+
+.rw-modal-head{
+  position:sticky;
+  top:0;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  background:#efe2bf;
+  border-bottom:1px solid rgba(120,90,40,.25);
+}
+
+.rw-modal-title{
+  font-size:18px;
+  font-weight:1000;
+  color:#3a2a14;
+}
+
+.rw-modal-close{
+  width:34px;
+  height:34px;
+  border:2px solid rgba(120,90,40,.28);
+  border-radius:8px;
+  background:#fbf7ec;
+  cursor:pointer;
+  font-size:22px;
+  line-height:1;
+}
+
+.rw-modal-body{
+  padding:16px;
+  display:grid;
+  gap:14px;
+}
+
+.rw-field{
+  display:grid;
+  gap:8px;
+}
+
+.rw-label{
+  font-weight:1000;
+  color:#3a2a14;
+}
+
+.rw-textarea{
+  width:100%;
+  min-height:110px;
+  resize:vertical;
+  border:2px solid #d9b15a;
+  border-radius:10px;
+  background:#fffdf7;
+  padding:10px 12px;
+  box-sizing:border-box;
+  font:inherit;
+  line-height:1.5;
+}
+
+.rw-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+.rw-btn{
+  min-width:86px;
+  height:38px;
+  border:2px solid #d9b15a;
+  border-radius:10px;
+  background:#fbf7ec;
+  cursor:pointer;
+  font-weight:900;
+}
+
+.rw-btn.primary{
+  background:#3a2a14;
+  border-color:#3a2a14;
+  color:#fff;
+}
+
+.rw-desc{
+  margin-top:10px;
+  padding:10px 12px;
+  border:1px solid rgba(120,90,40,.22);
+  border-radius:10px;
+  background:rgba(255,255,255,.35);
+  color:#3a2a14;
+  line-height:1.55;
+  word-break:break-word;
+}
+
+.rw-author{
+  margin-top:8px;
+  font-size:12px;
+  font-weight:900;
+  color:#6b4b1f;
+  text-align:right;
+}
+
+
+/* =========================
+   추천무기 캐러셀(카드 + 페이지번호 양옆 화살표)
+   ========================= */
+
+.rw-carousel{
+  margin-top: 8px;
+}
+
+/* 슬라이드 영역 */
+.rw-viewport{
+  overflow: hidden;
+  border-radius: 14px;
+  width: 100%;
+}
+
+.rw-track{
+  display:flex;
+  width:100%;
+  transition: transform .22s ease;
+}
+
+.rw-slide{
+  flex: 0 0 100%;
+  box-sizing:border-box;
+  padding: 2px;
+}
+
+/* 카드 톤 */
+.rw-card2{
+  border: 2px solid rgba(120,90,40,.22);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.28);
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0,0,0,.06);
+}
+
+.rw-card2-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding: 10px 12px;
+  background: rgba(239,226,191,.62);
+  border-bottom: 1px solid rgba(120,90,40,.18);
+}
+
+.rw-card2-title{
+  font-weight:1000;
+  color:#3a2a14;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.rw-badges{
+  display:flex;
+  gap:6px;
+  flex: 0 0 auto;
+}
+
+.rw-badge{
+  display:inline-flex;
+  align-items:center;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight:1000;
+  border: 1px solid rgba(0,0,0,.10);
+}
+
+.rw-badge.core{   background:#dc2626; color:#fff; }
+.rw-badge.good{   background:#f59e0b; color:#fff; }
+.rw-badge.usable{ background:#1f9d55; color:#fff; } /* 쓸만함 초록 */
+
+.rw-card2-body{
+  padding: 10px 12px 12px;
+}
+
+/* 카드 내부 equip-row 살짝 타이트 */
+.rw-card2 .equip-row{
+  margin: 8px 0;
+  padding: 10px 10px;
+  border-radius: 12px;
+}
+
+.rw-card2 .equip-icons{
+  grid-template-columns: repeat(3, 42px);
+  gap: 8px;
+}
+
+.rw-card2 .equip-icon{
+  width:42px;
+  height:42px;
+  padding:4px;
+  border-radius:8px;
+}
+
+/* ✅ 페이지번호 줄(화살표 + 인디케이터) */
+.rw-nav-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-top: 10px;
+}
+
+/* 화살표 버튼(이제 absolute 아님!) */
+.rw-nav{
+  width:32px;
+  height:32px;
+  border-radius: 10px;
+  border:2px solid rgba(120,90,40,.25);
+  background:#fbf7ec;
+  cursor:pointer;
+  font-size: 18px;
+  font-weight:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: .15s;
+}
+
+.rw-nav:hover{ background:#efe2bf; transform: translateY(-1px); }
+.rw-nav:active{ transform: translateY(0); }
+.rw-nav[disabled]{ opacity:.45; cursor:not-allowed; transform:none; }
+
+/* 페이지 인디케이터 */
+.rw-indicator{
+  font-size: 12px;
+  font-weight: 900;
+  opacity: .75;
+  min-width: 52px;
+  text-align:center;
+}
+
+/* 추천무기 카드 헤더 오른쪽 정렬 */
+.rw-head-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.rw-del{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  border:2px solid rgba(120,90,40,.22);
+  background: rgba(251,247,236,.92);
+  cursor:pointer;
+  font-size:16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.rw-del:hover{ background: rgba(239,226,191,.95); }
+
+
+
+/* ======================================================
+   반응형
+   ====================================================== */
+@media (max-width: 860px){
+  :root{
+    --tier-pill-w: 37px;
+    --row-h: 64px;
+    --card: 52px;
+    --black-pad-y: 8px;
+    --black-pad-x: 10px;
+  }
+
+  .weapon-layout{
+    grid-template-columns: 1fr;
+  }
+  .weapon-palette{
+    max-height: 240px;
+  }
+
+  .troop-group.is-tier .group-pill{
+    font-size:16px;
+  }
+}
+
+/* ======================================================
+   Troop Add Admin Redesign
+   ====================================================== */
+.troop-admin-page{
+  background:#F4F1E8;
+  color:#2C2C2C;
+  font-family:system-ui, "Noto Sans KR", sans-serif;
+}
+
+.troop-admin-page .admin-header{
+  position:relative;
+  max-width:1200px;
+  min-height:156px;
+  margin:0 auto;
+  padding:28px 24px 18px;
+  box-sizing:border-box;
+}
+
+.troop-admin-page .admin-logo img{
+  height:128px;
+  filter:none;
+}
+
+.troop-admin-page .admin-back{
+  top:36px;
+  left:24px;
+  width:44px;
+  height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #D8D0C2;
+  border-radius:12px;
+  background:#F8F6F1;
+  color:#2C2C2C;
+  font-size:20px;
+  box-shadow:0 4px 20px rgba(0,0,0,.06);
+}
+
+.troop-admin-page .top-right{
+  top:28px;
+  right:24px;
+  padding:6px;
+  border:1px solid #D8D0C2;
+  border-radius:14px;
+  background:rgba(248,246,241,.92);
+  box-shadow:0 4px 20px rgba(0,0,0,.06);
+}
+
+.troop-admin-page .top-right button{
+  min-height:36px;
+  border:1px solid #D5C4A1;
+  border-radius:10px;
+  background:#F8F6F1;
+  box-shadow:none;
+  color:#2C2C2C;
+  font-size:14px;
+  font-weight:600;
+}
+
+.troop-admin-page .top-right button:hover{
+  background:#EEE7D8;
+  transform:none;
+}
+
+.admin-shell{
+  width:min(1200px, calc(100% - 48px));
+  margin:0 auto;
+  padding:14px 0 72px;
+}
+
+.admin-title-block{
+  margin:0 0 48px;
+}
+
+.admin-eyebrow{
+  margin:0 0 10px;
+  color:#8B6B42;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+
+.admin-page-title{
+  margin:0;
+  color:#2C2C2C;
+  font-size:28px;
+  line-height:1.25;
+  font-weight:700;
+  letter-spacing:0;
+}
+
+.admin-page-desc{
+  max-width:720px;
+  margin:14px 0 0;
+  color:#66605A;
+  font-size:16px;
+  line-height:1.7;
+  font-weight:400;
+}
+
+.admin-form{
+  display:grid;
+  gap:48px;
+}
+
+.troop-admin-page .admin-card{
+  width:100%;
+  height:auto;
+  box-sizing:border-box;
+  display:block;
+  background:#F8F6F1;
+  border:1px solid #D8D0C2;
+  border-radius:16px;
+  box-shadow:0 4px 20px rgba(0,0,0,.06);
+  padding:28px 32px;
+  color:#2C2C2C;
+}
+
+.access-card{
+  font-size:16px;
+  line-height:1.6;
+}
+
+.section-heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  margin:0 0 24px;
+}
+
+.section-kicker{
+  margin:0 0 8px;
+  color:#8B6B42;
+  font-size:12px;
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+
+.section-heading h3{
+  margin:0;
+  color:#2C2C2C;
+  font-size:20px;
+  line-height:1.3;
+  font-weight:600;
+  letter-spacing:0;
+}
+
+.section-note,
+.admin-hint{
+  color:#746E66;
+  font-size:14px;
+  line-height:1.6;
+  font-weight:400;
+}
+
+.troop-admin-page .troop-admin-img-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(80px, 80px));
+  gap:16px;
+  padding:0;
+  margin:0;
+  max-height:none;
+  overflow:visible;
+}
+
+.troop-admin-page .img-item{
+  position:relative;
+  width:80px;
+  height:80px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #D8D0C2;
+  border-radius:12px;
+  background:#FFFDF8;
+  cursor:pointer;
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.troop-admin-page .img-item:hover{
+  transform:scale(1.05);
+  border-color:#B9AA92;
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.troop-admin-page .img-item img{
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.troop-admin-page .img-item.selected{
+  border:2px solid #8B6B42;
+  box-shadow:0 0 0 3px rgba(139,107,66,.12);
+}
+
+.troop-admin-page .img-item.used{
+  cursor:not-allowed;
+  background:#ECE7DE;
+  opacity:1;
+}
+
+.troop-admin-page .img-item.used:hover{
+  transform:none;
+  box-shadow:none;
+}
+
+.troop-admin-page .img-item.used img{
+  filter:grayscale(1);
+  opacity:.42;
+}
+
+.troop-admin-page .img-item.used::after{
+  content:"사용중";
+  position:absolute;
+  right:5px;
+  bottom:5px;
+  padding:2px 6px;
+  border-radius:999px;
+  background:#2C2C2C;
+  color:#F8F6F1;
+  font-size:10px;
+  line-height:1.4;
+  font-weight:700;
+}
+
+.troop-admin-page .admin-hint{
+  margin-top:16px;
+}
+
+.troop-admin-page .admin-stat-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:20px 24px;
+}
+
+.troop-admin-page .stat-item{
+  display:grid;
+  gap:8px;
+}
+
+.troop-admin-page .stat-label,
+.troop-admin-page .difficulty-label,
+.admin-text-field span{
+  color:#4C4640;
+  font-size:14px;
+  line-height:1.5;
+  font-weight:600;
+}
+
+.troop-admin-page input,
+.troop-admin-page select,
+.troop-admin-page textarea{
+  box-sizing:border-box;
+  width:100%;
+  border:1px solid #D8D0C2;
+  border-radius:10px;
+  background:#FFFDF8;
+  color:#2C2C2C;
+  font:inherit;
+  font-size:16px;
+  line-height:1.5;
+  font-weight:400;
+  outline:none;
+  transition:border-color .14s ease, box-shadow .14s ease, background .14s ease;
+}
+
+.troop-admin-page input,
+.troop-admin-page select{
+  height:48px;
+  padding:0 14px;
+}
+
+.troop-admin-page textarea{
+  min-height:180px;
+  padding:14px 16px;
+  resize:vertical;
+}
+
+.troop-admin-page input:focus,
+.troop-admin-page select:focus,
+.troop-admin-page textarea:focus{
+  border-color:#8B6B42;
+  box-shadow:0 0 0 3px rgba(139,107,66,.14);
+  background:#fff;
+}
+
+.troop-admin-page .stat-row{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:10px;
+}
+
+.troop-admin-page .slash{
+  color:#8B6B42;
+  font-weight:600;
+}
+
+.admin-table-wrap{
+  overflow:auto;
+  border:1px solid #D8D0C2;
+  border-radius:14px;
+  background:#FFFDF8;
+}
+
+.troop-admin-page .admin-stat-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  margin:0;
+  background:transparent;
+}
+
+.troop-admin-page .admin-stat-table thead th{
+  position:sticky;
+  top:0;
+  z-index:1;
+  height:48px;
+  background:#EEE7D8;
+  color:#4C4640;
+  font-size:14px;
+  line-height:1.4;
+  font-weight:600;
+  text-align:center;
+  border:0;
+  border-bottom:1px solid #D8D0C2;
+}
+
+.troop-admin-page .admin-stat-table td{
+  height:64px;
+  padding:8px 12px;
+  border:0;
+  border-bottom:1px solid #ECE5D8;
+  text-align:center;
+  vertical-align:middle;
+  font-size:16px;
+}
+
+.troop-admin-page .admin-stat-table tbody tr:hover{
+  background:#F4F1E8;
+}
+
+.troop-admin-page .admin-stat-table tbody tr:last-child td{
+  border-bottom:0;
+}
+
+.troop-admin-page .admin-stat-table input{
+  max-width:160px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.troop-admin-page .admin-difficulty-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  align-items:start;
+  gap:24px;
+}
+
+.troop-admin-page .difficulty-group{
+  display:grid;
+  grid-template-rows:auto 52px;
+  gap:10px;
+  min-width:0;
+}
+
+.troop-admin-page .tier-group{
+  align-content:start;
+}
+
+.troop-admin-page .tier-group select{
+  height:52px;
+}
+
+.troop-admin-page .difficulty-buttons{
+  display:flex;
+  gap:10px;
+}
+
+.troop-admin-page .diff-btn{
+  width:42px;
+  height:42px;
+  padding:0;
+  border:1px solid #D8D0C2;
+  border-radius:10px;
+  box-shadow:none;
+  background:#FFFDF8;
+}
+
+.troop-admin-page .diff-btn.easy{ background:#A8B98C; }
+.troop-admin-page .diff-btn.mid{ background:#D5C4A1; }
+.troop-admin-page .diff-btn.hard{ background:#9B6B5B; }
+
+.troop-admin-page .diff-btn.selected{
+  border:2px solid #8B6B42;
+  box-shadow:0 0 0 3px rgba(139,107,66,.14);
+  transform:none;
+}
+
+.troop-admin-page .diff-btn.selected::after{
+  width:9px;
+  height:9px;
+  background:#2C2C2C;
+}
+
+.troop-admin-page .difficulty-status{
+  display:none;
+}
+
+/* Troop view section alignment: match recommendation weapon box */
+.troop-view-page .troop-sheet > .main-2col + .sheet-section,
+.troop-view-page .troop-sheet > #heroesSection{
+  width:320px !important;
+  margin-left:16px !important;
+  margin-right:auto !important;
+  box-sizing:border-box !important;
+}
+
+.troop-view-page .troop-sheet > #heroesSection{
+  margin-top:24px !important;
+}
+
+@media (max-width: 760px){
+  .troop-view-page .troop-sheet > .main-2col + .sheet-section,
+  .troop-view-page .troop-sheet > #heroesSection{
+    width:calc(100% - 24px) !important;
+    margin-left:12px !important;
+    margin-right:12px !important;
+    padding-left:12px !important;
+    padding-right:12px !important;
+  }
+
+  .troop-view-page .troop-sheet > #heroesSection{
+    margin-top:24px !important;
+  }
+}
+
+.troop-admin-page .troop-flag-group{
+  min-width:0;
+}
+
+.troop-admin-page .troop-flag-buttons{
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.troop-admin-page .troop-flag-toggle{
+  height:48px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:0 16px;
+  border:1px solid rgba(139,107,66,.28);
+  border-radius:12px;
+  background:rgba(255,250,240,.62);
+  color:#2F2922;
+  font-size:14px;
+  font-weight:900;
+  cursor:pointer;
+  user-select:none;
+}
+
+.troop-admin-page .troop-flag-toggle input{
+  width:16px;
+  height:16px;
+  accent-color:#8B6B42;
+}
+
+.troop-admin-page .troop-flag-toggle:has(input:checked){
+  border-color:#8B6B42;
+  background:#EFE3CF;
+}
+
+/* Recommendation weapon tier colors */
+#weaponBox .rw-badge.core{
+  background:#dc2626 !important;
+  color:#fff !important;
+}
+
+#weaponBox .rw-badge.good{
+  background:#f59e0b !important;
+  color:#3a2500 !important;
+}
+
+#weaponBox .rw-badge.usable{
+  background:#16a34a !important;
+  color:#fff !important;
+}
+
+#weaponBox .rw-card2 .rw-equip.core{
+  border-color:#dc2626 !important;
+  background:rgba(220,38,38,.16) !important;
+}
+
+#weaponBox .rw-card2 .rw-equip.core .equip-label{
+  color:#7f1d1d !important;
+}
+
+#weaponBox .rw-card2 .rw-equip.core .equip-icon{
+  border-color:rgba(220,38,38,.65) !important;
+  background:#fff1f1 !important;
+}
+
+#weaponBox .rw-card2 .rw-equip.good{
+  border-color:#f59e0b !important;
+  background:rgba(245,158,11,.15) !important;
+}
+
+#weaponBox .rw-card2 .rw-equip.good .equip-label{
+  color:#b45309 !important;
+}
+
+#weaponBox .rw-card2 .rw-equip.good .equip-icon{
+  border-color:rgba(245,158,11,.65) !important;
+  background:#fff7e6 !important;
+}
+
+#weaponBox .rw-card2 .rw-equip.usable{
+  border-color:#16a34a !important;
+  background:rgba(22,163,74,.15) !important;
+}
+
+#weaponBox .rw-card2 .rw-equip.usable .equip-label{
+  color:#166534 !important;
+}
+
+#weaponBox .rw-card2 .rw-equip.usable .equip-icon{
+  border-color:rgba(22,163,74,.65) !important;
+  background:#eefbf2 !important;
+}
+
+.troop-admin-page .admin-difficulty-grid .tier-group select{
+  height:52px;
+  min-height:52px;
+}
+
+.admin-text-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:24px;
+}
+
+.admin-text-field{
+  display:grid;
+  gap:8px;
+}
+
+.admin-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  padding-top:4px;
+}
+
+.admin-primary,
+.admin-secondary{
+  min-width:132px;
+  height:48px;
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:600;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+.admin-primary{
+  border:1px solid #8B6B42;
+  background:#8B6B42;
+  color:#fff;
+}
+
+.admin-primary:hover{
+  background:#765936;
+}
+
+.admin-secondary{
+  border:1px solid #D8D0C2;
+  background:#F8F6F1;
+  color:#2C2C2C;
+}
+
+.admin-secondary:hover{
+  background:#EEE7D8;
+}
+
+@media (max-width: 860px){
+  .admin-shell{
+    width:min(100% - 28px, 1200px);
+  }
+
+  .troop-admin-page .admin-card{
+    padding:24px;
+  }
+
+  .section-heading{
+    display:grid;
+    gap:10px;
+  }
+
+  .troop-admin-page .admin-stat-grid,
+  .troop-admin-page .admin-difficulty-grid,
+  .admin-text-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width: 520px){
+  .troop-admin-page .admin-header{
+    min-height:132px;
+    padding-top:60px;
+  }
+
+  .troop-admin-page .admin-logo img{
+    height:92px;
+  }
+
+  .troop-admin-page .admin-back{
+    top:16px;
+    left:14px;
+  }
+
+  .admin-page-title{
+    font-size:26px;
+  }
+
+  .troop-admin-page .troop-admin-img-grid{
+    grid-template-columns:repeat(auto-fill, minmax(76px, 76px));
+    gap:14px;
+  }
+
+  .troop-admin-page .img-item{
+    width:76px;
+    height:76px;
+  }
+
+  .admin-actions{
+    flex-direction:column-reverse;
+  }
+
+  .admin-primary,
+  .admin-secondary{
+    width:100%;
+  }
+}
+
+/* ======================================================
+   Troop Add Codex Atmosphere Override
+   ====================================================== */
+.troop-admin-page{
+  background:
+    radial-gradient(circle at 50% -120px, rgba(139,107,66,.26), transparent 380px),
+    linear-gradient(180deg, rgba(44,38,32,.08), rgba(44,38,32,.04)),
+    #E6DFD0;
+  color:#26231F;
+}
+
+.troop-admin-page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg, rgba(64,49,35,.025) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, rgba(64,49,35,.018) 0 1px, transparent 1px 11px);
+  mix-blend-mode:multiply;
+}
+
+.troop-admin-page .admin-header{
+  min-height:168px;
+  padding-bottom:6px;
+}
+
+.troop-admin-page .admin-logo img{
+  height:136px;
+  filter:drop-shadow(0 10px 14px rgba(38,31,24,.18));
+}
+
+.admin-shell{
+  padding-top:0;
+}
+
+.admin-hero{
+  position:relative;
+  display:grid;
+  width:100%;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:28px;
+  min-height:210px;
+  margin:0 0 56px;
+  padding:34px 38px;
+  box-sizing:border-box;
+  overflow:hidden;
+  border:1px solid #BBAE94;
+  border-radius:22px;
+  background:
+    linear-gradient(135deg, rgba(52,45,38,.92), rgba(85,68,46,.9)),
+    #40352B;
+  box-shadow:
+    0 18px 42px rgba(42,31,21,.18),
+    inset 0 1px 0 rgba(255,255,255,.12);
+  color:#F4EFE5;
+}
+
+.admin-hero::before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(213,196,161,.34);
+  border-radius:16px;
+  pointer-events:none;
+}
+
+.admin-hero::after{
+  content:"";
+  position:absolute;
+  right:-120px;
+  top:-120px;
+  width:360px;
+  height:360px;
+  border:1px solid rgba(213,196,161,.14);
+  border-radius:50%;
+  box-shadow:0 0 0 34px rgba(213,196,161,.035), 0 0 0 68px rgba(213,196,161,.025);
+}
+
+.hero-crest{
+  position:relative;
+  width:118px;
+  height:132px;
+  border:1px solid rgba(213,196,161,.42);
+  border-radius:18px;
+  background:
+    linear-gradient(180deg, rgba(213,196,161,.28), rgba(213,196,161,.08)),
+    rgba(18,16,14,.22);
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.035);
+}
+
+.hero-crest::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:28px;
+  width:58px;
+  height:72px;
+  transform:translateX(-50%);
+  border:4px solid #D5C4A1;
+  border-radius:12px 12px 20px 20px;
+  background:linear-gradient(135deg, #8B6B42 0 50%, #5E4730 50%);
+}
+
+.crest-crown{
+  position:absolute;
+  left:33px;
+  top:16px;
+  width:52px;
+  height:22px;
+  background:#D5C4A1;
+  clip-path:polygon(0 100%, 0 38%, 18% 68%, 34% 8%, 50% 64%, 66% 8%, 82% 68%, 100% 38%, 100% 100%);
+}
+
+.crest-blade{
+  position:absolute;
+  left:56px;
+  top:31px;
+  width:6px;
+  height:84px;
+  border-radius:8px;
+  background:#F1E8D5;
+  box-shadow:0 0 0 2px #6F5637;
+}
+
+.hero-copy{
+  position:relative;
+  z-index:1;
+}
+
+.admin-hero .admin-eyebrow{
+  color:#D5C4A1;
+  margin-bottom:12px;
+}
+
+.admin-hero .admin-page-title{
+  color:#FFF8EA;
+  font-size:36px;
+  line-height:1.18;
+  font-weight:800;
+  text-shadow:0 2px 0 rgba(0,0,0,.24);
+}
+
+.admin-hero .admin-page-desc{
+  color:#E2D7C5;
+  max-width:700px;
+  margin-top:16px;
+  font-size:17px;
+  line-height:1.75;
+}
+
+.hero-meta{
+  position:relative;
+  z-index:1;
+  display:grid;
+  gap:10px;
+  min-width:168px;
+}
+
+.hero-meta span{
+  display:block;
+  padding:9px 12px;
+  border:1px solid rgba(213,196,161,.32);
+  border-radius:999px;
+  background:rgba(248,246,241,.08);
+  color:#E9DECA;
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+}
+
+.troop-admin-page .admin-hero{
+  min-height:178px;
+  margin-bottom:44px;
+  padding:32px 40px;
+}
+
+.troop-admin-page .admin-hero .admin-eyebrow{
+  margin-bottom:9px;
+}
+
+.troop-admin-page .admin-hero .admin-page-title{
+  margin:0;
+}
+
+.troop-admin-page .hero-crest{
+  width:104px;
+  height:116px;
+}
+
+.troop-admin-page .hero-crest::before{
+  top:24px;
+  width:52px;
+  height:64px;
+}
+
+.troop-admin-page .crest-crown{
+  left:29px;
+  top:14px;
+  width:46px;
+  height:20px;
+}
+
+.troop-admin-page .crest-blade{
+  left:49px;
+  top:44px;
+  height:54px;
+}
+
+.troop-admin-page .hero-meta{
+  min-width:154px;
+}
+
+.troop-admin-page .admin-card{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.2)),
+    #EEE7D8;
+  border-color:#C4B79E;
+  box-shadow:
+    0 10px 30px rgba(59,43,29,.12),
+    inset 0 1px 0 rgba(255,255,255,.62);
+}
+
+.section-heading{
+  padding-bottom:18px;
+  border-bottom:1px solid rgba(139,107,66,.2);
+}
+
+.section-kicker{
+  color:#7A5C38;
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:13px;
+  letter-spacing:.12em;
+}
+
+.section-heading h3{
+  font-family:Georgia, "Times New Roman", "Noto Serif KR", serif;
+  color:#26231F;
+  font-size:23px;
+  font-weight:700;
+}
+
+.section-heading h3::before{
+  content:"";
+  display:inline-block;
+  width:9px;
+  height:9px;
+  margin-right:10px;
+  border:1px solid #8B6B42;
+  transform:rotate(45deg) translateY(-2px);
+  background:#D5C4A1;
+}
+
+.section-note,
+.admin-hint{
+  color:#6B6258;
+}
+
+.troop-admin-page .img-item,
+.troop-admin-page input,
+.troop-admin-page select,
+.troop-admin-page textarea,
+.admin-table-wrap{
+  background:#F7F2E8;
+  border-color:#C9BDA8;
+}
+
+.troop-admin-page .img-item{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72);
+}
+
+.troop-admin-page .img-item:hover{
+  border-color:#8B6B42;
+  box-shadow:0 10px 20px rgba(59,43,29,.14), inset 0 1px 0 rgba(255,255,255,.72);
+}
+
+.troop-admin-page .img-item.selected{
+  border-color:#6F5230;
+  background:#EFE3CF;
+}
+
+.troop-admin-page .admin-stat-table thead th{
+  background:#D8CCB5;
+  color:#332C25;
+}
+
+.troop-admin-page .admin-stat-table tbody tr:hover{
+  background:#E9DDC8;
+}
+
+.troop-admin-page .diff-btn{
+  border-color:#B8AA91;
+}
+
+.troop-admin-page .diff-btn.selected{
+  border-color:#332C25;
+  box-shadow:0 0 0 3px rgba(139,107,66,.2);
+}
+
+.admin-primary{
+  border-color:#6F5230;
+  background:#6F5230;
+  box-shadow:0 8px 18px rgba(59,43,29,.18);
+}
+
+.admin-primary:hover{
+  background:#5F4527;
+}
+
+.admin-secondary{
+  border-color:#C4B79E;
+  background:#EEE7D8;
+}
+
+@media (max-width: 860px){
+  .admin-hero{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .hero-crest{
+    width:96px;
+    height:108px;
+  }
+
+  .hero-meta{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px){
+  .admin-hero{
+    padding:28px 22px;
+  }
+
+  .admin-hero .admin-page-title{
+    font-size:30px;
+  }
+
+  .hero-meta{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Difficulty selector refinement */
+.troop-admin-page .difficulty-buttons{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:8px;
+  padding:5px;
+  border:1px solid #C4B79E;
+  border-radius:14px;
+  background:rgba(247,242,232,.72);
+}
+
+.troop-admin-page .difficulty-buttons[data-target="difficulty"]{
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+}
+
+.troop-admin-page .diff-btn{
+  position:relative;
+  width:100%;
+  height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 10px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  box-shadow:none;
+  color:#5B5248;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:0;
+}
+
+.troop-admin-page .diff-btn.easy,
+.troop-admin-page .diff-btn.mid,
+.troop-admin-page .diff-btn.hard,
+.troop-admin-page .diff-btn.unused{
+  background:transparent;
+}
+
+.troop-admin-page .diff-btn::before{
+  content:"";
+  width:8px;
+  height:8px;
+  margin-right:7px;
+  border-radius:50%;
+  background:#8B6B42;
+  opacity:.52;
+}
+
+.troop-admin-page .diff-btn.easy::before{ background:#687B55; }
+.troop-admin-page .diff-btn.mid::before{ background:#9B7C46; }
+.troop-admin-page .diff-btn.hard::before{ background:#8B4D3F; }
+.troop-admin-page .diff-btn.unused::before{ background:#6B7280; }
+
+.troop-admin-page .diff-btn:hover{
+  background:rgba(255,255,255,.42);
+  color:#2C2C2C;
+}
+
+.troop-admin-page .diff-btn.selected{
+  border:1px solid #8B6B42;
+  background:#EFE3CF;
+  color:#2C2C2C;
+  box-shadow:0 4px 12px rgba(59,43,29,.1);
+}
+
+.troop-admin-page .diff-btn.selected::after{
+  content:none;
+}
+
+/* Final view action placement */
+.troop-view-page .troop-sheet{
+  position:relative;
+  padding-bottom:24px;
+}
+
+.troop-view-page .troop-sheet-actions{
+  position:relative;
+  right:auto;
+  bottom:auto;
+  width:auto;
+  margin:24px 24px 0 auto;
+  padding:0;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  z-index:3;
+}
+
+.troop-admin-page .difficulty-status{
+  display:none;
+}
+@media (max-width:560px){
+  .troop-sortbar{
+    width:100%;
+    margin-left:auto;
+    margin-right:auto;
+    display:grid !important;
+    grid-template-columns:auto auto;
+    justify-content:center;
+    justify-items:center;
+    gap:10px 12px;
+  }
+
+  .troop-sortbar .sort-btn{
+    width:auto;
+    height:auto;
+    min-width:0;
+    align-self:center;
+    justify-content:center;
+    white-space:nowrap;
+    transform:none !important;
+  }
+
+  .troop-sortbar .sort-btn[data-mode="tier"]{ order:1; }
+  .troop-sortbar .sort-btn[data-mode="talent"]{ order:2; }
+  .troop-sortbar .sort-btn[data-mode="difficulty"]{ order:3; }
+  .troop-sortbar .sort-btn[data-mode="farm"]{ order:4; }
+}

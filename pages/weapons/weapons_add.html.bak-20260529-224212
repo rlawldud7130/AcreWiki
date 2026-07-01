@@ -1,0 +1,78 @@
+<!-- weapons_add.html (통으로 교체) -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>무기 추가 - 에이커 위키</title>
+
+  <link rel="stylesheet" href="../../index.css" />
+  <link rel="stylesheet" href="../../pages.css" />
+</head>
+<body>
+  <header>
+    <a href="./weapons.html" class="back">←</a>
+
+    <h1 class="logo">
+      <a href="../../index.html">
+        <img src="../../img/main.png" alt="에이커 위키 로고" />
+      </a>
+    </h1>
+
+    <div class="top-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginBtn">로그인</button>
+      <button id="logoutBtn" style="display:none;">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="stack">
+    <h2 class="page-title">무기 추가</h2>
+
+    <div id="noAccess" class="card wide" style="display:none;">
+      접근 권한이 없습니다.
+    </div>
+
+    <div id="addWrap" class="card wide" style="display:none;">
+      <form id="addForm" class="form-stack">
+        <div class="form-title">무기 이미지 선택</div>
+        <div id="weaponImgGrid" class="img-grid"></div>
+
+        <input type="hidden" id="imageFileInput" value="" />
+        <div id="imgPickHint" class="muted">이미지를 선택해 주세요.</div>
+
+        <hr class="soft-divider" />
+
+        <!-- ✅ 무기 수치 -->
+        <section class="weapon-stat-wrap">
+          <div class="weapon-stat-title">무기 수치</div>
+
+          <div class="weapon-stat-type">
+            <label><input type="radio" name="statType" value="atk" /> 공격력</label>
+            <label><input type="radio" name="statType" value="hp" /> 체력</label>
+          </div>
+
+          <div class="weapon-stat-range">
+            <div class="field">
+              <span>최소 수치</span>
+              <input id="statMin" type="number" inputmode="numeric" placeholder="예: 20" disabled />
+            </div>
+            <div class="field">
+              <span>최대 수치</span>
+              <input id="statMax" type="number" inputmode="numeric" placeholder="예: 50" disabled />
+            </div>
+          </div>
+
+          <div class="weapon-stat-note">공격력/체력 중 하나를 선택하면 최소/최대 입력이 활성화됩니다.</div>
+        </section>
+
+        <textarea id="contentInput" placeholder="내용"></textarea>
+        <button type="submit">추가</button>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="../../signup.js?v=20260529-login-redirect"></script>
+  <script type="module" src="./weapons_add.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/kakao-external.js?v=20260617_kakao_external"></script>
+  <script defer src="/wiki-nav.js?v=20260618_recruit_bubble_always_below"></script>
+<title>회원가입 - 에이커 위키</title>
+  <link rel="stylesheet" href="./index.css?v=20260612_request_footer_global" />
+  <link rel="stylesheet" href="./codex.css?v=20260612_request_footer_global" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346010310432816"
+     crossorigin="anonymous"></script>
+</head>
+
+<body class="signup">
+  <header>
+    <h1>회원가입</h1>
+  </header>
+
+  <main>
+    <div class="box">
+      <div class="row">
+        <img id="photo" class="avatar" alt="프로필 이미지" />
+        <div>
+          <div id="name" class="strong"></div>
+          <div id="email" class="muted"></div>
+        </div>
+      </div>
+
+      <label for="nickname">닉네임</label>
+      <input id="nickname" placeholder="위키에서 사용할 이름" />
+
+      <button id="joinBtn" type="button">가입 완료</button>
+      <div class="muted">가입하면 사용자 정보가 생성되고 메인으로 이동합니다.</div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const pendingRaw = sessionStorage.getItem("pendingUser");
+    const pending = pendingRaw ? JSON.parse(pendingRaw) : null;
+
+    const photoEl = document.getElementById("photo");
+    const nameEl = document.getElementById("name");
+    const emailEl = document.getElementById("email");
+    const nicknameInput = document.getElementById("nickname");
+    const joinBtn = document.getElementById("joinBtn");
+
+    if (!pending) {
+      location.href = "./index.html";
+    } else {
+      photoEl.src =
+        pending.photoURL ||
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='white'/%3E%3Cpath d='M32 34c8 0 14 5 14 12H18c0-7 6-12 14-12zm0-18a10 10 0 1 1 0 20a10 10 0 0 1 0-20z' fill='black'/%3E%3C/svg%3E";
+      nameEl.textContent = pending.displayName || "";
+      emailEl.textContent = pending.email || "";
+      nicknameInput.value = pending.displayName || "";
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) location.href = "./index.html";
+    });
+
+    joinBtn.addEventListener("click", async () => {
+      const nickname = nicknameInput.value.trim();
+      if (!nickname) {
+        alert("닉네임을 입력해 주세요.");
+        return;
+      }
+
+      await setDoc(
+        doc(db, "users", pending.uid),
+        {
+          uid: pending.uid,
+          email: pending.email,
+          displayName: pending.displayName || "",
+          photoURL: pending.photoURL || "",
+          nickname,
+          role: "user",
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+
+      sessionStorage.removeItem("pendingUser");
+      location.href = "./index.html";
+    });
+  </script>
+
+  <footer class="site-request-footer">
+    페이지 수정권한 요청은 <a href="https://open.kakao.com/o/gLo85Ayi" target="_blank" rel="noopener noreferrer">여기</a>에 해주세요.
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

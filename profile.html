@@ -1,0 +1,201 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/kakao-external.js?v=20260617_kakao_external"></script>
+  <script defer src="/wiki-nav.js?v=20260618_recruit_bubble_always_below"></script>
+<title>&#54532;&#47196;&#54596; - ACERWIKI</title>
+
+  <link rel="stylesheet" href="./index.css?v=20260612_request_footer" />
+  <link rel="stylesheet" href="./codex.css?v=20260602_codex_global" />
+  <link rel="stylesheet" href="./profile.css?v=20260623_custom_profile_upload" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346010310432816"
+     crossorigin="anonymous"></script>
+</head>
+<body class="profile-page">
+  <header class="profile-header">
+    <a class="profile-logo" href="./index.html" aria-label="&#47700;&#51064;&#51004;&#47196;">
+      <img src="./img/main.png" alt="ACERWIKI" />
+    </a>
+  </header>
+
+  <main class="profile-main">
+    <section class="profile-panel">
+      <div class="profile-title-row">
+        <div>
+          <p class="profile-eyebrow">ACERWIKI PROFILE</p>
+          <h1>&#54532;&#47196;&#54596;</h1>
+        </div>
+      </div>
+
+      <div id="loadingText" class="profile-status">&#48520;&#47084;&#50724;&#45716; &#51473;...</div>
+
+      <form id="profileForm" class="profile-form" style="display:none;">
+        <div class="profile-avatar-row">
+          <div class="profile-avatar" id="profileAvatar">P</div>
+          <section class="profile-image-picker">
+            <button id="toggleProfileImagesBtn" class="profile-mini-btn profile-image-toggle" type="button">&#54532;&#47196;&#54596; &#48148;&#44984;&#44592;</button>
+            <div id="profileCustomImageRow" class="profile-custom-image-row" hidden>
+              <input id="profileImageFileInput" type="file" accept="image/*" hidden />
+              <button id="chooseProfileImageFileBtn" class="profile-mini-btn profile-custom-image-btn" type="button">내 이미지 올리기</button>
+              <span id="profileImageStatus" class="profile-image-status"></span>
+            </div>
+            <div id="profileImageGrid" class="profile-image-grid" hidden></div>
+          </section>
+        </div>
+
+        <label class="profile-field">
+          <span>&#45769;&#45348;&#51076;</span>
+          <input id="nicknameInput" type="text" maxlength="24" autocomplete="nickname" />
+        </label>
+
+        <div class="profile-info-grid">
+          <div class="profile-info">
+            <span>&#50669;&#54624;</span>
+            <strong id="roleText">-</strong>
+          </div>
+          <div class="profile-info">
+            <span>&#47196;&#44536;&#51064; UID</span>
+            <strong id="uidText">-</strong>
+          </div>
+        </div>
+
+        <section class="profile-section">
+          <div class="profile-section-head">
+            <h2>&#49440;&#54840;&#48337;&#51333;</h2>
+            <span id="troopCountText">0 / 5</span>
+          </div>
+          <p class="profile-help">&#52572;&#49548; 2&#44060;, &#52572;&#45824; 5&#44060;&#47484; &#49440;&#53469;&#54644;&#51452;&#49464;&#50836;.</p>
+          <div id="preferredTroopGrid" class="preferred-troop-grid"></div>
+        </section>
+
+        <section class="profile-section">
+          <h2>&#54876;&#46041; &#51221;&#48372;</h2>
+          <label class="profile-field">
+            <span>&#50529;&#54000;&#48652;&#47141;</span>
+            <select id="activeLevelInput">
+              <option value="full">&#54400;&#52280;</option>
+              <option value="absent_2_3">2~3&#51068; &#48120;&#52280;</option>
+              <option value="absent_half">&#48152;&#51060;&#49345; &#48120;&#52280;</option>
+            </select>
+          </label>
+
+          <label class="profile-field">
+            <span>&#55148;&#47581; &#44400;</span>
+            <select id="preferredGroupInput">
+              <option value="first">1&#44400; &#55148;&#47581;</option>
+              <option value="second">2&#44400; &#55148;&#47581;</option>
+            </select>
+          </label>
+
+          <label class="profile-field">
+            <span>&#54632;&#44760;&#54616;&#44256; &#49910;&#51008; &#49324;&#46988;</span>
+            <textarea id="preferredPartnerInput" maxlength="160" placeholder="&#44057;&#51060; &#54616;&#44256; &#49910;&#51008; &#49324;&#46988;&#51060;&#45208; &#54016; &#49440;&#54840;&#47484; &#51077;&#47141;&#54644;&#51452;&#49464;&#50836;."></textarea>
+          </label>
+
+          <div class="main-account-grid">
+            <label class="profile-field">
+              <span>&#48376;&#44228; &#45769;&#45348;&#51076;</span>
+              <input id="mainAccountNicknameInput" type="text" maxlength="24" />
+            </label>
+
+            <label class="profile-field">
+              <span>&#48376;&#44228; UID</span>
+              <input id="mainAccountUidInput" type="text" maxlength="32" inputmode="numeric" />
+            </label>
+          </div>
+
+          <div class="sub-account-box">
+            <div class="profile-section-head">
+              <h3>&#48512;&#44228;</h3>
+              <button id="addSubAccountBtn" class="profile-mini-btn" type="button">&#52628;&#44032;</button>
+            </div>
+            <div id="subAccountList" class="sub-account-list"></div>
+          </div>
+        </section>
+
+        <div id="statusText" class="profile-status"></div>
+
+        <div class="profile-actions">
+          <button class="profile-save" type="submit">&#51200;&#51109;</button>
+        </div>
+
+        <section id="profileAdminPanel" class="profile-admin-panel" hidden>
+          <div class="profile-section-head">
+            <h2>관리자 관리</h2>
+            <button id="profileAuditLogToggle" class="profile-mini-btn" type="button">로그 보기</button>
+          </div>
+
+          <div class="profile-admin-table-wrap">
+            <table class="profile-admin-table">
+              <thead>
+                <tr>
+                  <th>닉네임</th>
+                  <th>이메일</th>
+                  <th>권한</th>
+                  <th>조치</th>
+                </tr>
+              </thead>
+              <tbody id="profileUserTable"></tbody>
+            </table>
+          </div>
+
+          <section id="profileAuditLogSection" class="profile-audit-log-section" hidden>
+            <h3>저장/수정/삭제 로그</h3>
+            <div class="profile-admin-table-wrap">
+              <table class="profile-admin-table">
+                <thead>
+                  <tr>
+                    <th>시간</th>
+                    <th>닉네임</th>
+                    <th>이메일</th>
+                    <th>내용</th>
+                  </tr>
+                </thead>
+                <tbody id="profileAuditLogBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./profile.js?v=20260623_custom_profile_upload"></script>
+  <footer class="site-request-footer">
+    페이지 수정권한 요청은 <a href="https://open.kakao.com/o/gLo85Ayi" target="_blank" rel="noopener noreferrer">여기</a>에 해주세요.
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
