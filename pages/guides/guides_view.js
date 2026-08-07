@@ -2,7 +2,7 @@ import { auth, db } from "../../firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { writeAuditLog } from "../../audit.js";
-import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_individual_rotation";
+import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_per_image_width";
 
 const API_URL = "./guides_api.php";
 // Keep in sync with guides.js: temporary access is available on localhost only.
@@ -602,19 +602,32 @@ function renderGuide(item) {
       const group = document.createElement("div");
       group.className = "guide-view-image-group";
       group.dataset.count = String(images.length);
-      group.style.width = `${Math.min(100, Math.max(20, Number(block.width) || 100))}%`;
+      group.dataset.align = frame.dataset.align;
+      group.style.width = "100%";
       group.style.setProperty("--guide-image-height", `${Math.min(480, Math.max(160, Number(block.height) || 260))}px`);
       images.forEach((entry, index) => {
         if (!entry?.src) return;
         const imageFrame = document.createElement("div");
         imageFrame.className = "guide-view-image-item";
+        const imageWidth = Math.min(100, Math.max(20, Number(entry.width) || Math.floor(100 / images.length)));
+        imageFrame.style.flexBasis = `${imageWidth}%`;
+        imageFrame.style.maxWidth = `${imageWidth}%`;
         const image = document.createElement("img");
         image.className = "guide-view-image";
         image.src = guideAssetUrl(entry.src);
         image.alt = `${item.title || "공략 이미지"} ${index + 1}`;
         const rotationValue = Number(entry.rotation ?? block.rotation) || 0;
         const rotation = ((rotationValue + 180) % 360 + 360) % 360 - 180;
-        image.style.transform = `rotate(${rotation}deg)`;
+        const syncRotatedBounds = () => {
+          const quarterTurn = Math.abs(rotation) === 90;
+          const height = Math.min(480, Math.max(160, Number(block.height) || 260));
+          image.style.width = quarterTurn ? `${height}px` : "100%";
+          image.style.height = quarterTurn ? `${imageFrame.clientWidth}px` : `${height}px`;
+          image.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+        };
+        new ResizeObserver(syncRotatedBounds).observe(imageFrame);
+        requestAnimationFrame(syncRotatedBounds);
+        imageFrame.dataset.rotation = String(rotation);
         imageFrame.appendChild(image);
         group.appendChild(imageFrame);
       });

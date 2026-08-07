@@ -510,39 +510,57 @@
 }
 
 .guide-image-preview{
+  position:absolute;
+  top:50%;
+  left:50%;
   display:block;
-  width:100%;
-  height:var(--guide-image-height, 260px);
-  max-width:100%;
-  object-fit:cover;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
   border:1px solid rgba(139,107,66,.18);
   border-radius:14px;
   background:#fff;
   box-shadow:0 14px 32px rgba(43,31,22,.16);
-  transition:height .18s ease, transform .2s ease, box-shadow .18s ease;
+  transform-origin:center;
+  transition:width .18s ease, height .18s ease, transform .2s ease, box-shadow .18s ease;
 }
 
 .guide-image-preview-group,
 .guide-view-image-group{
-  display:grid;
-  grid-template-columns:1fr;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
   gap:10px;
+  width:100%;
   min-width:0;
-  transform-origin:center;
-  transition:width .18s ease, transform .2s ease;
+  transition:width .18s ease;
 }
 
-.guide-image-preview-group[data-count="2"],
-.guide-view-image-group[data-count="2"]{grid-template-columns:repeat(2, minmax(0, 1fr))}
-.guide-image-preview-group[data-count="3"],
-.guide-view-image-group[data-count="3"]{grid-template-columns:repeat(3, minmax(0, 1fr))}
+.guide-image-preview-group[data-align="left"],
+.guide-view-image-group[data-align="left"]{justify-content:flex-start}
+.guide-image-preview-group[data-align="center"],
+.guide-view-image-group[data-align="center"]{justify-content:center}
+.guide-image-preview-group[data-align="right"],
+.guide-view-image-group[data-align="right"]{justify-content:flex-end}
 
 .guide-image-preview-item,
 .guide-view-image-item{
   position:relative;
+  flex:0 1 auto;
   min-width:0;
+}
+
+.guide-image-preview-viewport,
+.guide-view-image-item{
+  height:var(--guide-image-height, 260px);
   overflow:hidden;
   border-radius:14px;
+  background:#efe7d8;
+}
+
+.guide-image-preview-viewport{
+  position:relative;
+  width:100%;
 }
 
 .guide-image-item-actions{
@@ -637,7 +655,7 @@
   color:#fff;
 }
 
-.guide-form .guide-image-width-control input,
+.guide-form .guide-image-item-width input,
 .guide-form .guide-image-height-control input{
   width:150px;
   height:auto;
@@ -645,10 +663,25 @@
   padding:0;
 }
 
-.guide-image-width-control output,
+.guide-image-item-width output,
 .guide-image-height-control output{
   min-width:38px;
   text-align:right;
+}
+
+.guide-image-item-width{
+  display:grid;
+  grid-template-columns:auto minmax(80px, 1fr) auto;
+  align-items:center;
+  gap:7px;
+  padding:8px 4px 0;
+  color:#4b3826;
+  font-size:12px;
+  font-weight:900;
+}
+
+.guide-form .guide-image-item-width input{
+  width:100%;
 }
 
 .guide-image-stage,
@@ -1028,14 +1061,18 @@
 }
 
 .guide-view-image{
+  position:absolute;
+  top:50%;
+  left:50%;
   display:block;
-  width:100%;
-  height:var(--guide-image-height, 260px);
-  max-width:100%;
-  object-fit:cover;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
   border:1px solid rgba(139,107,66,.22);
   border-radius:14px;
   background:#efe7d8;
+  transform-origin:center;
+  transition:width .18s ease, height .18s ease, transform .2s ease;
 }
 
 .guide-view-image-frame{
@@ -1345,7 +1382,7 @@
     align-items:stretch;
   }
 
-  .guide-image-width-control{
+  .guide-image-item-width{
     flex:1 1 100%;
   }
 
@@ -1353,7 +1390,7 @@
     flex:1 1 100%;
   }
 
-  .guide-form .guide-image-width-control input,
+  .guide-form .guide-image-item-width input,
   .guide-form .guide-image-height-control input{
     flex:1;
     width:auto;
