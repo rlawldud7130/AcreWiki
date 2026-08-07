@@ -110,6 +110,87 @@ function clean_text($value, $limit) {
     return substr($value, 0, $limit * 3);
 }
 
+function clean_rich_html($value) {
+    $html = trim((string)$value);
+    if ($html === '') return '';
+    if (strlen($html) > 30000) $html = substr($html, 0, 30000);
+
+    if (!class_exists('DOMDocument')) {
+        return nl2br(htmlspecialchars(clean_text($html, 6000), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
+    }
+
+    $previous = libxml_use_internal_errors(true);
+    $doc = new DOMDocument('1.0', 'UTF-8');
+    $doc->loadHTML(
+        '<?xml encoding="UTF-8"><div id="guide-rich-root">' . $html . '</div>',
+        LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+    );
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous);
+
+    $root = $doc->getElementById('guide-rich-root');
+    if (!$root) return '';
+    $allowed = ['p', 'div', 'br', 'strong', 'b', 'em', 'i', 'u', 's', 'strike', 'ul', 'ol', 'li', 'blockquote', 'h2', 'h3', 'a', 'span', 'font', 'hr', 'sub', 'sup', 'table', 'tbody', 'tr', 'th', 'td'];
+
+    $sanitizeNode = function($node) use (&$sanitizeNode, $allowed) {
+        $children = [];
+        foreach ($node->childNodes as $child) $children[] = $child;
+        foreach ($children as $child) {
+            if ($child->nodeType !== XML_ELEMENT_NODE) continue;
+            $sanitizeNode($child);
+            $tag = strtolower($child->nodeName);
+            if (!in_array($tag, $allowed, true)) {
+                while ($child->firstChild) $node->insertBefore($child->firstChild, $child);
+                $node->removeChild($child);
+                continue;
+            }
+
+            $align = '';
+            if ($child->hasAttribute('style') && preg_match('/(?:^|;)\s*text-align\s*:\s*(left|center|right|justify)\s*(?:;|$)/i', $child->getAttribute('style'), $match)) {
+                $align = strtolower($match[1]);
+            } elseif ($child->hasAttribute('align') && preg_match('/^(left|center|right|justify)$/i', $child->getAttribute('align'), $match)) {
+                $align = strtolower($match[1]);
+            }
+            $style = $child->getAttribute('style');
+            $color = '';
+            if (preg_match('/(?:^|;)\s*color\s*:\s*(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,\s%]+\))\s*(?:;|$)/i', $style, $match)) {
+                $color = $match[1];
+            } elseif ($tag === 'font' && preg_match('/^(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,\s%]+\))$/i', $child->getAttribute('color'), $match)) {
+                $color = $match[1];
+            }
+            $background = '';
+            if (preg_match('/(?:^|;)\s*background-color\s*:\s*(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,\s%]+\))\s*(?:;|$)/i', $style, $match)) {
+                $background = $match[1];
+            }
+            $fontSize = '';
+            if (preg_match('/(?:^|;)\s*font-size\s*:\s*(0\.75|0\.875|1|1\.25|1\.5|2|2\.5)rem\s*(?:;|$)/i', $style, $match)) {
+                $fontSize = $match[1] . 'rem';
+            } elseif ($tag === 'font') {
+                $legacySizes = [1 => '0.75rem', 2 => '0.875rem', 3 => '1rem', 4 => '1.25rem', 5 => '1.5rem', 6 => '2rem', 7 => '2.5rem'];
+                $fontSize = $legacySizes[(int)$child->getAttribute('size')] ?? '';
+            }
+            $href = $tag === 'a' ? trim($child->getAttribute('href')) : '';
+            while ($child->attributes->length) $child->removeAttributeNode($child->attributes->item(0));
+            $cleanStyles = [];
+            if ($align !== '') $cleanStyles[] = 'text-align: ' . $align;
+            if ($color !== '') $cleanStyles[] = 'color: ' . $color;
+            if ($background !== '') $cleanStyles[] = 'background-color: ' . $background;
+            if ($fontSize !== '') $cleanStyles[] = 'font-size: ' . $fontSize;
+            if (count($cleanStyles)) $child->setAttribute('style', implode('; ', $cleanStyles));
+            if ($tag === 'a' && preg_match('/^(https?:\/\/|mailto:)/i', $href)) {
+                $child->setAttribute('href', $href);
+                $child->setAttribute('target', '_blank');
+                $child->setAttribute('rel', 'noopener noreferrer');
+            }
+        }
+    };
+    $sanitizeNode($root);
+
+    $clean = '';
+    foreach ($root->childNodes as $child) $clean .= $doc->saveHTML($child);
+    return trim($clean);
+}
+
 function clean_label_color($value) {
     $value = trim((string)$value);
     return preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? $value : '#8B6B42';
@@ -478,7 +559,10 @@ function build_item_blocks($rawBlocks, $uploadDir) {
             $text = clean_text($block['text'] ?? '', 6000);
             if ($text === '') continue;
             if ($summary === '') $summary = $text;
-            $blocks[] = ['type' => 'text', 'text' => $text];
+            $textBlock = ['type' => 'text', 'text' => $text];
+            $html = clean_rich_html($block['html'] ?? '');
+            if ($html !== '') $textBlock['html'] = $html;
+            $blocks[] = $textBlock;
             continue;
         }
 
@@ -493,7 +577,17 @@ function build_item_blocks($rawBlocks, $uploadDir) {
 
             if ($src === '') continue;
             if ($thumbnail === '') $thumbnail = $src;
-            $blocks[] = ['type' => 'image', 'src' => $src];
+            $align = in_array(($block['align'] ?? ''), ['left', 'center', 'right'], true) ? $block['align'] : 'center';
+            $width = max(20, min(100, (int)($block['width'] ?? 100)));
+            $rotationValue = (int)($block['rotation'] ?? 0);
+            $rotation = (($rotationValue + 180) % 360 + 360) % 360 - 180;
+            $blocks[] = [
+                'type' => 'image',
+                'src' => $src,
+                'align' => $align,
+                'width' => $width,
+                'rotation' => $rotation,
+            ];
         }
     }
 

@@ -2,8 +2,83 @@ import { auth, db } from "../../firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { writeAuditLog } from "../../audit.js";
+import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260807_image_layout";
 
 const API_URL = "./guides_api.php";
+// Keep in sync with guides.js: temporary access is available on localhost only.
+const TEMP_GUIDE_EDITOR_ACCESS = IS_LOCAL_GUIDE_MODE;
+const TEMP_GUIDE_USER = Object.freeze({
+  uid: "temporary-guide-editor-admin",
+  displayName: "임시 관리자",
+  email: "temporary-guide-editor@local",
+});
+
+function showTemporaryLoginUi() {
+  const apply = () => {
+    const userLabel = document.getElementById("userLabel");
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (userLabel) userLabel.textContent = "임시 관리자 (테스트)";
+    if (loginBtn) loginBtn.style.display = "none";
+    if (logoutBtn) logoutBtn.style.display = "none";
+  };
+  apply();
+  setTimeout(apply, 100);
+}
+
+const RICH_TEXT_TAGS = new Set([
+  "P", "DIV", "BR", "STRONG", "B", "EM", "I", "U", "S", "STRIKE",
+  "UL", "OL", "LI", "BLOCKQUOTE", "H2", "H3", "A", "SPAN", "FONT", "HR",
+  "SUB", "SUP", "TABLE", "TBODY", "TR", "TH", "TD",
+]);
+
+function safeRichColor(value) {
+  const color = String(value || "").trim();
+  return /^(#[0-9a-f]{3,8}|rgba?\([\d.,\s%]+\))$/i.test(color) ? color : "";
+}
+
+function richFontSize(node) {
+  const value = String(node.style?.fontSize || "").trim().toLowerCase();
+  if (/^(0\.75|0\.875|1|1\.25|1\.5|2|2\.5)rem$/.test(value)) return value;
+  const legacy = Number(node.getAttribute?.("size") || 0);
+  return ({ 1: "0.75rem", 2: "0.875rem", 3: "1rem", 4: "1.25rem", 5: "1.5rem", 6: "2rem", 7: "2.5rem" })[legacy] || "";
+}
+
+function sanitizeRichHtml(value) {
+  const doc = new DOMParser().parseFromString(`<div>${value || ""}</div>`, "text/html");
+  const root = doc.body.firstElementChild;
+  const clean = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent || "");
+    if (node.nodeType !== Node.ELEMENT_NODE) return document.createDocumentFragment();
+    if (!RICH_TEXT_TAGS.has(node.tagName)) {
+      const fragment = document.createDocumentFragment();
+      [...node.childNodes].forEach((child) => fragment.appendChild(clean(child)));
+      return fragment;
+    }
+    const element = document.createElement(node.tagName.toLowerCase());
+    const align = (node.style?.textAlign || node.getAttribute("align") || "").toLowerCase();
+    if (["left", "center", "right", "justify"].includes(align)) element.style.textAlign = align;
+    const color = safeRichColor(node.style?.color || node.getAttribute("color"));
+    const background = safeRichColor(node.style?.backgroundColor);
+    const fontSize = richFontSize(node);
+    if (color) element.style.color = color;
+    if (background) element.style.backgroundColor = background;
+    if (fontSize) element.style.fontSize = fontSize;
+    if (node.tagName === "A") {
+      const href = node.getAttribute("href") || "";
+      if (/^(https?:\/\/|mailto:)/i.test(href)) {
+        element.href = href;
+        element.target = "_blank";
+        element.rel = "noopener noreferrer";
+      }
+    }
+    [...node.childNodes].forEach((child) => element.appendChild(clean(child)));
+    return element;
+  };
+  const output = document.createElement("div");
+  [...root.childNodes].forEach((child) => output.appendChild(clean(child)));
+  return output.innerHTML;
+}
 const guideView = document.getElementById("guideView");
 
 let currentUser = null;
@@ -155,6 +230,7 @@ async function readJsonResponse(res) {
 }
 
 async function apiRequest(url, options = {}) {
+  if (IS_LOCAL_GUIDE_MODE) return requestLocalGuideApi(url, options);
   const res = await fetch(url, { cache: "no-store", ...options });
   const data = await readJsonResponse(res);
   if (!res.ok || data?.ok === false) {
@@ -188,7 +264,8 @@ function canManageComments() {
 }
 
 function canManageGuide() {
-  return ["admin", "party_leader", "alliance_leader", "master"].includes(currentRole());
+  return ["admin", "party_leader", "alliance_leader", "master"].includes(currentRole())
+    || (TEMP_GUIDE_EDITOR_ACCESS && !!currentUser);
 }
 
 function syncGuideActions() {
@@ -516,18 +593,27 @@ function renderGuide(item) {
 
   normalizeBlocks(item).forEach((block) => {
     if (block.type === "image" && block.src) {
+      const frame = document.createElement("div");
+      frame.className = "guide-view-image-frame";
+      frame.dataset.align = ["left", "center", "right"].includes(block.align) ? block.align : "center";
       const image = document.createElement("img");
       image.className = "guide-view-image";
       image.src = guideAssetUrl(block.src);
       image.alt = item.title || "공략 이미지";
-      body.appendChild(image);
+      image.style.width = `${Math.min(100, Math.max(20, Number(block.width) || 100))}%`;
+      const rotationValue = Number(block.rotation) || 0;
+      const rotation = ((rotationValue + 180) % 360 + 360) % 360 - 180;
+      image.style.transform = `rotate(${rotation}deg)`;
+      frame.appendChild(image);
+      body.appendChild(frame);
       return;
     }
 
-    if (block.type === "text" && block.text) {
-      const text = document.createElement("p");
+    if (block.type === "text" && (block.html || block.text)) {
+      const text = document.createElement("div");
       text.className = "guide-view-text";
-      text.textContent = block.text;
+      if (block.html) text.innerHTML = sanitizeRichHtml(block.html);
+      else text.textContent = block.text;
       body.appendChild(text);
     }
   });
@@ -561,7 +647,7 @@ async function init() {
 }
 
 onAuthStateChanged(auth, async (user) => {
-  currentUser = user;
+  currentUser = user || (TEMP_GUIDE_EDITOR_ACCESS ? TEMP_GUIDE_USER : null);
   currentUserData = null;
 
   if (user) {
@@ -570,6 +656,9 @@ onAuthStateChanged(auth, async (user) => {
     } catch (error) {
       console.warn("comment user profile load failed", error);
     }
+  } else if (currentUser) {
+    currentUserData = { nickname: TEMP_GUIDE_USER.displayName };
+    showTemporaryLoginUi();
   }
 
   if (currentGuideItem) {
