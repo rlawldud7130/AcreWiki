@@ -2,7 +2,7 @@ import { auth, db } from "../../firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { writeAuditLog } from "../../audit.js";
-import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260807_image_layout";
+import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_gallery3";
 
 const API_URL = "./guides_api.php";
 // Keep in sync with guides.js: temporary access is available on localhost only.
@@ -596,15 +596,26 @@ function renderGuide(item) {
       const frame = document.createElement("div");
       frame.className = "guide-view-image-frame";
       frame.dataset.align = ["left", "center", "right"].includes(block.align) ? block.align : "center";
-      const image = document.createElement("img");
-      image.className = "guide-view-image";
-      image.src = guideAssetUrl(block.src);
-      image.alt = item.title || "공략 이미지";
-      image.style.width = `${Math.min(100, Math.max(20, Number(block.width) || 100))}%`;
+      const images = Array.isArray(block.images) && block.images.length
+        ? block.images.slice(0, 3)
+        : [{ src: block.src }];
+      const group = document.createElement("div");
+      group.className = "guide-view-image-group";
+      group.dataset.count = String(images.length);
+      group.style.width = `${Math.min(100, Math.max(20, Number(block.width) || 100))}%`;
+      group.style.setProperty("--guide-image-height", `${Math.min(480, Math.max(160, Number(block.height) || 260))}px`);
       const rotationValue = Number(block.rotation) || 0;
       const rotation = ((rotationValue + 180) % 360 + 360) % 360 - 180;
-      image.style.transform = `rotate(${rotation}deg)`;
-      frame.appendChild(image);
+      group.style.transform = `rotate(${rotation}deg)`;
+      images.forEach((entry, index) => {
+        if (!entry?.src) return;
+        const image = document.createElement("img");
+        image.className = "guide-view-image";
+        image.src = guideAssetUrl(entry.src);
+        image.alt = `${item.title || "공략 이미지"} ${index + 1}`;
+        group.appendChild(image);
+      });
+      frame.appendChild(group);
       body.appendChild(frame);
       return;
     }

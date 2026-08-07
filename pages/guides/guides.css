@@ -511,14 +511,52 @@
 
 .guide-image-preview{
   display:block;
+  width:100%;
+  height:var(--guide-image-height, 260px);
   max-width:100%;
-  max-height:520px;
-  object-fit:contain;
+  object-fit:cover;
   border:1px solid rgba(139,107,66,.18);
   border-radius:14px;
   background:#fff;
   box-shadow:0 14px 32px rgba(43,31,22,.16);
-  transition:width .18s ease, transform .2s ease, box-shadow .18s ease;
+  transition:height .18s ease, box-shadow .18s ease;
+}
+
+.guide-image-preview-group,
+.guide-view-image-group{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  min-width:0;
+  transform-origin:center;
+  transition:width .18s ease, transform .2s ease;
+}
+
+.guide-image-preview-group[data-count="2"],
+.guide-view-image-group[data-count="2"]{grid-template-columns:repeat(2, minmax(0, 1fr))}
+.guide-image-preview-group[data-count="3"],
+.guide-view-image-group[data-count="3"]{grid-template-columns:repeat(3, minmax(0, 1fr))}
+
+.guide-image-preview-item{
+  position:relative;
+  min-width:0;
+}
+
+.guide-form .guide-image-item-remove{
+  position:absolute;
+  top:8px;
+  right:8px;
+  width:30px;
+  min-width:30px;
+  min-height:30px;
+  padding:0;
+  border-color:rgba(127,29,29,.32);
+  border-radius:50%;
+  background:rgba(255,255,255,.92);
+  color:#7f1d1d;
+  box-shadow:0 5px 14px rgba(43,31,22,.18);
+  font-size:20px;
+  line-height:1;
 }
 
 .guide-image-file-input{
@@ -586,14 +624,16 @@
   color:#fff;
 }
 
-.guide-form .guide-image-width-control input{
+.guide-form .guide-image-width-control input,
+.guide-form .guide-image-height-control input{
   width:150px;
   height:auto;
   min-height:0;
   padding:0;
 }
 
-.guide-image-width-control output{
+.guide-image-width-control output,
+.guide-image-height-control output{
   min-width:38px;
   text-align:right;
 }
@@ -976,9 +1016,10 @@
 
 .guide-view-image{
   display:block;
+  width:100%;
+  height:var(--guide-image-height, 260px);
   max-width:100%;
-  max-height:720px;
-  object-fit:contain;
+  object-fit:cover;
   border:1px solid rgba(139,107,66,.22);
   border-radius:14px;
   background:#efe7d8;
@@ -1295,7 +1336,12 @@
     flex:1 1 100%;
   }
 
-  .guide-form .guide-image-width-control input{
+  .guide-image-height-control{
+    flex:1 1 100%;
+  }
+
+  .guide-form .guide-image-width-control input,
+  .guide-form .guide-image-height-control input{
     flex:1;
     width:auto;
   }

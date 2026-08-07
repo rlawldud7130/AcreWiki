@@ -38,13 +38,27 @@ async function blocksFromForm(form) {
     if (block?.type === "text" && String(block.text || "").trim()) {
       blocks.push({ type: "text", text: String(block.text), html: String(block.html || "") });
     } else if (block?.type === "image") {
-      const file = block.fileKey ? form.get(block.fileKey) : null;
-      const src = file instanceof File && file.size ? await fileToDataUrl(file) : String(block.src || "");
+      const rawImages = Array.isArray(block.images) && block.images.length ? block.images.slice(0, 3) : [block];
+      const images = [];
+      for (const image of rawImages) {
+        const file = image.fileKey ? form.get(image.fileKey) : null;
+        const src = file instanceof File && file.size ? await fileToDataUrl(file) : String(image.src || "");
+        if (src) images.push({ src });
+      }
       const align = ["left", "center", "right"].includes(block.align) ? block.align : "center";
       const width = Math.min(100, Math.max(20, Number(block.width) || 100));
       const rotationValue = Number(block.rotation) || 0;
       const rotation = ((rotationValue + 180) % 360 + 360) % 360 - 180;
-      if (src) blocks.push({ type: "image", src, align, width, rotation });
+      const height = Math.min(480, Math.max(160, Number(block.height) || 260));
+      if (images.length) blocks.push({
+        type: "image",
+        src: images[0].src,
+        images,
+        align,
+        width,
+        rotation,
+        height,
+      });
     }
   }
   return blocks;

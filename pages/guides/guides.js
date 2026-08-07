@@ -2,7 +2,7 @@ import { auth, db } from "../../firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { writeAuditLog } from "../../audit.js";
-import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260807_image_layout";
+import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_gallery3";
 
 const API_URL = "./guides_api.php";
 const FALLBACK_THUMB = "../../img/main.png";
@@ -555,13 +555,18 @@ function normalizeImageRotation(value) {
   return ((rotation + 180) % 360 + 360) % 360 - 180;
 }
 
-function applyImageLayout(block, stage, preview) {
+function normalizeImageHeight(value) {
+  return Math.min(480, Math.max(160, Number(value) || 260));
+}
+
+function applyImageLayout(block, stage, previewGroup) {
   const align = normalizeImageAlign(block.dataset.align);
   const width = normalizeImageWidth(block.dataset.width);
   const rotation = normalizeImageRotation(block.dataset.rotation);
   stage.dataset.align = align;
-  preview.style.width = `${width}%`;
-  preview.style.transform = `rotate(${rotation}deg)`;
+  previewGroup.style.width = `${width}%`;
+  previewGroup.style.transform = `rotate(${rotation}deg)`;
+  previewGroup.style.setProperty("--guide-image-height", `${normalizeImageHeight(block.dataset.height)}px`);
 }
 
 function createBlock(type, data = {}) {
@@ -574,6 +579,7 @@ function createBlock(type, data = {}) {
     block.dataset.align = normalizeImageAlign(data.align);
     block.dataset.width = String(normalizeImageWidth(data.width));
     block.dataset.rotation = String(normalizeImageRotation(data.rotation));
+    block.dataset.height = String(normalizeImageHeight(data.height));
     block.addEventListener("click", (event) => {
       if (event.target instanceof Element && event.target.closest(".guide-editor-block-head button")) return;
       deactivateRichTextEditor();
@@ -623,10 +629,18 @@ function createBlock(type, data = {}) {
     });
     block.appendChild(editor);
   } else {
-    if (data.src) {
+    const sourceImages = Array.isArray(data.images) && data.images.length
+      ? data.images.slice(0, 3)
+      : data.src ? [{ src: data.src }] : [];
+    const imageItems = sourceImages
+      .map((image) => ({ src: String(image?.src || "") }))
+      .filter((image) => image.src);
+    block.guideImages = imageItems;
+
+    if (imageItems.length) {
       const keepLabel = document.createElement("div");
       keepLabel.className = "guide-existing-image-label";
-      keepLabel.textContent = "기존 이미지";
+      keepLabel.textContent = `기존 이미지 ${imageItems.length}장`;
       block.appendChild(keepLabel);
     }
 
@@ -642,7 +656,6 @@ function createBlock(type, data = {}) {
     const picker = document.createElement("button");
     picker.type = "button";
     picker.className = "guide-image-picker";
-    picker.textContent = data.src ? "이미지 변경" : "이미지 선택";
     picker.addEventListener("click", () => input.click());
 
     const alignLabel = document.createElement("label");
@@ -655,7 +668,7 @@ function createBlock(type, data = {}) {
 
     const widthLabel = document.createElement("label");
     widthLabel.className = "guide-image-width-control";
-    widthLabel.append(document.createTextNode("크기"));
+    widthLabel.append(document.createTextNode("너비"));
     const widthInput = document.createElement("input");
     widthInput.type = "range";
     widthInput.min = "20";
@@ -666,6 +679,19 @@ function createBlock(type, data = {}) {
     widthOutput.textContent = `${block.dataset.width}%`;
     widthLabel.append(widthInput, widthOutput);
 
+    const heightLabel = document.createElement("label");
+    heightLabel.className = "guide-image-height-control";
+    heightLabel.append(document.createTextNode("높이"));
+    const heightInput = document.createElement("input");
+    heightInput.type = "range";
+    heightInput.min = "160";
+    heightInput.max = "480";
+    heightInput.step = "20";
+    heightInput.value = block.dataset.height;
+    const heightOutput = document.createElement("output");
+    heightOutput.textContent = `${block.dataset.height}px`;
+    heightLabel.append(heightInput, heightOutput);
+
     const rotateLeft = document.createElement("button");
     rotateLeft.type = "button";
     rotateLeft.textContent = "↶ 90°";
@@ -675,7 +701,7 @@ function createBlock(type, data = {}) {
     rotateRight.textContent = "↷ 90°";
     rotateRight.title = "오른쪽으로 회전";
 
-    controls.append(picker, alignLabel, widthLabel, rotateLeft, rotateRight);
+    controls.append(picker, alignLabel, widthLabel, heightLabel, rotateLeft, rotateRight);
 
     const stage = document.createElement("div");
     stage.className = "guide-image-stage";
@@ -687,59 +713,81 @@ function createBlock(type, data = {}) {
       <span class="guide-image-empty-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v10.2l3.7-3.7a1 1 0 0 1 1.4 0l2.4 2.4 1.4-1.4a1 1 0 0 1 1.4 0L19 16.2V5H5Zm3 4.5A1.5 1.5 0 1 0 8 6a1.5 1.5 0 0 0 0 3.5Z"/></svg>
       </span>
-      <strong>이미지를 여러 장 끌어놓거나 클릭해서 선택하세요</strong>
-      <small>JPG, PNG, GIF, WEBP · 최대 10MB</small>
+      <strong>최대 3장의 이미지를 선택하세요</strong>
+      <small>같은 높이의 갤러리로 표시됩니다 · 이미지별 최대 10MB</small>
     `;
 
-    const preview = document.createElement("img");
-    preview.className = "guide-image-preview";
-    preview.alt = "이미지 미리보기";
-    preview.hidden = !data.src;
-    if (data.src) preview.src = guideAssetUrl(data.src);
+    const previewGroup = document.createElement("div");
+    previewGroup.className = "guide-image-preview-group";
 
-    let previewObjectUrl = "";
-    const syncImageState = () => {
-      const hasImage = Boolean(preview.getAttribute("src")) && !preview.hidden;
-      stage.classList.toggle("has-image", hasImage);
+    const syncImageLayout = () => applyImageLayout(block, stage, previewGroup);
+    const renderImages = () => {
+      previewGroup.innerHTML = "";
+      imageItems.forEach((item, index) => {
+        const frame = document.createElement("div");
+        frame.className = "guide-image-preview-item";
+        const preview = document.createElement("img");
+        preview.className = "guide-image-preview";
+        preview.alt = `이미지 ${index + 1} 미리보기`;
+        preview.src = item.previewUrl || guideAssetUrl(item.src);
+        const removeImage = document.createElement("button");
+        removeImage.type = "button";
+        removeImage.className = "guide-image-item-remove";
+        removeImage.textContent = "×";
+        removeImage.title = `이미지 ${index + 1} 삭제`;
+        removeImage.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+          imageItems.splice(index, 1);
+          renderImages();
+        });
+        frame.append(preview, removeImage);
+        previewGroup.appendChild(frame);
+      });
+      const hasImage = imageItems.length > 0;
+      block.guideImages = imageItems;
       block.classList.toggle("has-selected-image", hasImage);
+      stage.classList.toggle("has-image", hasImage);
       emptyState.hidden = hasImage;
-      picker.textContent = hasImage ? "이미지 변경" : "이미지 선택";
-    };
-
-    const useImageFile = (file) => {
-      if (!file) return;
-      if (!["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type)) {
-        input.value = "";
-        alert("JPG, PNG, GIF, WEBP 이미지만 업로드할 수 있습니다.");
-        return;
-      }
-      if (file.size > 10 * 1024 * 1024) {
-        input.value = "";
-        alert("이미지는 10MB 이하만 업로드할 수 있습니다.");
-        return;
-      }
-      if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
-      previewObjectUrl = URL.createObjectURL(file);
-      block.guideImageFile = file;
-      preview.src = previewObjectUrl;
-      preview.hidden = false;
-      syncImageState();
+      previewGroup.hidden = !hasImage;
+      previewGroup.dataset.count = String(imageItems.length);
+      picker.disabled = imageItems.length >= 3;
+      picker.textContent = imageItems.length >= 3 ? "최대 3장" : `이미지 추가 (${imageItems.length}/3)`;
       syncImageLayout();
     };
 
-    const useImageFiles = (files) => {
-      const selected = Array.from(files || []).filter(Boolean);
-      if (!selected.length) return;
-      useImageFile(selected[0]);
-      let anchor = block;
-      selected.slice(1).forEach((file) => {
-        const nextBlock = createBlock("image", { file });
-        editorBlocks.insertBefore(nextBlock, anchor.nextSibling);
-        anchor = nextBlock;
-      });
+    const useImageFile = (file) => {
+      if (!file || imageItems.length >= 3) return false;
+      if (!["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type)) {
+        alert("JPG, PNG, GIF, WEBP 이미지만 업로드할 수 있습니다.");
+        return false;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        alert("이미지는 장당 10MB 이하만 업로드할 수 있습니다.");
+        return false;
+      }
+      imageItems.push({ file, previewUrl: URL.createObjectURL(file), src: "" });
+      renderImages();
+      return true;
     };
 
-    const syncImageLayout = () => applyImageLayout(block, stage, preview);
+    const useImageFiles = (files) => {
+      const overflow = [];
+      Array.from(files || []).filter(Boolean).forEach((file) => {
+        if (imageItems.length < 3) useImageFile(file);
+        else overflow.push(file);
+      });
+      input.value = "";
+      if (overflow.length) {
+        let anchor = block;
+        for (let index = 0; index < overflow.length; index += 3) {
+          const nextBlock = createBlock("image", { files: overflow.slice(index, index + 3) });
+          editorBlocks.insertBefore(nextBlock, anchor.nextSibling);
+          anchor = nextBlock;
+        }
+      }
+    };
+
     alignSelect.addEventListener("change", () => {
       block.dataset.align = normalizeImageAlign(alignSelect.value);
       syncImageLayout();
@@ -747,6 +795,11 @@ function createBlock(type, data = {}) {
     widthInput.addEventListener("input", () => {
       block.dataset.width = String(normalizeImageWidth(widthInput.value));
       widthOutput.textContent = `${block.dataset.width}%`;
+      syncImageLayout();
+    });
+    heightInput.addEventListener("input", () => {
+      block.dataset.height = String(normalizeImageHeight(heightInput.value));
+      heightOutput.textContent = `${block.dataset.height}px`;
       syncImageLayout();
     });
     rotateLeft.addEventListener("click", () => {
@@ -757,22 +810,7 @@ function createBlock(type, data = {}) {
       block.dataset.rotation = String(normalizeImageRotation(Number(block.dataset.rotation) + 90));
       syncImageLayout();
     });
-
-    input.addEventListener("change", () => {
-      const files = Array.from(input.files || []);
-      if (!files.length) {
-        if (data.src) {
-          preview.src = guideAssetUrl(data.src);
-          preview.hidden = false;
-        } else {
-          preview.hidden = true;
-          preview.removeAttribute("src");
-        }
-        syncImageState();
-        return;
-      }
-      useImageFiles(files);
-    });
+    input.addEventListener("change", () => useImageFiles(input.files));
 
     ["dragenter", "dragover"].forEach((eventName) => {
       stage.addEventListener(eventName, (event) => {
@@ -792,20 +830,20 @@ function createBlock(type, data = {}) {
     });
     stage.addEventListener("drop", (event) => useImageFiles(event.dataTransfer?.files));
     stage.addEventListener("click", (event) => {
-      if (!stage.classList.contains("has-image") && event.target instanceof Element) input.click();
+      if (!imageItems.length && event.target instanceof Element) input.click();
     });
     stage.addEventListener("keydown", (event) => {
-      if (!stage.classList.contains("has-image") && ["Enter", " "].includes(event.key)) {
+      if (!imageItems.length && ["Enter", " "].includes(event.key)) {
         event.preventDefault();
         input.click();
       }
     });
 
-    stage.append(emptyState, preview);
+    stage.append(emptyState, previewGroup);
     block.append(input, stage, controls);
-    syncImageState();
-    syncImageLayout();
+    renderImages();
     if (data.file) useImageFile(data.file);
+    if (data.files) useImageFiles(data.files);
   }
 
   editorBlocks.appendChild(block);
@@ -873,9 +911,11 @@ function loadGuideIntoEditor(item) {
     if (block.type === "text") createBlock("text", { text: block.text || "", html: block.html || "" });
     if (block.type === "image") createBlock("image", {
       src: block.src || "",
+      images: block.images,
       align: block.align,
       width: block.width,
       rotation: block.rotation,
+      height: block.height,
     });
   });
 
@@ -1072,20 +1112,19 @@ guideForm?.addEventListener("submit", async (event) => {
         align: normalizeImageAlign(block.dataset.align),
         width: normalizeImageWidth(block.dataset.width),
         rotation: normalizeImageRotation(block.dataset.rotation),
+        height: normalizeImageHeight(block.dataset.height),
       };
-      const file = block.guideImageFile || block.querySelector("input[type='file']")?.files?.[0];
-      if (file) {
-        if (!file.type.startsWith("image/")) {
-          alert("이미지 파일만 업로드할 수 있습니다.");
-          return;
+      const images = [];
+      for (const [index, image] of Array.from(block.guideImages || []).entries()) {
+        if (image.file) {
+          const fileKey = `${key}_${index}`;
+          form.append(fileKey, image.file);
+          images.push({ fileKey });
+        } else if (image.src) {
+          images.push({ src: image.src });
         }
-        form.append(key, file);
-        blocks.push({ type: "image", fileKey: key, ...imageLayout });
-        continue;
       }
-
-      const src = block.dataset.src || "";
-      if (src) blocks.push({ type: "image", src, ...imageLayout });
+      if (images.length) blocks.push({ type: "image", images, ...imageLayout });
     }
   }
 

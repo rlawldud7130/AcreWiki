@@ -533,6 +533,11 @@ function uploaded_image_paths($item) {
             if (($block['type'] ?? '') === 'image' && isset($block['src'])) {
                 $paths[] = (string)$block['src'];
             }
+            if (($block['type'] ?? '') === 'image' && isset($block['images']) && is_array($block['images'])) {
+                foreach ($block['images'] as $image) {
+                    if (isset($image['src'])) $paths[] = (string)$image['src'];
+                }
+            }
         }
     }
     return array_values(array_unique($paths));
@@ -567,26 +572,36 @@ function build_item_blocks($rawBlocks, $uploadDir) {
         }
 
         if ($type === 'image') {
-            $src = '';
-            $fileKey = (string)($block['fileKey'] ?? '');
-            if ($fileKey !== '' && isset($_FILES[$fileKey])) {
-                $src = save_upload($_FILES[$fileKey], $uploadDir);
-            } elseif (isset($block['src'])) {
-                $src = clean_text($block['src'], 400);
+            $rawImages = isset($block['images']) && is_array($block['images'])
+                ? array_slice($block['images'], 0, 3)
+                : [$block];
+            $images = [];
+            foreach ($rawImages as $rawImage) {
+                $src = '';
+                $fileKey = (string)($rawImage['fileKey'] ?? '');
+                if ($fileKey !== '' && isset($_FILES[$fileKey])) {
+                    $src = save_upload($_FILES[$fileKey], $uploadDir);
+                } elseif (isset($rawImage['src'])) {
+                    $src = clean_text($rawImage['src'], 400);
+                }
+                if ($src !== '') $images[] = ['src' => $src];
             }
 
-            if ($src === '') continue;
-            if ($thumbnail === '') $thumbnail = $src;
+            if (!count($images)) continue;
+            if ($thumbnail === '') $thumbnail = $images[0]['src'];
             $align = in_array(($block['align'] ?? ''), ['left', 'center', 'right'], true) ? $block['align'] : 'center';
             $width = max(20, min(100, (int)($block['width'] ?? 100)));
             $rotationValue = (int)($block['rotation'] ?? 0);
             $rotation = (($rotationValue + 180) % 360 + 360) % 360 - 180;
+            $height = max(160, min(480, (int)($block['height'] ?? 260)));
             $blocks[] = [
                 'type' => 'image',
-                'src' => $src,
+                'src' => $images[0]['src'],
+                'images' => $images,
                 'align' => $align,
                 'width' => $width,
                 'rotation' => $rotation,
+                'height' => $height,
             ];
         }
     }
