@@ -2,9 +2,17 @@ import { auth, db } from "../../firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { writeAuditLog } from "../../audit.js";
+import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_full_width_gallery";
 
 const API_URL = "./guides_api.php";
 const FALLBACK_THUMB = "../../img/main.png";
+// Localhost uses an isolated browser DB and test user; deployed hosts always use real auth/server data.
+const TEMP_GUIDE_EDITOR_ACCESS = IS_LOCAL_GUIDE_MODE;
+const TEMP_GUIDE_USER = Object.freeze({
+  uid: "temporary-guide-editor-admin",
+  displayName: "임시 관리자",
+  email: "temporary-guide-editor@local",
+});
 
 const addToggleBtn = document.getElementById("addToggleBtn");
 const guideForm = document.getElementById("guideForm");
@@ -15,6 +23,8 @@ const labelPreview = document.getElementById("labelPreview");
 const addTextBlockBtn = document.getElementById("addTextBlockBtn");
 const addImageBlockBtn = document.getElementById("addImageBlockBtn");
 const polishGuideBtn = document.getElementById("polishGuideBtn");
+const richTextToolbarMount = document.getElementById("richTextToolbarMount");
+const formatToolbarHint = document.getElementById("formatToolbarHint");
 const editorBlocks = document.getElementById("editorBlocks");
 const cancelBtn = document.getElementById("cancelBtn");
 const saveBtn = document.getElementById("saveBtn");
@@ -31,6 +41,7 @@ let currentUser = null;
 let currentUserData = null;
 const requestedEditId = new URLSearchParams(location.search).get("edit") || "";
 let requestedEditHandled = false;
+let refreshFollowingFormatToolbar = () => {};
 
 async function getUserData(uid) {
   const snap = await getDoc(doc(db, "users", uid));
@@ -41,6 +52,23 @@ function isWriteRole(role) {
   return ["admin", "party_leader", "alliance_leader", "master"].includes(
     (role || "").toString().trim().toLowerCase(),
   );
+}
+
+function canWriteGuides(role) {
+  return isWriteRole(role) || (TEMP_GUIDE_EDITOR_ACCESS && !!currentUser);
+}
+
+function showTemporaryLoginUi() {
+  const apply = () => {
+    const userLabel = document.getElementById("userLabel");
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (userLabel) userLabel.textContent = "임시 관리자 (테스트)";
+    if (loginBtn) loginBtn.style.display = "none";
+    if (logoutBtn) logoutBtn.style.display = "none";
+  };
+  apply();
+  setTimeout(apply, 100);
 }
 
 function displayName() {
@@ -130,6 +158,7 @@ async function readJsonResponse(res) {
 }
 
 async function apiRequest(url, options = {}) {
+  if (IS_LOCAL_GUIDE_MODE) return requestLocalGuideApi(url, options);
   const res = await fetch(url, { cache: "no-store", ...options });
   const data = await readJsonResponse(res);
   if (!res.ok || data?.ok === false) {
@@ -171,11 +200,360 @@ function syncGuideWritingUi() {
   }
 
   if (saveBtn) saveBtn.textContent = editingGuideId ? "수정 저장" : "저장";
+  requestAnimationFrame(refreshFollowingFormatToolbar);
 }
 
 function setGuideWritingMode(active) {
   isWritingGuide = !!active && canManageGuides;
   syncGuideWritingUi();
+}
+
+const RICH_TEXT_TAGS = new Set([
+  "P", "DIV", "BR", "STRONG", "B", "EM", "I", "U", "S", "STRIKE",
+  "UL", "OL", "LI", "BLOCKQUOTE", "H2", "H3", "A", "SPAN", "FONT", "HR",
+  "SUB", "SUP", "TABLE", "TBODY", "TR", "TH", "TD",
+]);
+
+function safeRichColor(value) {
+  const color = String(value || "").trim();
+  return /^(#[0-9a-f]{3,8}|rgba?\([\d.,\s%]+\))$/i.test(color) ? color : "";
+}
+
+function richFontSize(node) {
+  const value = String(node.style?.fontSize || "").trim().toLowerCase();
+  if (/^(0\.75|0\.875|1|1\.25|1\.5|2|2\.5)rem$/.test(value)) return value;
+  const legacy = Number(node.getAttribute?.("size") || 0);
+  return ({ 1: "0.75rem", 2: "0.875rem", 3: "1rem", 4: "1.25rem", 5: "1.5rem", 6: "2rem", 7: "2.5rem" })[legacy] || "";
+}
+
+function sanitizeRichHtml(value) {
+  const doc = new DOMParser().parseFromString(`<div>${value || ""}</div>`, "text/html");
+  const root = doc.body.firstElementChild;
+  const clean = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent || "");
+    if (node.nodeType !== Node.ELEMENT_NODE) return document.createDocumentFragment();
+    if (!RICH_TEXT_TAGS.has(node.tagName)) {
+      const fragment = document.createDocumentFragment();
+      [...node.childNodes].forEach((child) => fragment.appendChild(clean(child)));
+      return fragment;
+    }
+    const element = document.createElement(node.tagName.toLowerCase());
+    const align = (node.style?.textAlign || node.getAttribute("align") || "").toLowerCase();
+    if (["left", "center", "right", "justify"].includes(align)) element.style.textAlign = align;
+    const color = safeRichColor(node.style?.color || node.getAttribute("color"));
+    const background = safeRichColor(node.style?.backgroundColor);
+    const fontSize = richFontSize(node);
+    if (color) element.style.color = color;
+    if (background) element.style.backgroundColor = background;
+    if (fontSize) element.style.fontSize = fontSize;
+    if (node.tagName === "A") {
+      const href = node.getAttribute("href") || "";
+      if (/^(https?:\/\/|mailto:)/i.test(href)) {
+        element.href = href;
+        element.target = "_blank";
+        element.rel = "noopener noreferrer";
+      }
+    }
+    [...node.childNodes].forEach((child) => element.appendChild(clean(child)));
+    return element;
+  };
+  const output = document.createElement("div");
+  [...root.childNodes].forEach((child) => output.appendChild(clean(child)));
+  return output.innerHTML;
+}
+
+function textToRichHtml(value) {
+  const container = document.createElement("div");
+  String(value || "").split(/\n{2,}/).forEach((paragraph) => {
+    const p = document.createElement("p");
+    paragraph.split("\n").forEach((line, index) => {
+      if (index) p.appendChild(document.createElement("br"));
+      p.appendChild(document.createTextNode(line));
+    });
+    container.appendChild(p);
+  });
+  return container.innerHTML;
+}
+
+let activateRichTextEditor = () => {};
+let deactivateRichTextEditor = () => {};
+
+function markActiveGuideBlock(block) {
+  editorBlocks.querySelectorAll(".guide-editor-block.is-active").forEach((item) => item.classList.remove("is-active"));
+  block?.classList.add("is-active");
+}
+
+function createRichTextToolbar() {
+  const toolbar = document.createElement("div");
+  toolbar.className = "guide-rich-toolbar";
+  toolbar.setAttribute("role", "toolbar");
+  toolbar.setAttribute("aria-label", "글 서식");
+  let activeEditor = null;
+  let savedRange = null;
+  const setActiveEditor = (editor) => {
+    if (!editor?.isConnected) return;
+    activeEditor = editor;
+    markActiveGuideBlock(editor.closest(".guide-editor-block"));
+    toolbar.classList.remove("is-idle");
+    if (formatToolbarHint) formatToolbarHint.textContent = "선택한 글자에는 글자 서식이, 현재 문단에는 정렬이 적용됩니다.";
+  };
+  activateRichTextEditor = setActiveEditor;
+  deactivateRichTextEditor = () => {
+    activeEditor = null;
+    savedRange = null;
+    toolbar.classList.add("is-idle");
+    if (formatToolbarHint) formatToolbarHint.textContent = "글 영역을 클릭한 뒤 서식을 적용할 글자를 선택하세요.";
+  };
+  const captureSelection = () => {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount) return;
+    const range = selection.getRangeAt(0);
+    const node = range.commonAncestorContainer;
+    const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    const selectedEditor = element?.closest?.(".guide-rich-editor");
+    if (!selectedEditor) return;
+    setActiveEditor(selectedEditor);
+    savedRange = range.cloneRange();
+  };
+  const restoreSelection = () => {
+    if (!activeEditor) return false;
+    activeEditor.focus();
+    if (!savedRange) return true;
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(savedRange);
+    return true;
+  };
+
+  const actions = [
+    ["undo", "↶", "실행 취소"], ["redo", "↷", "다시 실행"],
+    ["bold", "B", "굵게"], ["italic", "I", "기울임"], ["underline", "U", "밑줄"],
+    ["strikeThrough", "S", "취소선"], ["subscript", "X₂", "아래 첨자"], ["superscript", "X²", "위 첨자"],
+    ["justifyLeft", "왼쪽", "왼쪽 정렬"],
+    ["justifyCenter", "가운데", "가운데 정렬"], ["justifyRight", "오른쪽", "오른쪽 정렬"],
+    ["justifyFull", "양쪽", "양쪽 정렬"],
+    ["insertUnorderedList", "목록", "글머리 기호"], ["insertOrderedList", "번호", "번호 목록"],
+    ["insertHorizontalRule", "구분선", "구분선 삽입"], ["removeFormat", "서식 제거", "선택 영역 서식 제거"],
+  ];
+  actions.forEach(([command, label, title]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `guide-format-button guide-format-${command}`;
+    button.textContent = label;
+    button.title = title;
+    button.setAttribute("aria-label", title);
+    button.addEventListener("mousedown", (event) => {
+      captureSelection();
+      event.preventDefault();
+    });
+    button.addEventListener("click", () => {
+      if (!restoreSelection()) return;
+      document.execCommand(command, false);
+      captureSelection();
+    });
+    toolbar.appendChild(button);
+  });
+
+  const format = document.createElement("select");
+  format.className = "guide-format-select";
+  format.title = "문단 스타일";
+  [["p", "본문"], ["h2", "큰 제목"], ["h3", "작은 제목"], ["blockquote", "인용문"]]
+    .forEach(([value, label]) => format.appendChild(new Option(label, value)));
+  format.addEventListener("mousedown", captureSelection);
+  format.addEventListener("change", () => {
+    if (!restoreSelection()) return;
+    document.execCommand("formatBlock", false, format.value);
+    captureSelection();
+    format.value = "p";
+  });
+  toolbar.prepend(format);
+
+  const size = document.createElement("select");
+  size.className = "guide-format-select guide-font-size-select";
+  size.title = "글자 크기";
+  [["", "글자 크기"], ["2", "작게"], ["3", "보통"], ["4", "크게"], ["5", "더 크게"], ["6", "매우 크게"]]
+    .forEach(([value, label]) => size.appendChild(new Option(label, value)));
+  size.addEventListener("mousedown", captureSelection);
+  size.addEventListener("change", () => {
+    if (!size.value) return;
+    if (!restoreSelection()) return;
+    document.execCommand("fontSize", false, size.value);
+    captureSelection();
+    size.value = "";
+  });
+  format.after(size);
+
+  [["foreColor", "글자색", "#2c2c2c"], ["hiliteColor", "배경색", "#fff0a8"]]
+    .forEach(([command, title, initial]) => {
+      const label = document.createElement("label");
+      label.className = "guide-color-control";
+      label.title = title;
+      label.append(document.createTextNode(title));
+      const input = document.createElement("input");
+      input.type = "color";
+      input.value = initial;
+      input.setAttribute("aria-label", title);
+      input.addEventListener("mousedown", captureSelection);
+      input.addEventListener("change", () => {
+        if (!restoreSelection()) return;
+        document.execCommand(command, false, input.value);
+        captureSelection();
+      });
+      label.appendChild(input);
+      size.after(label);
+    });
+
+  const link = document.createElement("button");
+  link.type = "button";
+  link.className = "guide-format-button";
+  link.textContent = "링크";
+  link.title = "링크 삽입";
+  link.addEventListener("mousedown", (event) => {
+    captureSelection();
+    event.preventDefault();
+  });
+  link.addEventListener("click", () => {
+    if (!restoreSelection()) return;
+    const url = prompt("연결할 주소를 입력하세요. (https://)", "https://");
+    restoreSelection();
+    if (url && /^https?:\/\//i.test(url.trim())) {
+      document.execCommand("createLink", false, url.trim());
+      captureSelection();
+    }
+  });
+  toolbar.appendChild(link);
+
+  const table = document.createElement("button");
+  table.type = "button";
+  table.className = "guide-format-button";
+  table.textContent = "표";
+  table.title = "표 삽입";
+  table.addEventListener("mousedown", (event) => {
+    captureSelection();
+    event.preventDefault();
+  });
+  table.addEventListener("click", () => {
+    if (!restoreSelection()) return;
+    const rowInput = prompt("행 개수 (1~10)", "2");
+    if (rowInput === null) return;
+    const rows = Math.min(10, Math.max(1, Number.parseInt(rowInput, 10) || 1));
+    const columnInput = prompt("열 개수 (1~10)", "2");
+    if (columnInput === null) return;
+    const columns = Math.min(10, Math.max(1, Number.parseInt(columnInput, 10) || 1));
+    const cells = Array.from({ length: rows }, () => (
+      `<tr>${Array.from({ length: columns }, () => "<td><br></td>").join("")}</tr>`
+    )).join("");
+    restoreSelection();
+    document.execCommand("insertHTML", false, `<table><tbody>${cells}</tbody></table><p><br></p>`);
+    captureSelection();
+  });
+  toolbar.appendChild(table);
+  toolbar.classList.add("is-idle");
+  return toolbar;
+}
+
+richTextToolbarMount?.appendChild(createRichTextToolbar());
+
+function setupFollowingFormatToolbar() {
+  const workspace = document.querySelector(".guide-editor-workspace");
+  const rail = document.querySelector(".guide-format-panel-rail");
+  const panel = document.querySelector(".guide-shared-format-panel");
+  if (!workspace || !rail || !panel) return;
+
+  let frame = 0;
+  const resetPosition = () => {
+    panel.classList.remove("is-following", "is-at-workspace-end");
+    panel.style.removeProperty("left");
+    panel.style.removeProperty("width");
+  };
+  const updatePosition = () => {
+    frame = 0;
+    if (!window.matchMedia("(min-width: 981px)").matches || guideForm.hidden) {
+      resetPosition();
+      return;
+    }
+
+    const offset = 16;
+    const workspaceRect = workspace.getBoundingClientRect();
+    const railRect = rail.getBoundingClientRect();
+    const panelHeight = panel.offsetHeight;
+    if (workspaceRect.top >= offset) {
+      resetPosition();
+      return;
+    }
+
+    if (workspaceRect.bottom <= panelHeight + offset) {
+      panel.classList.remove("is-following");
+      panel.classList.add("is-at-workspace-end");
+      panel.style.removeProperty("left");
+      panel.style.removeProperty("width");
+      return;
+    }
+
+    panel.classList.remove("is-at-workspace-end");
+    panel.classList.add("is-following");
+    panel.style.left = `${Math.round(railRect.left)}px`;
+    panel.style.width = `${Math.round(railRect.width)}px`;
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(updatePosition);
+  };
+  refreshFollowingFormatToolbar = schedule;
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  new ResizeObserver(schedule).observe(workspace);
+  schedule();
+}
+
+setupFollowingFormatToolbar();
+
+let draggedEditorBlock = null;
+
+function enableBlockDragging(block, handle) {
+  handle.draggable = true;
+  handle.addEventListener("dragstart", (event) => {
+    draggedEditorBlock = block;
+    block.classList.add("is-dragging");
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", block.dataset.key || "guide-block");
+  });
+  handle.addEventListener("dragend", () => {
+    block.classList.remove("is-dragging");
+    draggedEditorBlock = null;
+  });
+}
+
+editorBlocks.addEventListener("dragover", (event) => {
+  if (!draggedEditorBlock) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = "move";
+  const target = event.target instanceof Element ? event.target.closest(".guide-editor-block") : null;
+  if (!target || target === draggedEditorBlock) {
+    if (!target) editorBlocks.appendChild(draggedEditorBlock);
+    return;
+  }
+  const rect = target.getBoundingClientRect();
+  const insertAfter = event.clientY > rect.top + rect.height / 2;
+  editorBlocks.insertBefore(draggedEditorBlock, insertAfter ? target.nextSibling : target);
+});
+
+editorBlocks.addEventListener("drop", (event) => {
+  if (draggedEditorBlock) event.preventDefault();
+});
+
+function normalizeImageRotation(value) {
+  const rotation = Number(value) || 0;
+  return ((rotation + 180) % 360 + 360) % 360 - 180;
+}
+
+function normalizeImageHeight(value) {
+  return Math.min(480, Math.max(160, Number(value) || 260));
+}
+
+function applyImageLayout(block, previewGroup) {
+  previewGroup.style.width = "100%";
+  previewGroup.style.setProperty("--guide-image-height", `${normalizeImageHeight(block.dataset.height)}px`);
 }
 
 function createBlock(type, data = {}) {
@@ -184,9 +562,29 @@ function createBlock(type, data = {}) {
   block.dataset.type = type;
   block.dataset.key = `block_${blockSeq++}`;
   if (data.src) block.dataset.src = data.src;
+  if (type === "image") {
+    block.dataset.rotation = String(normalizeImageRotation(data.rotation));
+    block.dataset.height = String(normalizeImageHeight(data.height));
+    block.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest(".guide-editor-block-head button")) return;
+      deactivateRichTextEditor();
+      markActiveGuideBlock(block);
+      if (formatToolbarHint) formatToolbarHint.textContent = "이미지 정렬·크기·회전은 선택한 이미지 블록의 도구에서 조절하세요.";
+    });
+  }
 
   const head = document.createElement("div");
   head.className = "guide-editor-block-head";
+
+  const titleGroup = document.createElement("div");
+  titleGroup.className = "guide-editor-block-title";
+
+  const dragHandle = document.createElement("span");
+  dragHandle.className = "guide-block-drag-handle";
+  dragHandle.textContent = "⠿ 드래그";
+  dragHandle.title = "드래그하여 블록 순서 변경";
+  dragHandle.setAttribute("aria-label", "드래그하여 블록 순서 변경");
+  enableBlockDragging(block, dragHandle);
 
   const label = document.createElement("strong");
   label.textContent = type === "text" ? "글" : "이미지";
@@ -194,52 +592,239 @@ function createBlock(type, data = {}) {
   const remove = document.createElement("button");
   remove.type = "button";
   remove.textContent = "삭제";
-  remove.addEventListener("click", () => block.remove());
+  remove.addEventListener("click", () => {
+    if (block.classList.contains("is-active")) deactivateRichTextEditor();
+    block.remove();
+  });
 
-  head.append(label, remove);
+  titleGroup.append(dragHandle, label);
+  head.append(titleGroup, remove);
   block.appendChild(head);
 
   if (type === "text") {
-    const textarea = document.createElement("textarea");
-    textarea.rows = 7;
-    textarea.placeholder = "내용을 입력하세요.";
-    textarea.value = data.text || "";
-    block.appendChild(textarea);
+    const editor = document.createElement("div");
+    editor.className = "guide-rich-editor";
+    editor.contentEditable = "true";
+    editor.dataset.placeholder = "내용을 입력하세요.";
+    editor.setAttribute("role", "textbox");
+    editor.setAttribute("aria-multiline", "true");
+    editor.innerHTML = sanitizeRichHtml(data.html || textToRichHtml(data.text || ""));
+    ["focus", "click", "keyup"].forEach((eventName) => {
+      editor.addEventListener(eventName, () => activateRichTextEditor(editor));
+    });
+    block.appendChild(editor);
   } else {
-    if (data.src) {
+    const sourceImages = Array.isArray(data.images) && data.images.length
+      ? data.images.slice(0, 3)
+      : data.src ? [{ src: data.src }] : [];
+    const imageItems = sourceImages
+      .map((image) => ({
+        src: String(image?.src || ""),
+        rotation: normalizeImageRotation(image?.rotation ?? data.rotation),
+      }))
+      .filter((image) => image.src);
+    block.guideImages = imageItems;
+
+    if (imageItems.length) {
       const keepLabel = document.createElement("div");
       keepLabel.className = "guide-existing-image-label";
-      keepLabel.textContent = "기존 이미지";
+      keepLabel.textContent = `기존 이미지 ${imageItems.length}장`;
       block.appendChild(keepLabel);
     }
 
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = "image/*";
+    input.accept = "image/jpeg,image/png,image/gif,image/webp";
+    input.multiple = true;
+    input.className = "guide-image-file-input";
 
-    const preview = document.createElement("img");
-    preview.className = "guide-image-preview";
-    preview.alt = "이미지 미리보기";
-    preview.hidden = !data.src;
-    if (data.src) preview.src = guideAssetUrl(data.src);
+    const controls = document.createElement("div");
+    controls.className = "guide-image-controls";
 
-    input.addEventListener("change", () => {
-      const file = input.files?.[0];
-      if (!file) {
-        if (data.src) {
-          preview.src = guideAssetUrl(data.src);
-          preview.hidden = false;
-        } else {
-          preview.hidden = true;
-          preview.removeAttribute("src");
-        }
-        return;
+    const picker = document.createElement("button");
+    picker.type = "button";
+    picker.className = "guide-image-picker";
+    picker.addEventListener("click", () => input.click());
+
+    const heightLabel = document.createElement("label");
+    heightLabel.className = "guide-image-height-control";
+    heightLabel.append(document.createTextNode("높이"));
+    const heightInput = document.createElement("input");
+    heightInput.type = "range";
+    heightInput.min = "160";
+    heightInput.max = "480";
+    heightInput.step = "20";
+    heightInput.value = block.dataset.height;
+    const heightOutput = document.createElement("output");
+    heightOutput.textContent = `${block.dataset.height}px`;
+    heightLabel.append(heightInput, heightOutput);
+
+    controls.append(picker, heightLabel);
+
+    const stage = document.createElement("div");
+    stage.className = "guide-image-stage";
+    stage.tabIndex = 0;
+
+    const emptyState = document.createElement("div");
+    emptyState.className = "guide-image-empty-state";
+    emptyState.innerHTML = `
+      <span class="guide-image-empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v10.2l3.7-3.7a1 1 0 0 1 1.4 0l2.4 2.4 1.4-1.4a1 1 0 0 1 1.4 0L19 16.2V5H5Zm3 4.5A1.5 1.5 0 1 0 8 6a1.5 1.5 0 0 0 0 3.5Z"/></svg>
+      </span>
+      <strong>최대 3장의 이미지를 선택하세요</strong>
+      <small>같은 높이의 갤러리로 표시됩니다 · 이미지별 최대 10MB</small>
+    `;
+
+    const previewGroup = document.createElement("div");
+    previewGroup.className = "guide-image-preview-group";
+    let imageResizeObservers = [];
+
+    const syncImageLayout = () => applyImageLayout(block, previewGroup);
+    const renderImages = () => {
+      imageResizeObservers.forEach((observer) => observer.disconnect());
+      imageResizeObservers = [];
+      previewGroup.innerHTML = "";
+      imageItems.forEach((item, index) => {
+        const frame = document.createElement("div");
+        frame.className = "guide-image-preview-item";
+        const viewport = document.createElement("div");
+        viewport.className = "guide-image-preview-viewport";
+        const preview = document.createElement("img");
+        preview.className = "guide-image-preview";
+        preview.alt = `이미지 ${index + 1} 미리보기`;
+        preview.src = item.previewUrl || guideAssetUrl(item.src);
+        const imageRotation = normalizeImageRotation(item.rotation);
+        const syncRotatedBounds = () => {
+          const quarterTurn = Math.abs(imageRotation) === 90;
+          const height = normalizeImageHeight(block.dataset.height);
+          preview.style.width = quarterTurn ? `${height}px` : "100%";
+          preview.style.height = quarterTurn ? `${viewport.clientWidth}px` : `${height}px`;
+          preview.style.transform = `translate(-50%, -50%) rotate(${imageRotation}deg)`;
+        };
+        const imageObserver = new ResizeObserver(syncRotatedBounds);
+        imageObserver.observe(viewport);
+        imageResizeObservers.push(imageObserver);
+        requestAnimationFrame(syncRotatedBounds);
+        frame.dataset.rotation = String(imageRotation);
+        const itemActions = document.createElement("div");
+        itemActions.className = "guide-image-item-actions";
+        const rotateImageLeft = document.createElement("button");
+        rotateImageLeft.type = "button";
+        rotateImageLeft.textContent = "↶";
+        rotateImageLeft.title = `이미지 ${index + 1} 왼쪽 회전`;
+        rotateImageLeft.addEventListener("click", (event) => {
+          event.stopPropagation();
+          item.rotation = normalizeImageRotation(Number(item.rotation) - 90);
+          renderImages();
+        });
+        const rotateImageRight = document.createElement("button");
+        rotateImageRight.type = "button";
+        rotateImageRight.textContent = "↷";
+        rotateImageRight.title = `이미지 ${index + 1} 오른쪽 회전`;
+        rotateImageRight.addEventListener("click", (event) => {
+          event.stopPropagation();
+          item.rotation = normalizeImageRotation(Number(item.rotation) + 90);
+          renderImages();
+        });
+        const removeImage = document.createElement("button");
+        removeImage.type = "button";
+        removeImage.className = "guide-image-item-remove";
+        removeImage.textContent = "×";
+        removeImage.title = `이미지 ${index + 1} 삭제`;
+        removeImage.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+          imageItems.splice(index, 1);
+          renderImages();
+        });
+        itemActions.append(rotateImageLeft, rotateImageRight, removeImage);
+        viewport.append(preview, itemActions);
+        frame.append(viewport);
+        previewGroup.appendChild(frame);
+      });
+      const hasImage = imageItems.length > 0;
+      block.guideImages = imageItems;
+      block.classList.toggle("has-selected-image", hasImage);
+      stage.classList.toggle("has-image", hasImage);
+      emptyState.hidden = hasImage;
+      previewGroup.hidden = !hasImage;
+      previewGroup.dataset.count = String(imageItems.length);
+      picker.disabled = imageItems.length >= 3;
+      picker.textContent = imageItems.length >= 3 ? "최대 3장" : `이미지 추가 (${imageItems.length}/3)`;
+      syncImageLayout();
+    };
+
+    const useImageFile = (file) => {
+      if (!file || imageItems.length >= 3) return false;
+      if (!["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type)) {
+        alert("JPG, PNG, GIF, WEBP 이미지만 업로드할 수 있습니다.");
+        return false;
       }
-      preview.src = URL.createObjectURL(file);
-      preview.hidden = false;
+      if (file.size > 10 * 1024 * 1024) {
+        alert("이미지는 장당 10MB 이하만 업로드할 수 있습니다.");
+        return false;
+      }
+      imageItems.push({ file, previewUrl: URL.createObjectURL(file), src: "", rotation: 0 });
+      renderImages();
+      return true;
+    };
+
+    const useImageFiles = (files) => {
+      const overflow = [];
+      Array.from(files || []).filter(Boolean).forEach((file) => {
+        if (imageItems.length < 3) useImageFile(file);
+        else overflow.push(file);
+      });
+      input.value = "";
+      if (overflow.length) {
+        let anchor = block;
+        for (let index = 0; index < overflow.length; index += 3) {
+          const nextBlock = createBlock("image", { files: overflow.slice(index, index + 3) });
+          editorBlocks.insertBefore(nextBlock, anchor.nextSibling);
+          anchor = nextBlock;
+        }
+      }
+    };
+
+    heightInput.addEventListener("input", () => {
+      block.dataset.height = String(normalizeImageHeight(heightInput.value));
+      heightOutput.textContent = `${block.dataset.height}px`;
+      syncImageLayout();
+    });
+    input.addEventListener("change", () => useImageFiles(input.files));
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      stage.addEventListener(eventName, (event) => {
+        if (!Array.from(event.dataTransfer?.types || []).includes("Files")) return;
+        event.preventDefault();
+        event.stopPropagation();
+        stage.classList.add("is-file-dragging");
+      });
+    });
+    ["dragleave", "drop"].forEach((eventName) => {
+      stage.addEventListener(eventName, (event) => {
+        if (eventName === "drop" && !event.dataTransfer?.files?.length) return;
+        event.preventDefault();
+        event.stopPropagation();
+        stage.classList.remove("is-file-dragging");
+      });
+    });
+    stage.addEventListener("drop", (event) => useImageFiles(event.dataTransfer?.files));
+    stage.addEventListener("click", (event) => {
+      if (!imageItems.length && event.target instanceof Element) input.click();
+    });
+    stage.addEventListener("keydown", (event) => {
+      if (!imageItems.length && ["Enter", " "].includes(event.key)) {
+        event.preventDefault();
+        input.click();
+      }
     });
 
-    block.append(input, preview);
+    stage.append(emptyState, previewGroup);
+    block.append(input, stage, controls);
+    renderImages();
+    if (data.file) useImageFile(data.file);
+    if (data.files) useImageFiles(data.files);
   }
 
   editorBlocks.appendChild(block);
@@ -251,6 +836,7 @@ function ensureInitialBlock() {
 }
 
 function resetEditor() {
+  deactivateRichTextEditor();
   editingGuideId = "";
   titleInput.value = "";
   if (labelTextInput) labelTextInput.value = "";
@@ -266,7 +852,7 @@ function collectTextBlocks() {
     .filter((block) => block.dataset.type === "text")
     .map((block) => ({
       element: block,
-      text: block.querySelector("textarea")?.value.trim() || "",
+      text: block.querySelector(".guide-rich-editor")?.innerText.trim() || "",
     }));
 }
 
@@ -287,12 +873,13 @@ function applyPolishedGuide(data) {
     return;
   }
 
-  const firstTextarea = textBlocks[0].element.querySelector("textarea");
-  if (firstTextarea) firstTextarea.value = mergedText;
+  const firstEditor = textBlocks[0].element.querySelector(".guide-rich-editor");
+  if (firstEditor) firstEditor.innerHTML = textToRichHtml(mergedText);
   textBlocks.slice(1).forEach((entry) => entry.element.remove());
 }
 
 function loadGuideIntoEditor(item) {
+  deactivateRichTextEditor();
   editingGuideId = item.id || "";
   titleInput.value = item.title || "";
   if (labelTextInput) labelTextInput.value = normalizeLabelText(item.labelText || "");
@@ -302,8 +889,13 @@ function loadGuideIntoEditor(item) {
 
   const blocks = normalizeBlocks(item);
   blocks.forEach((block) => {
-    if (block.type === "text") createBlock("text", { text: block.text || "" });
-    if (block.type === "image") createBlock("image", { src: block.src || "" });
+    if (block.type === "text") createBlock("text", { text: block.text || "", html: block.html || "" });
+    if (block.type === "image") createBlock("image", {
+      src: block.src || "",
+      images: block.images,
+      rotation: block.rotation,
+      height: block.height,
+    });
   });
 
   ensureInitialBlock();
@@ -487,25 +1079,29 @@ guideForm?.addEventListener("submit", async (event) => {
     const key = block.dataset.key;
 
     if (type === "text") {
-      const text = block.querySelector("textarea")?.value.trim() || "";
-      if (text) blocks.push({ type: "text", text });
+      const editor = block.querySelector(".guide-rich-editor");
+      const text = editor?.innerText.trim() || "";
+      const html = sanitizeRichHtml(editor?.innerHTML || "");
+      if (text) blocks.push({ type: "text", text, html });
       continue;
     }
 
     if (type === "image") {
-      const file = block.querySelector("input[type='file']")?.files?.[0];
-      if (file) {
-        if (!file.type.startsWith("image/")) {
-          alert("이미지 파일만 업로드할 수 있습니다.");
-          return;
+      const imageLayout = {
+        height: normalizeImageHeight(block.dataset.height),
+      };
+      const images = [];
+      const blockImages = Array.from(block.guideImages || []);
+      for (const [index, image] of blockImages.entries()) {
+        if (image.file) {
+          const fileKey = `${key}_${index}`;
+          form.append(fileKey, image.file);
+          images.push({ fileKey, rotation: normalizeImageRotation(image.rotation) });
+        } else if (image.src) {
+          images.push({ src: image.src, rotation: normalizeImageRotation(image.rotation) });
         }
-        form.append(key, file);
-        blocks.push({ type: "image", fileKey: key });
-        continue;
       }
-
-      const src = block.dataset.src || "";
-      if (src) blocks.push({ type: "image", src });
+      if (images.length) blocks.push({ type: "image", images, ...imageLayout });
     }
   }
 
@@ -540,21 +1136,30 @@ guideForm?.addEventListener("submit", async (event) => {
 
 setAdminUi(false);
 onAuthStateChanged(auth, async (user) => {
-  currentUser = user;
+  currentUser = user || (TEMP_GUIDE_EDITOR_ACCESS ? TEMP_GUIDE_USER : null);
   currentUserData = null;
 
-  if (!user) {
+  if (!currentUser) {
     setAdminUi(false);
     renderGuides(guideItems);
     return;
   }
 
+  if (!user) {
+    currentUserData = { nickname: TEMP_GUIDE_USER.displayName };
+    setAdminUi(true);
+    showTemporaryLoginUi();
+    renderGuides(guideItems);
+    openRequestedGuideEditor();
+    return;
+  }
+
   try {
     currentUserData = await getUserData(user.uid);
-    setAdminUi(isWriteRole(currentUserData?.role));
+    setAdminUi(canWriteGuides(currentUserData?.role));
   } catch (error) {
     console.error(error);
-    setAdminUi(false);
+    setAdminUi(canWriteGuides(""));
   }
   renderGuides(guideItems);
   openRequestedGuideEditor();

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../../index.css?v=20260612_request_footer_global" />
   <link rel="stylesheet" href="../../pages.css?v=20260612_request_footer_global" />
   <link rel="stylesheet" href="../../codex.css?v=20260612_request_footer_global" />
-  <link rel="stylesheet" href="./guides.css?v=20260626_label_color_ui" />
+  <link rel="stylesheet" href="./guides.css?v=20260808_full_width_gallery" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346010310432816"
      crossorigin="anonymous"></script>
 </head>
@@ -49,13 +49,30 @@
           <span id="labelPreview" class="guide-label-preview" hidden></span>
         </div>
 
-        <div class="guide-editor-toolbar">
-          <button id="addTextBlockBtn" type="button" disabled>글 추가</button>
-          <button id="addImageBlockBtn" type="button" disabled>이미지 추가</button>
+        <div class="guide-editor-toolbar guide-editor-toolbar-top">
           <button id="polishGuideBtn" type="button" disabled>AI 다듬기</button>
         </div>
 
-        <div id="editorBlocks" class="guide-editor-blocks"></div>
+        <div class="guide-editor-workspace">
+          <div class="guide-editor-canvas">
+            <p class="guide-block-help">블록의 <strong>⠿ 드래그</strong> 손잡이로 글과 이미지 순서를 바꿀 수 있습니다.</p>
+            <div id="editorBlocks" class="guide-editor-blocks"></div>
+
+            <div class="guide-editor-toolbar guide-block-add-toolbar" aria-label="콘텐츠 블록 추가">
+              <button id="addTextBlockBtn" type="button" disabled>＋ 글 블록</button>
+              <button id="addImageBlockBtn" type="button" disabled>＋ 이미지 블록</button>
+            </div>
+          </div>
+
+          <div class="guide-format-panel-rail">
+            <aside class="guide-shared-format-panel" aria-label="글 서식 도구">
+              <strong class="guide-format-panel-title">글 서식</strong>
+              <p id="formatToolbarHint">글 영역을 클릭한 뒤 서식을 적용할 글자를 선택하세요.</p>
+              <div id="richTextToolbarMount"></div>
+              <p class="guide-format-shortcut">단축키: Ctrl+B 굵게 · Ctrl+I 기울임 · Ctrl+U 밑줄</p>
+            </aside>
+          </div>
+        </div>
 
         <div class="guide-form-actions">
           <button id="cancelBtn" type="button" disabled>취소</button>
@@ -71,7 +88,7 @@
   </main>
 
   <script type="module" src="../../signup.js?v=20260614_audit_logs"></script>
-  <script type="module" src="./guides.js?v=20260626_custom_labels"></script>
+  <script type="module" src="./guides.js?v=20260808_full_width_gallery"></script>
   <footer class="site-request-footer">
     페이지 수정권한 요청은 <a href="https://open.kakao.com/o/gLo85Ayi" target="_blank" rel="noopener noreferrer">여기</a>에 해주세요.
   </footer>
