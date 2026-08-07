@@ -2,7 +2,7 @@ import { auth, db } from "../../firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { writeAuditLog } from "../../audit.js";
-import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_gallery3";
+import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_individual_rotation";
 
 const API_URL = "./guides_api.php";
 // Keep in sync with guides.js: temporary access is available on localhost only.
@@ -604,16 +604,19 @@ function renderGuide(item) {
       group.dataset.count = String(images.length);
       group.style.width = `${Math.min(100, Math.max(20, Number(block.width) || 100))}%`;
       group.style.setProperty("--guide-image-height", `${Math.min(480, Math.max(160, Number(block.height) || 260))}px`);
-      const rotationValue = Number(block.rotation) || 0;
-      const rotation = ((rotationValue + 180) % 360 + 360) % 360 - 180;
-      group.style.transform = `rotate(${rotation}deg)`;
       images.forEach((entry, index) => {
         if (!entry?.src) return;
+        const imageFrame = document.createElement("div");
+        imageFrame.className = "guide-view-image-item";
         const image = document.createElement("img");
         image.className = "guide-view-image";
         image.src = guideAssetUrl(entry.src);
         image.alt = `${item.title || "공략 이미지"} ${index + 1}`;
-        group.appendChild(image);
+        const rotationValue = Number(entry.rotation ?? block.rotation) || 0;
+        const rotation = ((rotationValue + 180) % 360 + 360) % 360 - 180;
+        image.style.transform = `rotate(${rotation}deg)`;
+        imageFrame.appendChild(image);
+        group.appendChild(imageFrame);
       });
       frame.appendChild(group);
       body.appendChild(frame);

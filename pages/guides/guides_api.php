@@ -584,7 +584,9 @@ function build_item_blocks($rawBlocks, $uploadDir) {
                 } elseif (isset($rawImage['src'])) {
                     $src = clean_text($rawImage['src'], 400);
                 }
-                if ($src !== '') $images[] = ['src' => $src];
+                $imageRotationValue = (int)($rawImage['rotation'] ?? ($block['rotation'] ?? 0));
+                $imageRotation = (($imageRotationValue + 180) % 360 + 360) % 360 - 180;
+                if ($src !== '') $images[] = ['src' => $src, 'rotation' => $imageRotation];
             }
 
             if (!count($images)) continue;

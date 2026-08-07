@@ -43,7 +43,9 @@ async function blocksFromForm(form) {
       for (const image of rawImages) {
         const file = image.fileKey ? form.get(image.fileKey) : null;
         const src = file instanceof File && file.size ? await fileToDataUrl(file) : String(image.src || "");
-        if (src) images.push({ src });
+        const imageRotationValue = Number(image.rotation ?? block.rotation) || 0;
+        const imageRotation = ((imageRotationValue + 180) % 360 + 360) % 360 - 180;
+        if (src) images.push({ src, rotation: imageRotation });
       }
       const align = ["left", "center", "right"].includes(block.align) ? block.align : "center";
       const width = Math.min(100, Math.max(20, Number(block.width) || 100));

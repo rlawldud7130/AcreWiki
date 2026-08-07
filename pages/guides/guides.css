@@ -519,7 +519,7 @@
   border-radius:14px;
   background:#fff;
   box-shadow:0 14px 32px rgba(43,31,22,.16);
-  transition:height .18s ease, box-shadow .18s ease;
+  transition:height .18s ease, transform .2s ease, box-shadow .18s ease;
 }
 
 .guide-image-preview-group,
@@ -537,26 +537,39 @@
 .guide-image-preview-group[data-count="3"],
 .guide-view-image-group[data-count="3"]{grid-template-columns:repeat(3, minmax(0, 1fr))}
 
-.guide-image-preview-item{
+.guide-image-preview-item,
+.guide-view-image-item{
   position:relative;
   min-width:0;
+  overflow:hidden;
+  border-radius:14px;
 }
 
-.guide-form .guide-image-item-remove{
+.guide-image-item-actions{
   position:absolute;
   top:8px;
   right:8px;
+  display:flex;
+  gap:5px;
+}
+
+.guide-form .guide-image-item-actions button{
   width:30px;
   min-width:30px;
   min-height:30px;
   padding:0;
-  border-color:rgba(127,29,29,.32);
   border-radius:50%;
   background:rgba(255,255,255,.92);
-  color:#7f1d1d;
+  color:#4b3826;
   box-shadow:0 5px 14px rgba(43,31,22,.18);
-  font-size:20px;
+  font-size:16px;
   line-height:1;
+}
+
+.guide-form .guide-image-item-actions .guide-image-item-remove{
+  border-color:rgba(127,29,29,.32);
+  color:#7f1d1d;
+  font-size:20px;
 }
 
 .guide-image-file-input{
