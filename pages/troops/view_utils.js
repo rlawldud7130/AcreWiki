@@ -106,8 +106,8 @@ export function renderTitleMeta(metaEl, data) {
 
     <div class="meta-dot difficulty-meta-dot ${diffClass(difficulty)}">
       <div class="t">
+        <div class="k">전투난이도</div>
         <div class="v">${esc(difficultyVal)}</div>
-        <div class="k">전투 난이도</div>
       </div>
     </div>
   `;

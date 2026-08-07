@@ -386,9 +386,10 @@ body.qna-page{
   margin:0;
   font-size:14px;
   line-height:1.35;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  white-space:pre-wrap;
+  overflow:visible;
+  overflow-wrap:anywhere;
+  text-overflow:clip;
 }
 
 .reply-actions{

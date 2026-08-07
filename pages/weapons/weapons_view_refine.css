@@ -237,8 +237,20 @@
 }
 
 @media (max-width:860px){
+  .weapon-view-page .page-main{
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    padding-left:0 !important;
+    padding-right:0 !important;
+  }
+
   .weapon-view-page .weapon-sheet{
-    width:calc(100% - 28px);
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
   }
 
   .weapon-view-page .weapon-view-card{

@@ -97,7 +97,9 @@ function getGroupKey(item) {
 }
 
 function getGroupOrder() {
-  return TIER_MODES.includes(mode) ? TIER_ORDER : DIFFICULTY_ORDER;
+  if (TIER_MODES.includes(mode)) return TIER_ORDER;
+  if (mode === "farm") return DIFFICULTY_ORDER.filter((key) => key !== "unused");
+  return DIFFICULTY_ORDER;
 }
 
 function getPillClass(key) {
@@ -114,6 +116,14 @@ function getPillClass(key) {
 
 function getPillLabel(key) {
   return TIER_MODES.includes(mode) ? key : DIFFICULTY_LABELS[key] || "-";
+}
+
+function isVerticalDifficultyLabel(label) {
+  return !TIER_MODES.includes(mode) && Array.from((label || "").replace(/\s+/g, "")).length >= 3;
+}
+
+function verticalDifficultyLabel(label) {
+  return Array.from((label || "").replace(/\s+/g, "")).join("\n");
 }
 
 function safeDecode(value) {
@@ -210,13 +220,21 @@ function renderGrouped(items) {
 
     const group = document.createElement("div");
     group.className = "troop-group is-tier";
+    group.dataset.mode = mode;
+    group.dataset.groupKey = key;
 
     const head = document.createElement("div");
     head.className = "group-head";
 
     const pill = document.createElement("div");
     pill.className = `group-pill ${getPillClass(key)}`.trim();
-    pill.textContent = getPillLabel(key);
+    const pillLabel = getPillLabel(key);
+    if (isVerticalDifficultyLabel(pillLabel)) {
+      pill.classList.add("is-vertical-label");
+      pill.textContent = verticalDifficultyLabel(pillLabel);
+    } else {
+      pill.textContent = pillLabel;
+    }
 
     const grid = document.createElement("div");
     grid.className = "group-grid";

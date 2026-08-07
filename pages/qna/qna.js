@@ -17,7 +17,7 @@ import { writeAuditLog } from "../../audit.js";
 const LIMITS = {
   title: 20,
   body: 500,
-  reply: 100,
+  reply: 500,
 };
 
 const ADMIN_ROLES = new Set(["admin", "party_leader", "alliance_leader", "master"]);
@@ -502,7 +502,7 @@ function createReplyForm(post) {
   const textarea = document.createElement("textarea");
   textarea.maxLength = LIMITS.reply;
   textarea.rows = 3;
-  textarea.placeholder = "100자 이내";
+  textarea.placeholder = "500자 이내";
   textarea.required = true;
 
   label.append(labelText, textarea);

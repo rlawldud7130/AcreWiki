@@ -1,11 +1,11 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="/kakao-external.js?v=20260617_kakao_external"></script>
-  <script defer src="/wiki-nav.js?v=20260623_header_nav_gap"></script>
-  <script type="module" src="./rankdate.js?v=20260628_schedule_modal_scroll_reset"></script>
+  <script defer src="/wiki-nav.js?v=20260705_nav_no_recruit"></script>
+  <script type="module" src="./rankdate.js?v=20260705_top_text_fix"></script>
 <title>&#49828;&#52992;&#51460; - ACERWIKI</title>
   <link rel="stylesheet" href="../../codex.css?v=20260612_request_footer_global" />
   <link rel="stylesheet" href="./rankdate.css?v=20260628_schedule_modal_zfix" />
@@ -18,7 +18,7 @@
       <span class="home-profile-avatar">P</span>
       <span class="home-profile-text">
         <span id="profileName">프로필</span>
-        <small id="profileRole">내 정보</small>
+        <small id="profileRole">계정 정보</small>
       </span>
     </button>
 
@@ -41,11 +41,11 @@
   </section>
 
   <main class="rank-page">
-    <section class="rank-notice" aria-label="랭 모집 안내">
-      <p>랭 모집 시 이곳에 공지 드리겠습니다.</p>
-      <p>누구든지 와서 한두판만 하고 가셔도 됩니다.</p>
-      <p>랭 모집 시작 시 임시 오픈채팅방이 개설되니 랭중에만 들어와주세요.</p>
-      <p>들어올 때는 [위키] 닉네임 형식으로 들어와주세요.</p>
+    <section class="rank-notice" aria-label="맹모집 안내">
+      <p>맹모집 시 여기에 공지 드리겠습니다.</p>
+      <p>친구와 함께 참여해도 됩니다.</p>
+      <p>맹모집 시작 시 임시 오픈채팅방이 개설되니 해당 방에만 들어와주세요.</p>
+      <p>들어올 때는 [닉네임] 형식으로 들어와주세요.</p>
     </section>
 
     <section class="calendar-shell" aria-label="&#49828;&#52992;&#51460; &#45804;&#47141;">
@@ -97,11 +97,11 @@
       <p id="activeRankEmpty" class="active-rank-empty">진행중인 랭크가 없습니다.</p>
     </section>
 
-    <section class="active-rank-shell" aria-label="예정된 랭크">
+    <section class="active-rank-shell" aria-label="예정 랭크">
       <div class="active-rank-head">
         <div>
           <p class="rank-section-kicker">UPCOMING RANK</p>
-          <h2>예정된 랭크</h2>
+          <h2>예정 랭크</h2>
         </div>
         <button id="upcomingRankAddToggleBtn" class="rank-add-toggle" type="button" hidden>예정 추가</button>
       </div>
@@ -110,7 +110,7 @@
         <label for="upcomingRankDateInput">진입 예정 날짜</label>
         <input id="upcomingRankDateInput" type="date" required />
         <label for="upcomingRankContentInput">내용</label>
-        <textarea id="upcomingRankContentInput" rows="4" maxlength="500" placeholder="예정된 랭크 내용을 입력해주세요." required></textarea>
+        <textarea id="upcomingRankContentInput" rows="4" maxlength="500" placeholder="예정 랭크 내용을 입력해주세요." required></textarea>
         <div class="rank-form-actions">
           <button id="upcomingRankCancelBtn" class="rank-form-cancel" type="button">취소</button>
           <button class="rank-form-submit" type="submit">저장</button>
@@ -118,7 +118,7 @@
       </form>
 
       <div id="upcomingRankList" class="active-rank-list"></div>
-      <p id="upcomingRankEmpty" class="active-rank-empty">예정된 랭크가 없습니다.</p>
+      <p id="upcomingRankEmpty" class="active-rank-empty">예정 랭크가 없습니다.</p>
     </section>
 
   </main>
@@ -145,7 +145,7 @@
       </form>
 
       <button id="joinPartyBtn" class="join-party-btn" type="button" hidden>&#52280;&#50668;</button>
-      <button id="friendJoinToggleBtn" class="friend-join-toggle-btn" type="button" hidden>친구 참가신청</button>
+      <button id="friendJoinToggleBtn" class="friend-join-toggle-btn" type="button" hidden>친구 참가 신청</button>
       <form id="friendJoinForm" class="friend-join-form" hidden>
         <div class="friend-join-form-head">
           <strong>친구 참가 정보</strong>
@@ -181,10 +181,10 @@
             </select>
           </label>
           <label>
-            <span>희망 군</span>
+            <span>선호 군</span>
             <select id="friendPreferredGroupInput">
-              <option value="first">1군 희망</option>
-              <option value="second">2군 희망</option>
+              <option value="first">1군 선호</option>
+              <option value="second">2군 선호</option>
             </select>
           </label>
         </div>
@@ -205,7 +205,7 @@
           <textarea id="friendPreferredPartnerInput" maxlength="160" rows="3" placeholder="같이 하고 싶은 사람이나 팀 선호를 입력해주세요."></textarea>
         </label>
 
-        <button id="friendJoinSubmitBtn" class="friend-join-submit-btn" type="submit">친구 참가신청 저장</button>
+        <button id="friendJoinSubmitBtn" class="friend-join-submit-btn" type="submit">친구 참가 신청 저장</button>
       </form>
       <button id="leavePartyBtn" class="leave-party-btn" type="button" hidden>&#52280;&#50668; &#52712;&#49548;</button>
       <button id="closeRecruitBtn" class="close-recruit-btn" type="button" hidden>모집마감</button>

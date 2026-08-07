@@ -67,6 +67,12 @@
   font-size:15px;
 }
 
+.troop-view-page .difficulty-meta-dot .t .k{
+  white-space:nowrap;
+  font-size:12px;
+  letter-spacing:0;
+}
+
 .troop-view-page .troop-difficulty-picker{
   min-width:116px;
   height:72px;
@@ -309,8 +315,24 @@
 }
 
 @media (max-width: 860px){
+  .troop-view-page .page-main{
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    padding-left:0 !important;
+    padding-right:0 !important;
+  }
+
+  .troop-view-page .troop-sheet{
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+  }
+
   .troop-view-page .main-2col{
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0, 1fr) !important;
     grid-template-areas:
       "identity"
       "stats"
@@ -328,19 +350,64 @@
 
   .troop-view-page .icon-meta{
     width:100%;
+    min-width:0;
+    max-width:100%;
     justify-content:center;
     flex-wrap:nowrap;
-    gap:10px;
+    gap:6px;
   }
 
   .troop-view-page .meta-dot{
-    width:68px;
-    height:68px;
-    min-width:68px;
+    width:62px;
+    height:62px;
+    min-width:62px;
+    border-radius:14px;
+  }
+
+  .troop-view-page .meta-dot .t .k{
+    font-size:10px;
+    white-space:nowrap;
+  }
+
+  .troop-view-page .meta-dot .t .v{
+    font-size:12px;
+    margin-top:3px;
+  }
+
+  .troop-view-page .tier-meta-dot .t .k{
+    font-size:10px;
+  }
+
+  .troop-view-page .tier-meta-dot .t .v{
+    font-size:28px;
+    margin-top:0;
+  }
+
+  .troop-view-page .difficulty-meta-dot .t .k{
+    font-size:10px;
+    white-space:nowrap;
+  }
+
+  .troop-view-page .troop-difficulty-picker{
+    flex:0 1 244px;
+    width:min(244px, 100%);
+    min-width:0;
+    max-width:100%;
+    margin-top:2px;
+  }
+
+  .troop-view-page .troop-difficulty-picker select{
+    min-width:0;
+    min-height:30px !important;
+    height:30px !important;
+    padding:0 8px !important;
+    font-size:13px !important;
   }
 
   .troop-view-page #weaponBox,
   .troop-view-page #statsBox{
+    width:100% !important;
+    max-width:100%;
     min-height:0;
     padding:12px !important;
   }

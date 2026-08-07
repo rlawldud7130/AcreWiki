@@ -20,7 +20,7 @@ import {
   renderStats,
   renderGrowthBattle,
   resolveHeroImg,
-} from "./view_utils.js?v=20260629_troop_difficulty";
+} from "./view_utils.js?v=20260713_meta_inline";
 
 import { initRwFeature } from "./rw_feature.js?v=20260602-rw-author-delete";
 import { normalizeTroopImageFile } from "./troop_image_map.js?v=20260603_troop_image_alias";
@@ -253,7 +253,7 @@ export async function loadDocToView({ collectionName, titleElId, returnDoc = fal
 
     // uid를 넘겨 본인 작성 여부를 확인한다.
     rw.refresh(canWrite, user?.uid || "");
-    renderDifficultyPicker({ metaEl: titleMeta, collectionName, docId: id, data, canWrite });
+    titleMeta?.querySelector(".troop-difficulty-picker")?.remove();
 
     if (deleteBtn) {
       deleteBtn.style.display = canDelete ? "inline-block" : "none";

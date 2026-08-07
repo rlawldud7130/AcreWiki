@@ -39,7 +39,6 @@
       "body.wiki-nav-mounted .top-right button{border-color:rgba(255,248,234,.38)!important;background:rgba(255,248,234,.08)!important;color:#FFF8EA!important;box-shadow:none!important}",
       "body.wiki-nav-mounted .top-right button:hover{background:rgba(255,248,234,.16)!important;color:#FFF8EA!important}",
       ".wiki-quick-nav{position:fixed;top:var(--wiki-header-h);left:0;right:0;z-index:9200;box-sizing:border-box;width:100%;padding:7px 12px 8px;border-top:1px solid rgba(255,248,234,.46);border-bottom:1px solid rgba(255,248,234,.4);background:#342A22;box-shadow:none}",
-      ".wiki-quick-nav.has-recruiting .wiki-quick-nav__inner{overflow:visible}",
       ".wiki-quick-nav__inner{width:min(1180px,100%);margin:0 auto;display:flex;align-items:center;justify-content:center;gap:18px;overflow-x:auto;scrollbar-width:none}",
       ".wiki-quick-nav__inner::-webkit-scrollbar{display:none}",
       ".wiki-quick-nav a{position:relative;z-index:0;flex:0 0 auto;min-height:28px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;border:0;border-radius:0;background:transparent;color:#FFF8EA;text-decoration:none;font-size:14px;font-weight:900;letter-spacing:0;white-space:nowrap}",
@@ -49,10 +48,6 @@
       ".wiki-quick-nav a.is-active{border-radius:999px;color:#FFF8EA}",
       ".wiki-quick-nav a.is-active::before{content:\"\";position:absolute;z-index:-1;left:-10px;right:-10px;top:0;bottom:0;border-radius:999px;background:rgba(255,248,234,.18);box-shadow:inset 0 0 0 1px rgba(255,248,234,.48),0 0 16px rgba(255,248,234,.1)}",
       ".wiki-quick-nav a.is-active::after{left:-10px;right:-10px;background:#FFF8EA;box-shadow:0 0 9px rgba(255,248,234,.55)}",
-      ".wiki-quick-nav a[data-wiki-nav=\"rankdate\"].is-recruiting{color:#ff4b3f!important;text-shadow:0 0 8px rgba(255,75,63,.28)}",
-      ".wiki-nav-alert-bubble{display:none;pointer-events:none}",
-      ".wiki-quick-nav a.is-recruiting .wiki-nav-alert-bubble{position:absolute;left:50%;top:calc(100% + 7px);bottom:auto;display:block;min-width:max-content;padding:3px 7px;border:1px solid rgba(255,248,234,.84);border-radius:999px;background:#ff3b30;color:#fff8ea;font-size:11px;font-weight:1000;line-height:1.2;box-shadow:0 4px 12px rgba(55,23,18,.24);transform:translateX(-50%)}",
-      ".wiki-quick-nav a.is-recruiting .wiki-nav-alert-bubble::after{content:\"\";position:absolute;left:50%;bottom:100%;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:7px solid #ff3b30;transform:translateX(-50%)}",
       "body.wiki-nav-mounted .wiki-brown-titlebar{width:100%!important;max-width:1120px!important;min-height:112px!important;box-sizing:border-box!important;margin:0 auto 22px!important;padding:22px clamp(20px,4vw,44px) 24px!important;border:0!important;border-radius:0!important;background:#423123!important;box-shadow:0 0 0 100vmax #423123!important;clip-path:inset(0 -100vmax)!important;color:#FFF8EA!important}",
       "body.wiki-nav-mounted .combos-main{margin-top:0!important;padding-top:0!important}",
       "body.wiki-nav-mounted .guides-main,body.wiki-nav-mounted .qna-main,body.wiki-nav-mounted .alliance-main,body.wiki-nav-mounted .rank-page{margin-top:0!important;padding-top:0!important}",
@@ -119,61 +114,6 @@
     }
   }
 
-  function setRecruitingState(isRecruiting) {
-    var rankLink = document.querySelector(".wiki-quick-nav a[data-wiki-nav='rankdate']");
-    var nav = document.querySelector(".wiki-quick-nav");
-    if (!rankLink) return;
-    rankLink.classList.toggle("is-recruiting", Boolean(isRecruiting));
-    if (nav) nav.classList.toggle("has-recruiting", Boolean(isRecruiting));
-    updateNavWrapState(nav);
-    rankLink.setAttribute("aria-label", isRecruiting ? "\uC2A4\uCF00\uC904 \uBAA8\uC9D1\uC911" : "\uC2A4\uCF00\uC904");
-  }
-
-  function updateRecruitingState() {
-    var cached = null;
-    try {
-      cached = JSON.parse(localStorage.getItem("rankRecruitingState") || "null");
-    } catch (error) {
-      cached = null;
-    }
-    if (cached && Date.now() - cached.checkedAt < 60000) {
-      setRecruitingState(cached.isRecruiting);
-    }
-
-    if (!window.__wikiRankRecruitCheck) {
-      window.__wikiRankRecruitCheck = Promise.all([
-        import("/firebase.js"),
-        import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js"),
-      ])
-        .then(function (modules) {
-          var db = modules[0].db;
-          var firestore = modules[1];
-          return Promise.all([
-            firestore.getDocs(firestore.collection(db, "schedule_parties")),
-            firestore.getDocs(firestore.collection(db, "active_ranks")),
-          ]);
-        })
-        .then(function (snaps) {
-          var isRecruiting = snaps.some(function (snap) {
-            return !snap.empty;
-          });
-          try {
-            localStorage.setItem(
-              "rankRecruitingState",
-              JSON.stringify({ isRecruiting: isRecruiting, checkedAt: Date.now() })
-            );
-          } catch (error) {}
-          setRecruitingState(isRecruiting);
-        })
-        .catch(function () {
-          setRecruitingState(cached && cached.isRecruiting);
-        })
-        .finally(function () {
-          window.__wikiRankRecruitCheck = null;
-        });
-    }
-  }
-
   function render() {
     if (!document.body || document.getElementById(NAV_ID)) return;
 
@@ -193,13 +133,6 @@
       link.href = item.href;
       link.dataset.wikiNav = item.key;
       link.textContent = item.label;
-      if (item.key === "rankdate") {
-        var bubble = document.createElement("span");
-        bubble.className = "wiki-nav-alert-bubble";
-        bubble.setAttribute("aria-hidden", "true");
-        bubble.textContent = "\uBAA8\uC9D1\uC911!";
-        link.append(bubble);
-      }
       if (item.key === current) link.className = "is-active";
       inner.appendChild(link);
     });
@@ -224,7 +157,6 @@
     window.addEventListener("load", function () {
       updateNavWrapState(nav);
     }, { once: true });
-    updateRecruitingState();
   }
 
   if (document.readyState === "loading") {

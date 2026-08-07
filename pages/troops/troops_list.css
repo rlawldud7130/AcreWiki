@@ -125,6 +125,28 @@
   font-weight:900;
 }
 
+.troop-list-page .troop-group.is-tier[data-mode="difficulty"],
+.troop-list-page .troop-group.is-tier[data-mode="farm"]{
+  grid-template-columns:46px minmax(0, 1fr);
+}
+
+.troop-list-page .troop-group.is-tier[data-mode="difficulty"] .group-pill,
+.troop-list-page .troop-group.is-tier[data-mode="farm"] .group-pill{
+  padding:0 8px;
+  box-sizing:border-box;
+  font-size:15px;
+  line-height:1.18;
+  text-align:center;
+  white-space:nowrap;
+  word-break:keep-all;
+}
+
+.troop-list-page .troop-group.is-tier[data-mode="difficulty"] .group-pill.is-vertical-label,
+.troop-list-page .troop-group.is-tier[data-mode="farm"] .group-pill.is-vertical-label{
+  white-space:pre-line;
+  line-height:1.08;
+}
+
 .troop-list-page .troop-group.is-tier .group-grid{
   width:100% !important;
   min-width:0;
@@ -274,7 +296,18 @@
     grid-template-columns:36px minmax(0, 1fr);
   }
 
+  .troop-list-page .troop-group.is-tier[data-mode="difficulty"],
+  .troop-list-page .troop-group.is-tier[data-mode="farm"]{
+    grid-template-columns:38px minmax(0, 1fr);
+  }
+
   .troop-list-page .troop-group.is-tier .group-pill{
     font-size:16px;
+  }
+
+  .troop-list-page .troop-group.is-tier[data-mode="difficulty"] .group-pill,
+  .troop-list-page .troop-group.is-tier[data-mode="farm"] .group-pill{
+    padding:0 6px;
+    font-size:13px;
   }
 }

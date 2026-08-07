@@ -185,7 +185,7 @@
   width:100%;
   max-width:none;
   margin:4px 0 0;
-  padding:26px !important;
+  padding:18px 12px !important;
   border:1px solid rgba(139,107,66,.22) !important;
   border-radius:16px !important;
   background:
@@ -201,29 +201,29 @@
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
   gap:16px;
-  padding:16px;
-  border:1px solid rgba(139,107,66,.18);
-  border-radius:16px;
-  background:rgba(255,253,248,.36);
+  padding:0;
+  border:0 !important;
+  border-radius:0;
+  background:transparent !important;
 }
 
 .hero-view-page .talent-tier{
   min-height:136px;
-  padding:16px;
-  border:1px solid rgba(139,107,66,.2) !important;
-  border-radius:14px !important;
-  background:rgba(255,253,248,.42) !important;
+  padding:12px 8px;
+  border:0 !important;
+  border-radius:12px !important;
+  background:rgba(255,253,248,.38) !important;
 }
 
 .hero-view-page .talent-tier-badge{
-  border:1px solid rgba(139,107,66,.34) !important;
+  border:0 !important;
   background:#E9DDC8 !important;
   color:#332C25;
   font-size:13px;
 }
 
 .hero-view-page .talent-chip{
-  border:1px solid rgba(139,107,66,.28) !important;
+  border:0 !important;
   border-radius:999px !important;
   background:rgba(248,244,236,.8) !important;
   font-size:13px;
@@ -276,8 +276,20 @@
 }
 
 @media (max-width:860px){
+  .hero-view-page .page-main{
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    padding-left:0 !important;
+    padding-right:0 !important;
+  }
+
   .hero-view-page .hero-sheet{
-    width:calc(100% - 28px);
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
   }
 
   .hero-view-page .main-2col.hero-main{
@@ -302,9 +314,17 @@
   .hero-view-page #talentWrap.sheet-section{
     width:100%;
     margin:4px 0 0;
+    padding-left:8px !important;
+    padding-right:8px !important;
   }
 
   .hero-view-page .hero-talents-stack{
     grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .hero-view-page .talent-tier{
+    padding-left:6px;
+    padding-right:6px;
   }
 }
