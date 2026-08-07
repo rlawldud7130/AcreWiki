@@ -576,7 +576,6 @@ function build_item_blocks($rawBlocks, $uploadDir) {
                 ? array_slice($block['images'], 0, 3)
                 : [$block];
             $images = [];
-            $defaultImageWidth = max(20, (int)floor(100 / max(1, count($rawImages))));
             foreach ($rawImages as $rawImage) {
                 $src = '';
                 $fileKey = (string)($rawImage['fileKey'] ?? '');
@@ -587,18 +586,14 @@ function build_item_blocks($rawBlocks, $uploadDir) {
                 }
                 $imageRotationValue = (int)($rawImage['rotation'] ?? ($block['rotation'] ?? 0));
                 $imageRotation = (($imageRotationValue + 180) % 360 + 360) % 360 - 180;
-                $imageWidth = max(20, min(100, (int)($rawImage['width'] ?? ($block['width'] ?? $defaultImageWidth))));
                 if ($src !== '') $images[] = [
                     'src' => $src,
                     'rotation' => $imageRotation,
-                    'width' => $imageWidth,
                 ];
             }
 
             if (!count($images)) continue;
             if ($thumbnail === '') $thumbnail = $images[0]['src'];
-            $align = in_array(($block['align'] ?? ''), ['left', 'center', 'right'], true) ? $block['align'] : 'center';
-            $width = max(20, min(100, (int)($block['width'] ?? 100)));
             $rotationValue = (int)($block['rotation'] ?? 0);
             $rotation = (($rotationValue + 180) % 360 + 360) % 360 - 180;
             $height = max(160, min(480, (int)($block['height'] ?? 260)));
@@ -606,8 +601,6 @@ function build_item_blocks($rawBlocks, $uploadDir) {
                 'type' => 'image',
                 'src' => $images[0]['src'],
                 'images' => $images,
-                'align' => $align,
-                'width' => $width,
                 'rotation' => $rotation,
                 'height' => $height,
             ];

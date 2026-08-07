@@ -2,7 +2,7 @@ import { auth, db } from "../../firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { writeAuditLog } from "../../audit.js";
-import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_per_image_width";
+import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_full_width_gallery";
 
 const API_URL = "./guides_api.php";
 // Keep in sync with guides.js: temporary access is available on localhost only.
@@ -595,23 +595,18 @@ function renderGuide(item) {
     if (block.type === "image" && block.src) {
       const frame = document.createElement("div");
       frame.className = "guide-view-image-frame";
-      frame.dataset.align = ["left", "center", "right"].includes(block.align) ? block.align : "center";
       const images = Array.isArray(block.images) && block.images.length
         ? block.images.slice(0, 3)
         : [{ src: block.src }];
       const group = document.createElement("div");
       group.className = "guide-view-image-group";
       group.dataset.count = String(images.length);
-      group.dataset.align = frame.dataset.align;
       group.style.width = "100%";
       group.style.setProperty("--guide-image-height", `${Math.min(480, Math.max(160, Number(block.height) || 260))}px`);
       images.forEach((entry, index) => {
         if (!entry?.src) return;
         const imageFrame = document.createElement("div");
         imageFrame.className = "guide-view-image-item";
-        const imageWidth = Math.min(100, Math.max(20, Number(entry.width) || Math.floor(100 / images.length)));
-        imageFrame.style.flexBasis = `${imageWidth}%`;
-        imageFrame.style.maxWidth = `${imageWidth}%`;
         const image = document.createElement("img");
         image.className = "guide-view-image";
         image.src = guideAssetUrl(entry.src);

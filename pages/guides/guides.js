@@ -2,7 +2,7 @@ import { auth, db } from "../../firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { writeAuditLog } from "../../audit.js";
-import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_per_image_width";
+import { IS_LOCAL_GUIDE_MODE, requestLocalGuideApi } from "./guides_local_store.js?v=20260808_full_width_gallery";
 
 const API_URL = "./guides_api.php";
 const FALLBACK_THUMB = "../../img/main.png";
@@ -542,14 +542,6 @@ editorBlocks.addEventListener("drop", (event) => {
   if (draggedEditorBlock) event.preventDefault();
 });
 
-function normalizeImageAlign(value) {
-  return ["left", "center", "right"].includes(value) ? value : "center";
-}
-
-function normalizeImageWidth(value) {
-  return Math.min(100, Math.max(20, Number(value) || 100));
-}
-
 function normalizeImageRotation(value) {
   const rotation = Number(value) || 0;
   return ((rotation + 180) % 360 + 360) % 360 - 180;
@@ -559,10 +551,7 @@ function normalizeImageHeight(value) {
   return Math.min(480, Math.max(160, Number(value) || 260));
 }
 
-function applyImageLayout(block, stage, previewGroup) {
-  const align = normalizeImageAlign(block.dataset.align);
-  stage.dataset.align = align;
-  previewGroup.dataset.align = align;
+function applyImageLayout(block, previewGroup) {
   previewGroup.style.width = "100%";
   previewGroup.style.setProperty("--guide-image-height", `${normalizeImageHeight(block.dataset.height)}px`);
 }
@@ -574,8 +563,6 @@ function createBlock(type, data = {}) {
   block.dataset.key = `block_${blockSeq++}`;
   if (data.src) block.dataset.src = data.src;
   if (type === "image") {
-    block.dataset.align = normalizeImageAlign(data.align);
-    block.dataset.width = String(normalizeImageWidth(data.width));
     block.dataset.rotation = String(normalizeImageRotation(data.rotation));
     block.dataset.height = String(normalizeImageHeight(data.height));
     block.addEventListener("click", (event) => {
@@ -634,7 +621,6 @@ function createBlock(type, data = {}) {
       .map((image) => ({
         src: String(image?.src || ""),
         rotation: normalizeImageRotation(image?.rotation ?? data.rotation),
-        width: image?.width == null ? null : normalizeImageWidth(image.width),
       }))
       .filter((image) => image.src);
     block.guideImages = imageItems;
@@ -660,14 +646,6 @@ function createBlock(type, data = {}) {
     picker.className = "guide-image-picker";
     picker.addEventListener("click", () => input.click());
 
-    const alignLabel = document.createElement("label");
-    alignLabel.append(document.createTextNode("정렬"));
-    const alignSelect = document.createElement("select");
-    [["left", "왼쪽"], ["center", "가운데"], ["right", "오른쪽"]]
-      .forEach(([value, text]) => alignSelect.appendChild(new Option(text, value)));
-    alignSelect.value = block.dataset.align;
-    alignLabel.appendChild(alignSelect);
-
     const heightLabel = document.createElement("label");
     heightLabel.className = "guide-image-height-control";
     heightLabel.append(document.createTextNode("높이"));
@@ -681,7 +659,7 @@ function createBlock(type, data = {}) {
     heightOutput.textContent = `${block.dataset.height}px`;
     heightLabel.append(heightInput, heightOutput);
 
-    controls.append(picker, alignLabel, heightLabel);
+    controls.append(picker, heightLabel);
 
     const stage = document.createElement("div");
     stage.className = "guide-image-stage";
@@ -701,7 +679,7 @@ function createBlock(type, data = {}) {
     previewGroup.className = "guide-image-preview-group";
     let imageResizeObservers = [];
 
-    const syncImageLayout = () => applyImageLayout(block, stage, previewGroup);
+    const syncImageLayout = () => applyImageLayout(block, previewGroup);
     const renderImages = () => {
       imageResizeObservers.forEach((observer) => observer.disconnect());
       imageResizeObservers = [];
@@ -709,9 +687,6 @@ function createBlock(type, data = {}) {
       imageItems.forEach((item, index) => {
         const frame = document.createElement("div");
         frame.className = "guide-image-preview-item";
-        const effectiveWidth = normalizeImageWidth(item.width ?? Math.floor(100 / imageItems.length));
-        frame.style.flexBasis = `${effectiveWidth}%`;
-        frame.style.maxWidth = `${effectiveWidth}%`;
         const viewport = document.createElement("div");
         viewport.className = "guide-image-preview-viewport";
         const preview = document.createElement("img");
@@ -762,29 +737,9 @@ function createBlock(type, data = {}) {
           imageItems.splice(index, 1);
           renderImages();
         });
-        const itemSettings = document.createElement("label");
-        itemSettings.className = "guide-image-item-width";
-        itemSettings.append(document.createTextNode(`이미지 ${index + 1} 너비`));
-        const itemWidthInput = document.createElement("input");
-        itemWidthInput.type = "range";
-        itemWidthInput.min = "20";
-        itemWidthInput.max = "100";
-        itemWidthInput.step = "5";
-        itemWidthInput.value = String(effectiveWidth);
-        const itemWidthOutput = document.createElement("output");
-        itemWidthOutput.textContent = `${effectiveWidth}%`;
-        itemWidthInput.addEventListener("input", (event) => {
-          event.stopPropagation();
-          item.width = normalizeImageWidth(itemWidthInput.value);
-          frame.style.flexBasis = `${item.width}%`;
-          frame.style.maxWidth = `${item.width}%`;
-          itemWidthOutput.textContent = `${item.width}%`;
-        });
-        itemSettings.addEventListener("click", (event) => event.stopPropagation());
-        itemSettings.append(itemWidthInput, itemWidthOutput);
         itemActions.append(rotateImageLeft, rotateImageRight, removeImage);
         viewport.append(preview, itemActions);
-        frame.append(viewport, itemSettings);
+        frame.append(viewport);
         previewGroup.appendChild(frame);
       });
       const hasImage = imageItems.length > 0;
@@ -809,7 +764,7 @@ function createBlock(type, data = {}) {
         alert("이미지는 장당 10MB 이하만 업로드할 수 있습니다.");
         return false;
       }
-      imageItems.push({ file, previewUrl: URL.createObjectURL(file), src: "", rotation: 0, width: null });
+      imageItems.push({ file, previewUrl: URL.createObjectURL(file), src: "", rotation: 0 });
       renderImages();
       return true;
     };
@@ -831,10 +786,6 @@ function createBlock(type, data = {}) {
       }
     };
 
-    alignSelect.addEventListener("change", () => {
-      block.dataset.align = normalizeImageAlign(alignSelect.value);
-      syncImageLayout();
-    });
     heightInput.addEventListener("input", () => {
       block.dataset.height = String(normalizeImageHeight(heightInput.value));
       heightOutput.textContent = `${block.dataset.height}px`;
@@ -942,8 +893,6 @@ function loadGuideIntoEditor(item) {
     if (block.type === "image") createBlock("image", {
       src: block.src || "",
       images: block.images,
-      align: block.align,
-      width: block.width,
       rotation: block.rotation,
       height: block.height,
     });
@@ -1139,19 +1088,17 @@ guideForm?.addEventListener("submit", async (event) => {
 
     if (type === "image") {
       const imageLayout = {
-        align: normalizeImageAlign(block.dataset.align),
         height: normalizeImageHeight(block.dataset.height),
       };
       const images = [];
       const blockImages = Array.from(block.guideImages || []);
       for (const [index, image] of blockImages.entries()) {
-        const width = normalizeImageWidth(image.width ?? Math.floor(100 / blockImages.length));
         if (image.file) {
           const fileKey = `${key}_${index}`;
           form.append(fileKey, image.file);
-          images.push({ fileKey, rotation: normalizeImageRotation(image.rotation), width });
+          images.push({ fileKey, rotation: normalizeImageRotation(image.rotation) });
         } else if (image.src) {
-          images.push({ src: image.src, rotation: normalizeImageRotation(image.rotation), width });
+          images.push({ src: image.src, rotation: normalizeImageRotation(image.rotation) });
         }
       }
       if (images.length) blocks.push({ type: "image", images, ...imageLayout });

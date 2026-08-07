@@ -40,17 +40,13 @@ async function blocksFromForm(form) {
     } else if (block?.type === "image") {
       const rawImages = Array.isArray(block.images) && block.images.length ? block.images.slice(0, 3) : [block];
       const images = [];
-      const defaultImageWidth = Math.max(20, Math.floor(100 / rawImages.length));
       for (const image of rawImages) {
         const file = image.fileKey ? form.get(image.fileKey) : null;
         const src = file instanceof File && file.size ? await fileToDataUrl(file) : String(image.src || "");
         const imageRotationValue = Number(image.rotation ?? block.rotation) || 0;
         const imageRotation = ((imageRotationValue + 180) % 360 + 360) % 360 - 180;
-        const imageWidth = Math.min(100, Math.max(20, Number(image.width ?? block.width) || defaultImageWidth));
-        if (src) images.push({ src, rotation: imageRotation, width: imageWidth });
+        if (src) images.push({ src, rotation: imageRotation });
       }
-      const align = ["left", "center", "right"].includes(block.align) ? block.align : "center";
-      const width = Math.min(100, Math.max(20, Number(block.width) || 100));
       const rotationValue = Number(block.rotation) || 0;
       const rotation = ((rotationValue + 180) % 360 + 360) % 360 - 180;
       const height = Math.min(480, Math.max(160, Number(block.height) || 260));
@@ -58,8 +54,6 @@ async function blocksFromForm(form) {
         type: "image",
         src: images[0].src,
         images,
-        align,
-        width,
         rotation,
         height,
       });
